@@ -8,7 +8,11 @@
 <meta name="description" content="AI 기반 악보 자동 넘김·추천 앱 팀 프로젝트에서 CI/CD, Kubernetes 인프라와 PDF → MusicXML 변환을 맡았습니다.">
 <script>try{var t=localStorage.getItem('site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/proto.css">
 <link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="proto-extra.css">
+<script src="../../assets/proto.js" defer></script>
+<script src="proto-extra.js" defer></script>
 <script src="../../site.config.js"></script>
 <script src="../../assets/site.js" defer></script>
 </head>
@@ -41,13 +45,610 @@
         <li class="tag">Docker</li><li class="tag">Kubernetes</li><li class="tag">GitLab CI/CD</li><li class="tag">Python</li><li class="tag">AWS S3</li><li class="tag">Nginx Ingress</li><li class="tag">Audiveris</li>
       </ul>
       <div class="btn-row" style="margin-top: var(--space-5)">
-        <a class="btn btn-primary" href="#demo">▶ 체험하기로 이동</a>
+        <a class="btn btn-primary" href="#prototype">▶ 프로토타입 써 보기</a>
+        <a class="btn" href="#demo">변환·배포 데모</a>
         <a class="btn" href="https://github.com/g9g9g/Crescendo" rel="noopener">GitHub 저장소</a>
       </div>
     </section>
   </div>
 
   <div class="project-body container">
+    <section class="section proto-section" id="prototype" aria-labelledby="h-proto">
+      <div class="section-head">
+        <h2 id="h-proto">프로토타입</h2>
+        <p>팀이 만든 Android 앱의 화면 코드를 읽고 화면 구성, 문구, 색, 화면 이동을 따라 다시 만든 프로토타입이에요. 실제 앱 캡처가 아니고, 모든 데이터는 샘플이며 서버와 통신하지 않아요.</p>
+      </div>
+
+      <svg class="cr-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <symbol id="cr-i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
+          <symbol id="cr-i-lib" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 10v5.2a1.8 1.8 0 1 1-1.4-1.75V10.4l3.4-.9v1.4z" fill="currentColor"/></symbol>
+          <symbol id="cr-i-store" viewBox="0 0 24 24"><path d="M4 9h16l-1.2 11H5.2z" fill="currentColor"/><path d="M8 9a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+          <symbol id="cr-i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z" fill="currentColor"/></symbol>
+          <symbol id="cr-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+          <symbol id="cr-i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="cr-i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+          <symbol id="cr-i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4 2v-8.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+          <symbol id="cr-i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 15v4h14v-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="cr-i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="cr-i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h6M9 15h6M9 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+          <symbol id="cr-i-piano" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M12 4v16M16 4v16" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 4h3v8h-3zM14.5 4h3v8h-3z" fill="currentColor"/></symbol>
+          <symbol id="cr-i-guitar" viewBox="0 0 24 24"><circle cx="9" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="15" r="1.4" fill="currentColor"/><path d="m12.5 11.5 7-7M18 3l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+          <symbol id="cr-i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+          <symbol id="cr-i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+          <symbol id="cr-i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></symbol>
+          <symbol id="cr-i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+          <symbol id="cr-i-metro" viewBox="0 0 24 24"><path d="M9 3h6l4 18H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 16 17 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+          <symbol id="cr-i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+          <symbol id="cr-i-zin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 5 5M8 10.5h5M10.5 8v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+          <symbol id="cr-i-zout" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 5 5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+          <symbol id="cr-i-replay" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.2 10.2 12.6 9v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="cr-i-pen" viewBox="0 0 24 24"><path d="m14 5 5 5-8 8H6v-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+          <symbol id="cr-i-hands" viewBox="0 0 24 24"><path d="M4 20v-7l1-5 2 4 1-6 1.5 6 1-5L11 20zM13 20l.5-13 1 5 1.5-6 1 6 2-4 1 5v7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+          <symbol id="cr-i-more" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="18.5" r="1.8" fill="currentColor"/></symbol>
+          <symbol id="cr-i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z" fill="currentColor"/></symbol>
+          <symbol id="cr-i-chart" viewBox="0 0 24 24"><path d="M5 20V11M10 20V5M15 20v-7M20 20V8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+          <symbol id="cr-i-bulb" viewBox="0 0 24 24"><path d="M8.5 15.5a6 6 0 1 1 7 0V18h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 21h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+          <symbol id="cr-i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+          <symbol id="cr-i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="cr-i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="cr-i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+          <symbol id="cr-i-logo" viewBox="0 0 48 24"><path d="M4 12 44 3M4 12l40 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+          <symbol id="cr-i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h9M18 12v3M21 12v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        </defs>
+      </svg>
+
+      <div class="proto-stage">
+        <div class="proto cr-app" id="cr-proto" data-proto data-start="home" data-app-name="Crescendo"
+             style="--app-primary:#1c2f4c; --app-on-primary:#ffffff; --app-bg:#ffffff; --app-surface:#ffffff; --app-surface-2:#f1f3f6; --app-text:#111418; --app-muted:#868b94; --app-border:#e2e5ea; --app-danger:#d64545; --app-tabbar-bg:#dfe7f4;">
+
+          <!-- ===== 로그인 ===== -->
+          <section data-screen="login" data-title="로그인" data-owner="team" class="cr-dark">
+            <div class="proto-body cr-login">
+              <div class="cr-login-brand">
+                <svg class="cr-logo" aria-hidden="true"><use href="#cr-i-logo"/></svg>
+                <h3 class="cr-login-title">Crescendo</h3>
+                <p class="cr-login-sub">Crescendo에 오신 걸 환영해요!</p>
+              </div>
+              <button type="button" class="cr-google-btn" data-go-replace="onb-genre" data-toast="샘플 계정으로 로그인했어요 (실제 로그인 없음)">
+                <svg class="cr-i" aria-hidden="true"><use href="#cr-i-key"/></svg>Google로 로그인
+              </button>
+            </div>
+          </section>
+
+          <!-- ===== 온보딩 1: 장르 ===== -->
+          <section data-screen="onb-genre" data-title="온보딩 · 장르 선택" data-owner="team">
+            <div class="proto-body cr-onb">
+              <h3 class="cr-onb-title">선호하는 음악 <em>장르</em>를 선택해 주세요</h3>
+              <div class="cr-select-grid" data-cr-multi>
+                <button type="button" class="cr-select" aria-pressed="true">클래식</button>
+                <button type="button" class="cr-select" aria-pressed="false">가요</button>
+                <button type="button" class="cr-select" aria-pressed="false">팝</button>
+                <button type="button" class="cr-select" aria-pressed="true">뉴에이지</button>
+                <button type="button" class="cr-select" aria-pressed="false">OST</button>
+                <button type="button" class="cr-select" aria-pressed="false">동요</button>
+                <button type="button" class="cr-select" aria-pressed="false">CCM</button>
+              </div>
+            </div>
+            <div class="cr-onb-foot">
+              <div class="cr-dots" aria-label="5단계 중 1단계"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+              <button type="button" class="proto-btn proto-btn-primary proto-btn-block" data-go="onb-instrument">다음</button>
+            </div>
+          </section>
+
+          <!-- ===== 온보딩 2: 악기 ===== -->
+          <section data-screen="onb-instrument" data-title="온보딩 · 악기 선택" data-owner="team">
+            <header class="proto-appbar cr-appbar-plain">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-back"/></svg></button>
+            </header>
+            <div class="proto-body cr-onb">
+              <h3 class="cr-onb-title">어떤 <em>악기</em>로 시작해 볼까요?</h3>
+              <div class="cr-inst-grid" data-cr-single>
+                <button type="button" class="cr-inst" aria-pressed="true"><svg class="cr-i cr-i-lg" aria-hidden="true"><use href="#cr-i-piano"/></svg>피아노</button>
+                <button type="button" class="cr-inst" aria-pressed="false"><svg class="cr-i cr-i-lg" aria-hidden="true"><use href="#cr-i-guitar"/></svg>기타</button>
+              </div>
+            </div>
+            <div class="cr-onb-foot">
+              <div class="cr-dots" aria-label="5단계 중 2단계"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+              <button type="button" class="proto-btn proto-btn-primary proto-btn-block" data-go="onb-sheet">다음</button>
+            </div>
+          </section>
+
+          <!-- ===== 온보딩 3: 관심 악보 ===== -->
+          <section data-screen="onb-sheet" data-title="온보딩 · 관심 악보" data-owner="team">
+            <header class="proto-appbar cr-appbar-plain">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-back"/></svg></button>
+            </header>
+            <div class="proto-body cr-onb">
+              <h3 class="cr-onb-title">관심 있는 <em>악보</em>를 선택해 주세요</h3>
+              <p class="cr-onb-sub">선택 시 <strong>추천 정확도</strong>가 올라가요</p>
+              <div class="cr-pick-grid" data-cr-multi>
+                <button type="button" class="cr-pick" aria-pressed="true"><span class="cr-art cr-art-1" aria-hidden="true"></span><strong>환희의 송가</strong><span>베토벤 · 클래식</span></button>
+                <button type="button" class="cr-pick" aria-pressed="false"><span class="cr-art cr-art-3" aria-hidden="true"></span><strong>캐논</strong><span>파헬벨 · 클래식</span></button>
+                <button type="button" class="cr-pick" aria-pressed="false"><span class="cr-art cr-art-5" aria-hidden="true"></span><strong>새벽 호숫가</strong><span>온음표 · 뉴에이지</span></button>
+                <button type="button" class="cr-pick" aria-pressed="false"><span class="cr-art cr-art-2" aria-hidden="true"></span><strong>작은 별 변주곡</strong><span>모차르트 · 클래식</span></button>
+              </div>
+            </div>
+            <div class="cr-onb-foot">
+              <div class="cr-dots" aria-label="5단계 중 3단계"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+              <button type="button" class="proto-btn proto-btn-primary proto-btn-block" data-tab="home" data-toast="샘플 온보딩을 마쳤어요">완료</button>
+              <button type="button" class="cr-skip" data-tab="home">건너뛰기</button>
+            </div>
+          </section>
+
+          <!-- ===== 홈 ===== -->
+          <section data-screen="home" data-title="홈" data-owner="team">
+            <header class="proto-appbar cr-appbar-center">
+              <h3 class="proto-appbar-title"><svg class="cr-logo-sm" aria-hidden="true"><use href="#cr-i-logo"/></svg> Crescendo</h3>
+            </header>
+            <div class="proto-body">
+              <h4 class="cr-h">최근 연주 기록</h4>
+              <div class="cr-recent">
+                <span class="cr-art cr-art-1 cr-art-sm" aria-hidden="true"></span>
+                <div class="cr-recent-text">
+                  <strong>환희의 송가</strong>
+                  <span class="proto-muted">최근 연주: 2026.12.10</span>
+                  <span class="cr-bar" aria-label="진도율 40%"><i style="width:40%"></i></span>
+                </div>
+                <button type="button" class="cr-pill" data-dialog-open="mode">연주 이어하기</button>
+              </div>
+
+              <h4 class="cr-h">총 연습시간</h4>
+              <div class="cr-time">
+                <div class="cr-time-total"><strong>12</strong>시간 <strong>30</strong>분</div>
+                <div class="cr-time-cards">
+                  <div class="cr-time-card"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-piano"/></svg><span>피아노</span><strong>9시간 10분</strong></div>
+                  <div class="cr-time-card"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-guitar"/></svg><span>기타</span><strong>3시간 20분</strong></div>
+                </div>
+                <p class="cr-ratio-label">연습 비율</p>
+                <div class="cr-ratio" aria-label="피아노 73%, 기타 27%"><i style="width:73%"></i></div>
+              </div>
+
+              <h4 class="cr-h">오늘의 추천 악보</h4>
+              <div class="cr-hscroll">
+                <button type="button" class="cr-card" data-go="store-detail"><span class="cr-art cr-art-3" aria-hidden="true"></span><strong>캐논</strong><span>파헬벨 • 클래식</span></button>
+                <button type="button" class="cr-card" data-go="store-detail"><span class="cr-art cr-art-6" aria-hidden="true"></span><strong>월광 소나타 1악장</strong><span>베토벤 • 클래식</span></button>
+                <button type="button" class="cr-card" data-go="store-detail"><span class="cr-art cr-art-5" aria-hidden="true"></span><strong>새벽 호숫가</strong><span>온음표 • 뉴에이지</span></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== 라이브러리 ===== -->
+          <section data-screen="library" data-title="라이브러리" data-owner="team">
+            <header class="proto-appbar cr-appbar-center">
+              <h3 class="proto-appbar-title">라이브러리</h3>
+              <div class="proto-appbar-actions">
+                <button type="button" class="proto-icon-btn" data-toast="내 악보 검색은 이 프로토타입에서 생략했어요" aria-label="검색"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-search"/></svg></button>
+              </div>
+            </header>
+            <div class="proto-body cr-lib">
+              <div class="cr-lib-tools">
+                <span class="cr-sort">최신순 <svg class="cr-i cr-i-sm" aria-hidden="true"><use href="#cr-i-down"/></svg></span>
+                <svg class="cr-i" aria-hidden="true"><use href="#cr-i-filter"/></svg>
+              </div>
+              <div class="cr-grid">
+                <button type="button" class="cr-tile" data-go="my-detail"><span class="cr-art cr-art-1" aria-hidden="true"><svg class="cr-badge"><use href="#cr-i-piano"/></svg></span><span class="cr-prog"><span class="cr-bar"><i style="width:40%"></i></span>40%</span><strong>환희의 송가</strong><span>베토벤 • 클래식</span></button>
+                <button type="button" class="cr-tile" data-go="my-detail"><span class="cr-art cr-art-2" aria-hidden="true"><svg class="cr-badge"><use href="#cr-i-piano"/></svg></span><span class="cr-prog"><span class="cr-bar"><i style="width:0%"></i></span>0%</span><strong>작은 별 변주곡</strong><span>모차르트 • 클래식</span></button>
+                <button type="button" class="cr-tile" data-go="my-detail"><span class="cr-art cr-art-3" aria-hidden="true"><svg class="cr-badge"><use href="#cr-i-piano"/></svg></span><span class="cr-prog"><span class="cr-bar"><i style="width:16%"></i></span>16%</span><strong>캐논</strong><span>파헬벨 • 클래식</span></button>
+                <button type="button" class="cr-tile" data-go="my-detail"><span class="cr-art cr-art-4" aria-hidden="true"><svg class="cr-badge"><use href="#cr-i-guitar"/></svg></span><span class="cr-prog"><span class="cr-bar"><i style="width:25%"></i></span>25%</span><strong>노을 정류장</strong><span>도레미 밴드 • 가요</span></button>
+                <button type="button" class="cr-tile" data-go="my-detail"><span class="cr-art cr-art-5" aria-hidden="true"><svg class="cr-badge"><use href="#cr-i-guitar"/></svg></span><span class="cr-prog"><span class="cr-bar"><i style="width:85%"></i></span>85%</span><strong>새벽 호숫가</strong><span>온음표 • 뉴에이지</span></button>
+                <button type="button" class="cr-tile" data-go="my-detail"><span class="cr-art cr-art-6" aria-hidden="true"><svg class="cr-badge"><use href="#cr-i-piano"/></svg></span><span class="cr-prog"><span class="cr-bar"><i style="width:100%"></i></span>100%</span><strong>월광 소나타 1악장</strong><span>베토벤 • 클래식</span></button>
+              </div>
+            </div>
+            <button type="button" class="cr-fab" data-go="add" aria-label="악보 등록"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-upload"/></svg></button>
+          </section>
+
+          <!-- ===== 악보 등록 ===== -->
+          <section data-screen="add" data-title="악보 등록" data-owner="team">
+            <header class="proto-appbar cr-appbar-plain">
+              <button type="button" class="proto-icon-btn" data-back aria-label="닫기"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-close"/></svg></button>
+              <h3 class="proto-appbar-title cr-sr-title">악보 등록</h3>
+            </header>
+            <form class="proto-body cr-add" data-go="library" data-toast="악보가 등록되었습니다." data-cr-add>
+              <button type="button" class="cr-upload" data-cr-upload aria-describedby="cr-upload-sub">
+                <svg class="cr-i cr-i-lg" aria-hidden="true"><use href="#cr-i-doc"/></svg>
+                <span><strong data-cr-upload-title>악보 파일 업로드</strong><span id="cr-upload-sub" class="proto-muted" data-cr-upload-sub>PDF, MusicXML 지원</span></span>
+              </button>
+              <div class="cr-anno" data-cr-anno hidden>
+                <p><strong>포트폴리오 안내</strong> 앱에서 PDF를 올리면 서버가 MusicXML로 변환해 S3에 올려요. 이 변환 기능은 제가 맡은 부분이에요.</p>
+                <a href="#cr-omr" class="cr-anno-link">변환 파이프라인 보기 ↓</a>
+              </div>
+              <div class="proto-field">
+                <label class="proto-label cr-label" for="cr-add-title">제목</label>
+                <input class="proto-input cr-input" id="cr-add-title" name="title" required placeholder="제목을 입력해주세요.">
+              </div>
+              <div class="proto-field">
+                <label class="proto-label cr-label" for="cr-add-composer">작곡가</label>
+                <input class="proto-input cr-input" id="cr-add-composer" name="composer" required placeholder="작곡가를 입력해주세요.">
+              </div>
+              <div class="proto-field">
+                <label class="proto-label cr-label" for="cr-add-genre">장르</label>
+                <select class="proto-select cr-genre-select" id="cr-add-genre" name="genre" required>
+                  <option value="">선택</option><option>클래식</option><option>가요</option><option>뉴에이지</option><option>동요</option>
+                </select>
+              </div>
+              <div class="proto-field">
+                <span class="proto-label cr-label" id="cr-add-inst">악기</span>
+                <div class="cr-inst-row" data-cr-single role="group" aria-labelledby="cr-add-inst">
+                  <button type="button" class="cr-inst-sm" aria-pressed="true"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-piano"/></svg>피아노</button>
+                  <button type="button" class="cr-inst-sm" aria-pressed="false"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-guitar"/></svg>기타</button>
+                </div>
+              </div>
+              <p class="proto-hint">악보 등록이 완료되면 알림으로 안내드립니다.</p>
+              <button type="submit" class="proto-btn proto-btn-primary proto-btn-block cr-submit">등록</button>
+            </form>
+          </section>
+
+          <!-- ===== 내 악보 상세 ===== -->
+          <section data-screen="my-detail" data-title="내 악보 상세" data-owner="team">
+            <header class="proto-appbar cr-appbar-plain">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-back"/></svg></button>
+              <h3 class="proto-appbar-title cr-sr-title">내 악보 상세</h3>
+            </header>
+            <div class="proto-body">
+              <div class="cr-detail-head">
+                <span class="cr-art cr-art-1 cr-art-lg" aria-hidden="true"></span>
+                <div class="cr-detail-title">
+                  <strong>환희의 송가</strong>
+                  <button type="button" class="cr-ai-chip" data-dialog-open="arrange"><svg class="cr-i cr-i-sm" aria-hidden="true"><use href="#cr-i-spark"/></svg>AI 편곡</button>
+                </div>
+                <p class="proto-muted">베토벤 · 클래식</p>
+              </div>
+              <h4 class="cr-h">연주 기록</h4>
+              <ul class="cr-records">
+                <li><button type="button" class="cr-record" data-dialog-open="result">
+                  <span class="cr-ring" style="--p:92" aria-hidden="true"><span>92</span></span>
+                  <span class="cr-record-text"><strong>완벽한 연주였습니다!</strong><span class="proto-muted">2026.12.10</span></span>
+                  <svg class="cr-i" aria-hidden="true"><use href="#cr-i-more"/></svg>
+                </button></li>
+                <li><button type="button" class="cr-record" data-dialog-open="result">
+                  <span class="cr-ring" style="--p:78" aria-hidden="true"><span>78</span></span>
+                  <span class="cr-record-text"><strong>박자가 조금 불안정했습니다.</strong><span class="proto-muted">2026.12.03</span></span>
+                  <svg class="cr-i" aria-hidden="true"><use href="#cr-i-more"/></svg>
+                </button></li>
+              </ul>
+            </div>
+            <div class="cr-actionbar">
+              <button type="button" class="cr-square" data-toast="샘플 악보라 내려받기는 생략했어요" aria-label="다운로드"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-download"/></svg></button>
+              <button type="button" class="proto-btn proto-btn-primary cr-play-btn" data-sheet-open="playmode">연주하기</button>
+            </div>
+          </section>
+
+          <!-- ===== 연습 화면 ===== -->
+          <section data-screen="practice" data-title="연주 (악보 자동 넘김)" data-owner="team" class="cr-practice">
+            <header class="cr-pr-top">
+              <button type="button" class="cr-pr-icon" data-dialog-open="exit" aria-label="뒤로가기"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-back"/></svg></button>
+              <h3 class="cr-pr-title">환희의 송가</h3>
+              <button type="button" class="cr-pr-icon" data-cr-zoom="-1" aria-label="줌 아웃"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-zout"/></svg></button>
+              <button type="button" class="cr-pr-icon" data-cr-zoom="1" aria-label="줌 인"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-zin"/></svg></button>
+              <button type="button" class="cr-pr-icon" data-sheet-open="settings" aria-label="설정"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-gear"/></svg></button>
+            </header>
+            <div class="cr-pr-score" data-cr-score-wrap>
+              <p class="cr-pr-composer">L. v. Beethoven</p>
+              <div data-cr-score role="img" aria-label="환희의 송가 주제 선율 8마디 악보"></div>
+              <p class="cr-pr-status" data-cr-status aria-live="polite">재생을 누르면 연주를 듣는 것처럼 커서가 음표를 따라가요.</p>
+            </div>
+            <div class="cr-pr-bar">
+              <button type="button" class="cr-pr-round" data-cr-mic aria-pressed="true" aria-label="마이크"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-mic"/></svg></button>
+              <button type="button" class="cr-pr-chip" data-cr-first aria-label="1번 마디로">1</button>
+              <button type="button" class="cr-pr-chip cr-pr-range" data-sheet-open="range" aria-label="구간 선택">1 - 8</button>
+              <button type="button" class="cr-pr-round" data-cr-stop aria-label="정지"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-stop"/></svg></button>
+              <button type="button" class="cr-pr-round cr-pr-main" data-cr-play aria-label="재생 및 일시정지"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-play"/></svg></button>
+              <button type="button" class="cr-pr-round" data-cr-repeat aria-pressed="false" aria-label="반복재생"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-replay"/></svg></button>
+              <button type="button" class="cr-pr-chip" data-cr-metro aria-pressed="false" aria-label="메트로놈"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-metro"/></svg></button>
+              <span class="cr-pr-chip cr-pr-bpm">BPM: 100</span>
+              <button type="button" class="cr-pr-chip" data-sheet-open="hands" aria-label="손 선택"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-hands"/></svg></button>
+            </div>
+          </section>
+
+          <!-- ===== 스토어 ===== -->
+          <section data-screen="store" data-title="스토어" data-owner="team">
+            <header class="proto-appbar cr-appbar-center">
+              <h3 class="proto-appbar-title">스토어</h3>
+              <div class="proto-appbar-actions">
+                <button type="button" class="proto-icon-btn" data-go="store-search" aria-label="악보 검색"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-search"/></svg></button>
+              </div>
+            </header>
+            <div class="proto-body cr-store">
+              <div class="cr-featured" aria-label="카테고리">
+                <div class="cr-feat cr-feat-1"><strong>악기별 악보</strong><span>피아노·기타 중심의 다양한 연주곡</span></div>
+                <div class="cr-feat cr-feat-2"><strong>클래식 악보</strong><span>서양 전통 음악 감성을 담은 정돈된 선율</span></div>
+                <div class="cr-feat cr-feat-3"><strong>가요 악보</strong><span>듣기 편한 멜로디 중심의 보컬 스타일 곡</span></div>
+                <div class="cr-feat cr-feat-4"><strong>뉴에이지 악보</strong><span>잔잔하고 서정적인 피아노 기반 연주곡</span></div>
+                <div class="cr-feat cr-feat-5"><strong>난이도별 악보</strong><span>입문부터 고급까지 단계별 선택</span></div>
+              </div>
+              <h4 class="cr-h">인기 악보</h4>
+              <ol class="cr-rank">
+                <li><button type="button" class="cr-rank-item" data-go="store-detail"><span class="cr-rank-no">1</span><span class="cr-art cr-art-3 cr-art-xs" aria-hidden="true"></span><span><strong>캐논</strong><span class="proto-muted">파헬벨 • 클래식</span></span></button></li>
+                <li><button type="button" class="cr-rank-item" data-go="store-detail"><span class="cr-rank-no">2</span><span class="cr-art cr-art-1 cr-art-xs" aria-hidden="true"></span><span><strong>환희의 송가</strong><span class="proto-muted">베토벤 • 클래식</span></span></button></li>
+                <li><button type="button" class="cr-rank-item" data-go="store-detail"><span class="cr-rank-no">3</span><span class="cr-art cr-art-5 cr-art-xs" aria-hidden="true"></span><span><strong>새벽 호숫가</strong><span class="proto-muted">온음표 • 뉴에이지</span></span></button></li>
+                <li><button type="button" class="cr-rank-item" data-go="store-detail"><span class="cr-rank-no">4</span><span class="cr-art cr-art-4 cr-art-xs" aria-hidden="true"></span><span><strong>노을 정류장</strong><span class="proto-muted">도레미 밴드 • 가요</span></span></button></li>
+              </ol>
+              <h4 class="cr-h">최신 악보</h4>
+              <div class="cr-hscroll">
+                <button type="button" class="cr-card" data-go="store-detail"><span class="cr-art cr-art-6" aria-hidden="true"></span><strong>월광 소나타 1악장</strong><span>베토벤 • 클래식</span></button>
+                <button type="button" class="cr-card" data-go="store-detail"><span class="cr-art cr-art-2" aria-hidden="true"></span><strong>작은 별 변주곡</strong><span>모차르트 • 클래식</span></button>
+                <button type="button" class="cr-card" data-go="store-detail"><span class="cr-art cr-art-4" aria-hidden="true"></span><strong>골목 산책</strong><span>도레미 밴드 • 가요</span></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== 악보 검색 ===== -->
+          <section data-screen="store-search" data-title="악보 검색" data-owner="team">
+            <header class="proto-appbar cr-appbar-center">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-back"/></svg></button>
+              <h3 class="proto-appbar-title">악보 검색</h3>
+            </header>
+            <div class="proto-body cr-search">
+              <form class="cr-searchbox" data-cr-search role="search">
+                <svg class="cr-i" aria-hidden="true"><use href="#cr-i-search"/></svg>
+                <label class="proto-sr-only" for="cr-search-q">검색</label>
+                <input id="cr-search-q" type="search" placeholder="제목, 작곡가, 장르로 검색해보세요" autocomplete="off">
+              </form>
+              <div data-cr-search-home>
+                <div class="cr-h-row"><h4 class="cr-h">검색 기록</h4><button type="button" class="cr-link" data-cr-clear-history>전체 삭제</button></div>
+                <div class="cr-history" data-cr-history>
+                  <span class="cr-hchip"><button type="button" data-cr-term="환희의 송가">환희의 송가</button><button type="button" class="cr-hchip-x" data-cr-remove aria-label="환희의 송가 삭제"><svg class="cr-i cr-i-sm" aria-hidden="true"><use href="#cr-i-close"/></svg></button></span>
+                  <span class="cr-hchip"><button type="button" data-cr-term="캐논">캐논</button><button type="button" class="cr-hchip-x" data-cr-remove aria-label="캐논 삭제"><svg class="cr-i cr-i-sm" aria-hidden="true"><use href="#cr-i-close"/></svg></button></span>
+                  <span class="cr-hchip"><button type="button" data-cr-term="뉴에이지">뉴에이지</button><button type="button" class="cr-hchip-x" data-cr-remove aria-label="뉴에이지 삭제"><svg class="cr-i cr-i-sm" aria-hidden="true"><use href="#cr-i-close"/></svg></button></span>
+                </div>
+                <p class="proto-muted cr-empty" data-cr-history-empty hidden>검색 내역이 없습니다.</p>
+                <div class="cr-h-row"><h4 class="cr-h">인기 검색어</h4><span class="proto-muted cr-small">2026.12.15 09:00 기준</span></div>
+                <ol class="cr-trend">
+                  <li><button type="button" data-cr-term="캐논"><span>1</span>캐논<svg class="cr-i" aria-hidden="true"><use href="#cr-i-search"/></svg></button></li>
+                  <li><button type="button" data-cr-term="월광"><span>2</span>월광<svg class="cr-i" aria-hidden="true"><use href="#cr-i-search"/></svg></button></li>
+                  <li><button type="button" data-cr-term="클래식"><span>3</span>클래식<svg class="cr-i" aria-hidden="true"><use href="#cr-i-search"/></svg></button></li>
+                  <li><button type="button" data-cr-term="왈츠"><span>4</span>왈츠<svg class="cr-i" aria-hidden="true"><use href="#cr-i-search"/></svg></button></li>
+                </ol>
+              </div>
+              <div data-cr-search-results hidden>
+                <h4 class="cr-h" data-cr-result-title>검색 결과</h4>
+                <ul class="proto-list">
+                  <li><button type="button" class="proto-list-item" data-go="store-detail"><span class="cr-art cr-art-3 cr-art-xs" aria-hidden="true"></span><span><strong>캐논</strong><br><span class="proto-muted">파헬벨 • 클래식</span></span></button></li>
+                  <li><button type="button" class="proto-list-item" data-go="store-detail"><span class="cr-art cr-art-6 cr-art-xs" aria-hidden="true"></span><span><strong>월광 소나타 1악장</strong><br><span class="proto-muted">베토벤 • 클래식</span></span></button></li>
+                </ul>
+                <button type="button" class="cr-link" data-cr-search-reset>검색 취소</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== 서비스 악보 상세 ===== -->
+          <section data-screen="store-detail" data-title="스토어 악보 상세" data-owner="team">
+            <header class="proto-appbar cr-appbar-plain">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-back"/></svg></button>
+              <h3 class="proto-appbar-title cr-sr-title">스토어 악보 상세</h3>
+            </header>
+            <div class="proto-body">
+              <div class="cr-detail-head">
+                <span class="cr-art cr-art-3 cr-art-lg cr-float" aria-hidden="true"></span>
+                <div class="cr-detail-title">
+                  <strong>캐논</strong>
+                  <button type="button" class="cr-dl" data-toast="악보 담기 완료"><svg class="cr-i cr-i-sm" aria-hidden="true"><use href="#cr-i-download"/></svg><span aria-hidden="true">128</span><span class="proto-sr-only">다운로드 (128회)</span></button>
+                </div>
+                <p class="proto-muted">파헬벨 · 클래식</p>
+              </div>
+              <div class="cr-tips">
+                <p class="cr-tips-head"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-bulb"/></svg>악보 팁</p>
+                <ol>
+                  <li>왼손 반주는 같은 8마디가 반복돼요. 먼저 왼손만 외워 두세요.</li>
+                  <li>오른손 16분음표 구간은 메트로놈을 느리게 두고 연습하세요.</li>
+                </ol>
+              </div>
+              <h4 class="cr-h">악보 분석</h4>
+              <svg class="cr-radar" viewBox="-44 0 288 200" role="img" aria-label="악보 분석: Tempo 70, Rhythm 60, Intervals 50, Harmony 40, Technique 55, Length 35">
+                <polygon points="100,30 160.6,65 160.6,135 100,170 39.4,135 39.4,65" class="cr-radar-grid"/>
+                <polygon points="100,65 130.3,82.5 130.3,117.5 100,135 69.7,117.5 69.7,82.5" class="cr-radar-grid"/>
+                <path d="M100 100V30M100 100 160.6 65M100 100 160.6 135M100 100V170M100 100 39.4 135M100 100 39.4 65" class="cr-radar-grid"/>
+                <polygon points="100,51 136.4,79 130.3,117.5 100,128 66.7,119.3 78.8,87.8" class="cr-radar-val"/>
+                <text x="100" y="18" text-anchor="middle">Tempo</text>
+                <text x="168" y="58" text-anchor="start">Rhythm</text>
+                <text x="168" y="148" text-anchor="start">Intervals</text>
+                <text x="100" y="192" text-anchor="middle">Harmony</text>
+                <text x="32" y="148" text-anchor="end">Technique</text>
+                <text x="32" y="58" text-anchor="end">Length</text>
+              </svg>
+              <h4 class="cr-h">유사한 악보</h4>
+              <ul class="cr-similar">
+                <li><span class="cr-art cr-art-1 cr-art-xs" aria-hidden="true"></span><span class="cr-sim-text"><strong>환희의 송가</strong><span class="proto-muted">베토벤 • 클래식</span></span><button type="button" class="cr-mini" data-cr-preview aria-pressed="false"><svg class="cr-i cr-i-sm" aria-hidden="true"><use href="#cr-i-play"/></svg>미리듣기</button></li>
+                <li><span class="cr-art cr-art-2 cr-art-xs" aria-hidden="true"></span><span class="cr-sim-text"><strong>작은 별 변주곡</strong><span class="proto-muted">모차르트 • 클래식</span></span><button type="button" class="cr-mini" data-cr-preview aria-pressed="false"><svg class="cr-i cr-i-sm" aria-hidden="true"><use href="#cr-i-play"/></svg>미리듣기</button></li>
+              </ul>
+            </div>
+            <div class="cr-actionbar">
+              <button type="button" class="proto-btn proto-btn-primary cr-play-btn" data-toast="악보 담기 완료"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-download"/></svg>다운로드</button>
+            </div>
+          </section>
+
+          <!-- ===== 프로필 ===== -->
+          <section data-screen="profile" data-title="프로필" data-owner="team">
+            <header class="proto-appbar cr-appbar-center">
+              <h3 class="proto-appbar-title">프로필</h3>
+            </header>
+            <div class="proto-body cr-profile">
+              <div class="cr-user">
+                <span class="cr-avatar" aria-hidden="true"></span>
+                <div class="cr-user-text">
+                  <strong>선율여행자</strong>
+                  <span class="proto-muted">sample@example.com</span>
+                  <span class="cr-tags"><span>#클래식</span><span>#뉴에이지</span></span>
+                </div>
+                <button type="button" class="cr-pill cr-pill-ghost" data-go="profile-edit">프로필 수정</button>
+              </div>
+              <div class="cr-tabs" role="tablist" aria-label="악기" data-cr-tabs>
+                <button type="button" role="tab" aria-selected="true" data-cr-tier="실버 2|다음 티어까지 3곡|62">피아노</button>
+                <button type="button" role="tab" aria-selected="false" data-cr-tier="브론즈 3|다음 티어까지 2곡|35">기타</button>
+              </div>
+              <div class="cr-tier">
+                <span class="cr-crown" aria-hidden="true"></span>
+                <div>
+                  <strong data-cr-tier-name>실버 2</strong>
+                  <span class="proto-muted" data-cr-tier-next>다음 티어까지 3곡</span>
+                  <span class="cr-bar cr-bar-wide"><i data-cr-tier-bar style="width:62%"></i></span>
+                </div>
+              </div>
+              <h4 class="cr-h">완곡한 곡들</h4>
+              <div class="cr-done">
+                <span class="cr-art cr-art-6" aria-hidden="true"></span><span class="cr-art cr-art-2" aria-hidden="true"></span><span class="cr-art cr-art-5" aria-hidden="true"></span>
+              </div>
+              <h4 class="cr-h">계정설정</h4>
+              <ul class="cr-settings">
+                <li><button type="button" data-cr-logout>로그아웃<svg class="cr-i" aria-hidden="true"><use href="#cr-i-right"/></svg></button></li>
+                <li><button type="button" data-dialog-open="withdraw">회원탈퇴<svg class="cr-i" aria-hidden="true"><use href="#cr-i-right"/></svg></button></li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ===== 프로필 수정 ===== -->
+          <section data-screen="profile-edit" data-title="프로필 수정" data-owner="team">
+            <header class="proto-appbar cr-appbar-center">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-back"/></svg></button>
+              <h3 class="proto-appbar-title">프로필 수정</h3>
+            </header>
+            <form class="proto-body" data-go="profile" data-toast="프로필이 수정되었습니다.">
+              <div class="cr-edit-avatar">
+                <span class="cr-avatar cr-avatar-lg" aria-hidden="true"></span>
+                <button type="button" class="cr-link" data-toast="샘플이라 이미지는 바꾸지 않아요">이미지 변경</button>
+              </div>
+              <div class="proto-field">
+                <label class="proto-label cr-label" for="cr-nick">닉네임</label>
+                <input class="proto-input cr-input" id="cr-nick" name="nickname" required value="선율여행자" maxlength="12">
+              </div>
+              <div class="proto-field">
+                <span class="proto-label cr-label">이메일</span>
+                <p class="cr-email">sample@example.com</p>
+              </div>
+              <div class="proto-field">
+                <span class="proto-label cr-label" id="cr-edit-genre">장르</span>
+                <div class="cr-select-grid cr-select-grid-sm" data-cr-multi role="group" aria-labelledby="cr-edit-genre">
+                  <button type="button" class="cr-select" aria-pressed="true">클래식</button>
+                  <button type="button" class="cr-select" aria-pressed="false">가요</button>
+                  <button type="button" class="cr-select" aria-pressed="false">팝</button>
+                  <button type="button" class="cr-select" aria-pressed="true">뉴에이지</button>
+                  <button type="button" class="cr-select" aria-pressed="false">OST</button>
+                  <button type="button" class="cr-select" aria-pressed="false">CCM</button>
+                </div>
+              </div>
+              <button type="submit" class="proto-btn proto-btn-primary proto-btn-block">완료</button>
+            </form>
+          </section>
+
+          <nav data-proto-tabbar class="cr-tabbar" aria-label="하단 탭">
+            <button type="button" data-tab="home"><svg class="proto-tab-icon cr-i" aria-hidden="true"><use href="#cr-i-home"/></svg>홈</button>
+            <button type="button" data-tab="library" class="cr-tab-center"><span class="cr-tab-fab" aria-hidden="true"><svg class="cr-i"><use href="#cr-i-lib"/></svg></span>라이브러리</button>
+            <button type="button" data-tab="store"><svg class="proto-tab-icon cr-i" aria-hidden="true"><use href="#cr-i-store"/></svg>스토어</button>
+            <button type="button" data-tab="profile"><svg class="proto-tab-icon cr-i" aria-hidden="true"><use href="#cr-i-user"/></svg>프로필</button>
+          </nav>
+
+          <!-- 연주 방식 선택 (내 악보 상세 → 연주하기) -->
+          <div data-sheet="playmode" aria-label="연주 모드 선택">
+            <h3 class="proto-sheet-title">연주 모드</h3>
+            <button type="button" class="cr-mode" data-close data-go="practice">
+              <span class="cr-mode-icon" aria-hidden="true"><svg class="cr-i"><use href="#cr-i-piano"/></svg></span>
+              <span><strong>연습모드</strong><span class="proto-muted">정확한 음을 맞추면 악보가 자동으로 넘어갑니다.</span></span>
+            </button>
+            <div class="cr-mode cr-mode-locked" aria-disabled="true">
+              <span class="cr-mode-icon" aria-hidden="true"><svg class="cr-i"><use href="#cr-i-chart"/></svg></span>
+              <span><strong>평가모드</strong><span class="proto-muted">정확도와 리듬을 분석해 연주 실력을 확인하세요.</span></span>
+              <span class="cr-lock"><svg class="cr-i" aria-hidden="true"><use href="#cr-i-lock"/></svg>진도율 100% 달성해야 평가모드를 사용할 수 있어요</span>
+            </div>
+          </div>
+
+          <!-- 홈 → 연주 이어하기 -->
+          <div data-dialog="mode" aria-label="연습 모드 선택">
+            <h3 class="proto-dialog-title">연주 이어하기</h3>
+            <button type="button" class="cr-mode" data-close data-go="practice">
+              <span class="cr-mode-icon" aria-hidden="true"><svg class="cr-i"><use href="#cr-i-piano"/></svg></span>
+              <span><strong>연습모드</strong><span class="proto-muted">정확한 음을 맞추면 악보가 자동으로 넘어갑니다.</span></span>
+            </button>
+            <div class="cr-mode cr-mode-locked" aria-disabled="true">
+              <span class="cr-mode-icon" aria-hidden="true"><svg class="cr-i"><use href="#cr-i-chart"/></svg></span>
+              <span><strong>평가모드</strong><span class="proto-muted">진도율 100% 달성해야 평가모드를 사용할 수 있어요</span></span>
+            </div>
+            <div class="proto-dialog-actions"><button type="button" class="proto-btn proto-btn-ghost" data-close>닫기</button></div>
+          </div>
+
+          <!-- AI 편곡 -->
+          <div data-dialog="arrange" aria-label="AI 악보 편곡">
+            <h3 class="proto-dialog-title">AI 악보 편곡</h3>
+            <p class="proto-muted cr-small">원하는 장르를 선택하면 AI가 악보를 자동으로 편곡해드립니다.</p>
+            <div class="cr-arrange" data-cr-single>
+              <button type="button" class="cr-arr" aria-pressed="false"><strong>클래식</strong><span>안정적 리듬, 전통 화성, 레가토</span></button>
+              <button type="button" class="cr-arr" aria-pressed="true"><strong>재즈</strong><span>Swing 리듬, 블루노트, 즉흥성</span></button>
+              <button type="button" class="cr-arr" aria-pressed="false"><strong>보사노바</strong><span>라틴 리듬, 재즈 화성, 부드러운 멜로디</span></button>
+              <button type="button" class="cr-arr" aria-pressed="false"><strong>왈츠</strong><span>3/4 박자, 우아한 멜로디</span></button>
+            </div>
+            <div class="proto-dialog-actions">
+              <button type="button" class="proto-btn proto-btn-ghost" data-close>닫기</button>
+              <button type="button" class="proto-btn proto-btn-primary" data-close data-cr-arrange data-toast="선택한 장르로 악보를 편곡하는 중입니다...">편곡하기</button>
+            </div>
+          </div>
+
+          <!-- 연주 결과 -->
+          <div data-dialog="result" aria-label="연주 결과">
+            <h3 class="proto-dialog-title">연주 결과</h3>
+            <div class="cr-result">
+              <span class="cr-grade">A</span>
+              <p><strong class="cr-score">92</strong>점</p>
+              <p class="proto-muted">완벽한 연주였습니다! 박자와 음정이 정확했어요.</p>
+            </div>
+            <p class="cr-metrics-head"><svg class="cr-i cr-i-sm" aria-hidden="true"><use href="#cr-i-chart"/></svg>세부 지표</p>
+            <ul class="cr-metrics">
+              <li><span>음정 정확도</span><strong>95</strong></li>
+              <li><span>리듬 정확도</span><strong>90</strong></li>
+              <li><span>템포 안정성</span><strong>88</strong></li>
+              <li><span>강약 표현</span><strong>84</strong></li>
+            </ul>
+            <div class="proto-dialog-actions"><button type="button" class="proto-btn proto-btn-primary" data-close>확인</button></div>
+          </div>
+
+          <!-- 연습 종료 확인 -->
+          <div data-dialog="exit" aria-label="종료 확인">
+            <h3 class="proto-dialog-title">종료 확인</h3>
+            <p class="proto-muted">연주 기록을 저장하고 나가시겠습니까?</p>
+            <div class="proto-dialog-actions">
+              <button type="button" class="proto-btn proto-btn-ghost" data-close>취소</button>
+              <button type="button" class="proto-btn" data-close data-back>종료</button>
+              <button type="button" class="proto-btn proto-btn-primary" data-close data-back data-toast="연습 기록을 저장했어요 (샘플)">저장 후 종료</button>
+            </div>
+          </div>
+
+          <!-- 연습 설정 -->
+          <div data-sheet="settings" aria-label="상세 설정">
+            <h3 class="proto-sheet-title">상세 설정</h3>
+            <div class="proto-field"><label class="proto-label" for="cr-vol-inst">악기 볼륨</label><input id="cr-vol-inst" type="range" min="0" max="10" value="7" class="cr-range"></div>
+            <div class="proto-field"><label class="proto-label" for="cr-vol-metro">메트로놈 볼륨</label><input id="cr-vol-metro" type="range" min="0" max="10" value="4" class="cr-range"></div>
+            <button type="button" class="proto-btn proto-btn-primary proto-btn-block" data-close>확인</button>
+          </div>
+
+          <div data-sheet="range" aria-label="구간 선택">
+            <h3 class="proto-sheet-title">구간 선택</h3>
+            <p class="proto-muted">연습 구간: 1번 마디부터 8번 마디까지</p>
+            <button type="button" class="proto-btn proto-btn-primary proto-btn-block" data-close>확인</button>
+          </div>
+
+          <div data-sheet="hands" aria-label="손 선택">
+            <h3 class="proto-sheet-title">손 선택</h3>
+            <div class="proto-row" data-cr-single>
+              <button type="button" class="proto-chip" aria-pressed="true">양손</button>
+              <button type="button" class="proto-chip" aria-pressed="false">왼손</button>
+              <button type="button" class="proto-chip" aria-pressed="false">오른손</button>
+            </div>
+            <button type="button" class="proto-btn proto-btn-primary proto-btn-block cr-mt" data-close>확인</button>
+          </div>
+
+          <!-- 회원탈퇴 -->
+          <div data-dialog="withdraw" aria-label="회원탈퇴">
+            <h3 class="proto-dialog-title">회원탈퇴</h3>
+            <p class="proto-muted">정말 회원을 탈퇴하시겠습니까?</p>
+            <div class="proto-dialog-actions">
+              <button type="button" class="proto-btn proto-btn-ghost" data-close>취소</button>
+              <button type="button" class="proto-btn proto-btn-danger" data-close data-toast="샘플이라 탈퇴는 하지 않아요">확인</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="proto-note">화면 위 배지는 그 화면을 누가 구현했는지 나타내요(<strong>내가 구현한 화면</strong> / <strong>팀원 구현 화면</strong>). 이 앱의 화면은 모두 모바일 담당 팀원이 구현해서 전부 &lsquo;팀원 구현 화면&rsquo;이에요. 저는 화면 뒤에서 도는 인프라와 PDF → MusicXML 변환 서버를 맡았고, 악보 등록 화면에서 파일을 고르면 그 변환 과정을 아래 <a href="#cr-omr">변환 파이프라인 데모</a>로 이어서 볼 수 있어요. 앱의 Jetpack Compose 화면 코드를 근거로 다시 그렸고, 공개 저장소에 없는 테마 색은 화면 코드와 아이콘 색에서 추정했어요. 이미지, 아이콘, 폰트는 원본 파일을 쓰지 않고 새로 그렸어요.</p>
+    </section>
+
     <section class="section" id="problem" aria-labelledby="h-problem">
       <h2 id="h-problem"><span class="step">01</span> 문제</h2>
       <p>앱의 악보 기능은 모두 <strong>MusicXML</strong>(악보를 음표 단위로 적은 XML)을 바탕으로 움직여요. 그런데 사용자가 가진 악보는 대부분 PDF나 사진이에요. 그래서 악보 이미지를 MusicXML로 바꾸는 변환(OMR, 광학 악보 인식)이 필요했고, 인식 엔진이 내놓은 결과는 반복 기호나 마디 길이가 틀리는 경우가 있어 그대로 쓰기 어려웠어요.</p>
@@ -122,7 +723,7 @@
     </section>
 
     <section class="section" id="demo" aria-labelledby="h-demo">
-      <h2 id="h-demo"><span class="step">05</span> 체험하기</h2>
+      <h2 id="h-demo"><span class="step">05</span> 기능 체험</h2>
       <p class="muted">제가 맡은 두 영역을 브라우저에서 직접 눌러 볼 수 있게 만들었어요.</p>
 
       <div class="demo-frame cr-demo" id="cr-omr">
