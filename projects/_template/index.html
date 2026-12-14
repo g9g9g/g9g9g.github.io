@@ -5,11 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <!-- 사용법: 이 폴더를 projects/<slug>/ 로 복사한 뒤 [ ] 부분을 채운다. 규칙은 저장소 README의 "구조와 작성 규칙" -->
+<meta name="robots" content="noindex">
 <title>프로젝트 이름 · 포트폴리오</title>
 <meta name="description" content="[한 줄 요약]">
 <script>try{var t=localStorage.getItem('site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="../../assets/site.css">
-<!-- 데모가 있으면 주석을 풀고 같은 폴더에 demo.css 를 만든다 -->
+<!-- 앱 프로토타입(폰 프레임)이 있으면 아래 두 줄을 둔다. 사용법은 assets/proto.js 상단 주석 -->
+<link rel="stylesheet" href="../../assets/proto.css">
+<script src="../../assets/proto.js" defer></script>
+<!-- 페이지 전용 스타일이 있으면 주석을 풀고 같은 폴더에 demo.css 를 만든다 -->
 <!-- <link rel="stylesheet" href="demo.css"> -->
 <script src="../../site.config.js"></script>
 <script src="../../assets/site.js" defer></script>
@@ -31,7 +35,7 @@
 <main id="main">
   <div class="container">
     <section class="project-hero" aria-labelledby="title">
-      <p class="breadcrumb"><a href="../../index.html#projects">← 모든 프로젝트</a></p>
+      <nav class="breadcrumb" aria-label="현재 위치"><a href="../../index.html#projects">← 허브로</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">[프로젝트 이름]</span></nav>
       <h1 id="title">[프로젝트 이름]</h1>
       <p class="summary">[한두 문장 요약]</p>
       <dl class="facts">
@@ -46,43 +50,137 @@
   </div>
 
   <div class="project-body container">
+    <!-- 프로토타입: 개요 바로 아래, 설명보다 먼저. 앱이 아니면(기획 프로젝트 등) 이 섹션을 지운다.
+         아래 화면들은 동작을 보여 주는 예시다. 실제 앱 화면으로 바꿔 쓴다. -->
+    <section class="section proto-section" id="prototype" aria-labelledby="h-proto">
+      <div class="section-head">
+        <h2 id="h-proto">프로토타입</h2>
+        <p>실제 앱 화면을 따라 만든 화면이에요. 폰 안의 버튼을 누르거나 화면 목록에서 원하는 화면으로 바로 이동해 보세요.</p>
+      </div>
+      <div class="proto-stage">
+        <div class="proto" id="sample-proto" data-proto data-start="home" data-app-name="[앱 이름]"
+             style="--app-primary:#ff6b3d; --app-bg:#fffaf6; --app-surface:#ffffff; --app-surface-2:#fff0e8; --app-border:#f0dfd5;">
+
+          <section data-screen="home" data-title="홈" data-owner="me">
+            <header class="proto-appbar">
+              <h3 class="proto-appbar-title">홈</h3>
+              <div class="proto-appbar-actions">
+                <button type="button" class="proto-icon-btn" data-sheet-open="filter" aria-label="필터 열기">☰</button>
+              </div>
+            </header>
+            <div class="proto-body">
+              <p class="proto-muted">오늘 올라온 글</p>
+              <ul class="proto-list">
+                <li><button type="button" class="proto-list-item" data-go="detail"><span class="proto-avatar" aria-hidden="true">가</span><span><strong>첫 번째 글</strong><br><span class="proto-muted">누르면 상세 화면으로 이동</span></span></button></li>
+                <li><button type="button" class="proto-list-item" data-go="detail"><span class="proto-avatar" aria-hidden="true">나</span><span><strong>두 번째 글</strong><br><span class="proto-muted">뒤로 가기는 상단 ‹ 버튼</span></span></button></li>
+              </ul>
+              <div class="proto-row" style="margin-top:16px">
+                <button type="button" class="proto-btn proto-btn-primary" data-go="write">글쓰기</button>
+                <button type="button" class="proto-btn" data-toast="토스트 예시예요">토스트</button>
+              </div>
+            </div>
+          </section>
+
+          <section data-screen="detail" data-title="글 상세" data-owner="team" data-tab-of="home">
+            <header class="proto-appbar">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로">‹</button>
+              <h3 class="proto-appbar-title">글 상세</h3>
+            </header>
+            <div class="proto-body">
+              <div class="proto-card">
+                <p><strong>첫 번째 글</strong></p>
+                <p class="proto-muted">팀원이 구현한 화면이면 data-owner="team" 으로 표시해요.</p>
+              </div>
+            </div>
+            <div class="proto-footer">
+              <button type="button" class="proto-btn proto-btn-danger proto-btn-block" data-dialog-open="confirm">삭제</button>
+            </div>
+          </section>
+
+          <section data-screen="write" data-title="글쓰기" data-owner="me">
+            <header class="proto-appbar">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로">‹</button>
+              <h3 class="proto-appbar-title">글쓰기</h3>
+            </header>
+            <form class="proto-body" data-go="home" data-toast="등록했어요">
+              <div class="proto-field">
+                <label class="proto-label" for="sample-title">제목</label>
+                <input class="proto-input" id="sample-title" name="title" required placeholder="제목을 입력하세요">
+              </div>
+              <div class="proto-field">
+                <label class="proto-label" for="sample-body">내용</label>
+                <textarea class="proto-textarea" id="sample-body" name="body" placeholder="내용"></textarea>
+                <p class="proto-hint">제목을 채워야 등록할 수 있어요.</p>
+              </div>
+              <button type="submit" class="proto-btn proto-btn-primary proto-btn-block">등록</button>
+            </form>
+          </section>
+
+          <section data-screen="my" data-title="내 정보" data-owner="me">
+            <header class="proto-appbar">
+              <h3 class="proto-appbar-title">내 정보</h3>
+            </header>
+            <div class="proto-body">
+              <label class="proto-check"><input type="checkbox" checked> 알림 받기</label>
+            </div>
+          </section>
+
+          <nav data-proto-tabbar aria-label="하단 탭">
+            <button type="button" data-tab="home"><span class="proto-tab-icon" aria-hidden="true">⌂</span>홈</button>
+            <button type="button" data-tab="my"><span class="proto-tab-icon" aria-hidden="true">☺</span>내 정보</button>
+          </nav>
+
+          <div data-sheet="filter">
+            <h3 class="proto-sheet-title">필터</h3>
+            <div class="proto-row" style="margin-bottom:16px">
+              <button type="button" class="proto-chip" aria-pressed="true">전체</button>
+              <button type="button" class="proto-chip" aria-pressed="false">인기</button>
+            </div>
+            <button type="button" class="proto-btn proto-btn-primary proto-btn-block" data-close data-toast="필터를 적용했어요">적용</button>
+          </div>
+
+          <div data-dialog="confirm">
+            <h3 class="proto-dialog-title">글을 삭제할까요?</h3>
+            <p class="proto-muted">다이얼로그 예시예요.</p>
+            <div class="proto-dialog-actions">
+              <button type="button" class="proto-btn proto-btn-ghost" data-close>취소</button>
+              <button type="button" class="proto-btn proto-btn-danger" data-close data-back data-toast="삭제했어요">삭제</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="proto-note">[화면을 만든 기준. 예: 원본 저장소의 화면 코드를 보고 레이아웃과 흐름을 옮겼어요]</p>
+    </section>
+
     <section class="section" id="problem" aria-labelledby="h-problem">
       <h2 id="h-problem"><span class="step">01</span> 문제</h2>
       <p>[어떤 문제를 풀려고 했는지.]</p>
     </section>
 
+    <section class="section" id="solution" aria-labelledby="h-solution">
+      <h2 id="h-solution"><span class="step">02</span> 해결</h2>
+      <p>[팀/서비스가 문제를 어떻게 풀었는지.]</p>
+    </section>
+
     <section class="section" id="work" aria-labelledby="h-work">
-      <h2 id="h-work"><span class="step">02</span> 내가 한 일</h2>
+      <h2 id="h-work"><span class="step">03</span> 내가 한 일</h2>
       <ul>
         <li>[ ]</li>
       </ul>
     </section>
 
-    <section class="section" id="decisions" aria-labelledby="h-decisions">
-      <h2 id="h-decisions"><span class="step">03</span> 기술 결정과 이유</h2>
+    <section class="section" id="implementation" aria-labelledby="h-impl">
+      <h2 id="h-impl"><span class="step">04</span> 구현 내용</h2>
       <div class="stack">
         <div class="decision">
-          <h3>[결정]</h3>
-          <p>[이유]</p>
+          <h3>[구현한 것 / 기술 결정]</h3>
+          <p>[어떻게, 왜]</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="result" aria-labelledby="h-result">
-      <h2 id="h-result"><span class="step">04</span> 결과</h2>
-      <p>[결과. 근거가 있는 수치만 쓴다]</p>
-    </section>
-
-    <!-- 체험하기: 안쪽은 이 폴더의 demo.js / demo.css 로 구현한다. 다른 폴더 파일은 건드리지 않는다. -->
-    <section class="section" id="demo" aria-labelledby="h-demo">
-      <h2 id="h-demo"><span class="step">05</span> 체험하기</h2>
-      <div class="demo-frame">
-        <div class="coming-soon">데모 준비 중</div>
-      </div>
-    </section>
-
     <section class="section" id="links" aria-labelledby="h-links">
-      <h2 id="h-links"><span class="step">06</span> 링크</h2>
+      <h2 id="h-links"><span class="step">05</span> 링크</h2>
       <ul>
         <li>[저장소 / 스토어 / 문서]</li>
       </ul>
@@ -96,7 +194,7 @@
     <a data-site="github" href="https://github.com/g9g9g">GitHub</a>
   </div>
 </footer>
-<!-- 데모가 있으면 주석을 풀고 같은 폴더에 demo.js 를 만든다 -->
+<!-- 페이지 전용 스크립트가 있으면 주석을 풀고 같은 폴더에 demo.js 를 만든다 -->
 <!-- <script src="demo.js" defer></script> -->
 </body>
 </html>
