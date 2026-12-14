@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>캠펑 · 포트폴리오</title>
+<meta name="description" content="지도 기반 학교 커뮤니티(신한 해커톤 with SSAFY). 안드로이드에서 내 위치 표시, POI 시스템, 친구 위치 공유를 맡았습니다.">
+<script>try{var t=localStorage.getItem('site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../site.config.js"></script>
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="../../index.html"><span data-site="name">이름</span> · 포트폴리오</a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="../../index.html#projects">프로젝트</a>
+      <a href="../../index.html#stack">기술 스택</a>
+      <a href="../../index.html#contact">연락처</a>
+    </nav>
+    <button type="button" class="btn btn-icon" data-theme-toggle aria-label="테마 바꾸기">🌙</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <section class="project-hero" aria-labelledby="title">
+      <p class="breadcrumb"><a href="../../index.html#projects">← 모든 프로젝트</a></p>
+      <h1 id="title">캠펑 — 지도 기반 학교 커뮤니티</h1>
+      <p class="summary">캠퍼스 지도 위에서 실시간으로 소식을 나누는 학교 커뮤니티예요. 팀 프로젝트에서 안드로이드를 맡아 내 위치 표시, POI 시스템, 친구 위치 공유를 구현했어요.</p>
+      <dl class="facts">
+        <dt>형태</dt><dd>팀 프로젝트 (신한 해커톤 with SSAFY, 5명)</dd>
+        <dt>기간</dt><dd>2025.08.13 ~ 2025.08.30</dd>
+        <dt>맡은 역할</dt><dd>안드로이드: 내 위치 표시(Lottie 애니메이션 마커), POI 시스템(대학 캠퍼스 랜드마크 관리), 친구 위치 공유(실시간 위치 공유)</dd>
+      </dl>
+      <ul class="tags" aria-label="기술 스택">
+        <li class="tag">Jetpack Compose</li><li class="tag">MVVM</li><li class="tag">Lottie</li><li class="tag">Kotlin Coroutines</li><li class="tag">NaverMap</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="project-body container">
+    <section class="section" id="problem" aria-labelledby="h-problem">
+      <h2 id="h-problem"><span class="step">01</span> 문제</h2>
+      <p>텍스트 게시판 중심의 학교 커뮤니티는 "지금, 여기"에서 일어나는 일을 전하기에 즉시성과 현장감이 부족해요.</p>
+      <p>팀은 이를 <strong>지도 위 실시간 공유</strong>와 <strong>게시판 구조화</strong>로 풀기로 했어요. 캠퍼스 지도가 커뮤니티의 첫 화면이 되는 앱이에요. (팀 소개는 원본 저장소 README 개요 기준)</p>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="h-work">
+      <h2 id="h-work"><span class="step">02</span> 내가 한 일</h2>
+      <p>안드로이드 앱에서 아래 세 부분을 맡았어요. 나머지 기능은 팀원들이 맡았어요.</p>
+      <ul>
+        <li><strong>내 위치 표시</strong>: Lottie Compose 벡터 애니메이션 마커. 지도 카메라 이동·줌 때 NaverMap Projection API로 화면 좌표를 실시간 동기화하고, 애니메이션을 불러오지 못하면 Canvas로 그린 대체 마커를 보여 줘요.</li>
+        <li><strong>POI 시스템</strong>: 서버에서 받은 썸네일 URL을 원형 마커 비트맵으로 가공하고, Coroutines로 비동기 로딩하며 이미지 URL 기준으로 메모리 캐싱해요. 카테고리별 필터, 마커를 누르면 상세 정보 다이얼로그, 줌 레벨 기준 충돌 감지와 8방향 오프셋 배치를 만들었어요.</li>
+        <li><strong>친구 위치 공유</strong>: 친구 추가·삭제, 친구 요청 수락·거절, 친구 목록 검색. 위치 공유 요청을 알림에서 바로 수락·거절하고, 수락하면 실시간 위치 마커를 띄워요. 공유 상태는 <code>LocationSharingManager</code>로 관리해요.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="decisions" aria-labelledby="h-decisions">
+      <h2 id="h-decisions"><span class="step">03</span> 구현한 기술</h2>
+      <div class="stack">
+        <div class="decision">
+          <h3>줌 레벨 기준 충돌 감지 + 8방향 오프셋</h3>
+          <p>줌 레벨 기반으로 POI 마커의 충돌을 감지하고, 겹치는 마커는 8방향 오프셋 위치를 계산해 배치했어요.</p>
+        </div>
+        <div class="decision">
+          <h3>이미지 URL 기준 메모리 캐싱</h3>
+          <p>서버에서 받은 썸네일 URL을 원형 마커(Bitmap)로 가공하고, Kotlin Coroutines로 비동기 로딩하며, 이미지 URL 기준으로 메모리에 캐싱했어요.</p>
+        </div>
+        <div class="decision">
+          <h3>DisposableEffect로 카메라 리스너 생명주기 관리</h3>
+          <p>지도 카메라 이동·줌 때 NaverMap Projection API로 내 위치 마커의 화면 좌표를 실시간으로 맞추고, 카메라 리스너의 생명주기는 DisposableEffect로 관리했어요.</p>
+        </div>
+        <div class="decision">
+          <h3>애니메이션 실패 시 Canvas 대체 마커</h3>
+          <p>Lottie 애니메이션 로드에 실패하면 Canvas 기반 Fallback UI로 내 위치를 표시해요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="result" aria-labelledby="h-result">
+      <h2 id="h-result"><span class="step">04</span> 결과</h2>
+      <ul>
+        <li>지도에서 내 위치가 애니메이션 마커로 표시되고, 카메라 이동과 줌에도 위치가 어긋나지 않아요.</li>
+        <li>캠퍼스 랜드마크(POI)를 카테고리로 걸러 보고, 마커가 겹치지 않게 펼쳐 눌러 볼 수 있어요.</li>
+        <li>친구에게 위치 공유를 요청하고, 알림에서 바로 수락하면 지도에서 서로의 위치를 볼 수 있어요.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="demo" aria-labelledby="h-demo">
+      <h2 id="h-demo"><span class="step">05</span> 체험하기</h2>
+      <div class="demo-frame">
+        <p class="note small cp-disclaimer">원본 앱의 코드가 아니라, 제가 맡은 부분의 개념을 브라우저에서 다시 만든 데모예요. 지도, POI, 친구는 모두 가짜 샘플이고 실제 위치 권한은 요청하지 않아요.</p>
+
+        <div class="cp-layout">
+          <div class="cp-map-col">
+            <div class="cp-controls">
+              <label class="cp-zoom">
+                <span>줌 <output id="cp-zoom-out">2.0</output>배</span>
+                <input type="range" id="cp-zoom" min="1" max="4" step="0.25" value="2" aria-describedby="cp-zoom-help">
+              </label>
+              <div class="btn-row cp-zoom-btns">
+                <button type="button" class="btn btn-sm btn-icon" id="cp-zoom-minus" aria-label="축소">−</button>
+                <button type="button" class="btn btn-sm btn-icon" id="cp-zoom-plus" aria-label="확대">+</button>
+              </div>
+              <label class="cp-switch">
+                <input type="checkbox" id="cp-avoid" checked>
+                <span>충돌 회피</span>
+              </label>
+              <label class="cp-switch">
+                <input type="checkbox" id="cp-fallback">
+                <span>애니메이션 실패 가정</span>
+              </label>
+            </div>
+            <p id="cp-zoom-help" class="small muted cp-help">줌을 줄이면 마커 사이 화면 거리가 줄어 겹쳐요. 충돌 회피를 껐다 켜며 비교해 보세요.</p>
+
+            <div class="cp-chips" role="group" aria-label="카테고리 필터" id="cp-chips"></div>
+
+            <div class="cp-map-wrap">
+              <svg id="cp-map" viewBox="0 0 360 300" role="group" aria-labelledby="cp-map-title">
+                <title id="cp-map-title">가상 캠퍼스 지도</title>
+                <g id="cp-campus"></g>
+                <g id="cp-links" aria-hidden="true"></g>
+                <g id="cp-me"></g>
+                <g id="cp-friends"></g>
+                <g id="cp-pois"></g>
+              </svg>
+            </div>
+            <p class="small muted cp-status" id="cp-status" aria-live="polite"></p>
+            <ul class="cp-legend small muted" aria-label="범례">
+              <li><span class="cp-lg cp-lg-me" aria-hidden="true"></span>내 위치</li>
+              <li><span class="cp-lg cp-lg-orig" aria-hidden="true"></span>원래 위치(옮긴 마커)</li>
+              <li><span class="cp-lg cp-lg-friend" aria-hidden="true"></span>친구</li>
+            </ul>
+          </div>
+
+          <div class="cp-side">
+            <div class="cp-panel">
+              <div class="cp-panel-head">
+                <h3>알림</h3>
+                <button type="button" class="btn btn-sm" id="cp-new-req">새 요청 받기</button>
+              </div>
+              <ul class="cp-notis" id="cp-notis"></ul>
+              <p class="small muted cp-empty" id="cp-notis-empty" hidden>새 알림이 없어요.</p>
+              <p class="small cp-share-status" id="cp-share-status" role="status"></p>
+            </div>
+            <div class="cp-panel">
+              <h3><label for="cp-search">친구 목록</label></h3>
+              <input type="search" id="cp-search" class="cp-input" placeholder="이름으로 검색" autocomplete="off">
+              <ul class="cp-friend-list" id="cp-friend-list"></ul>
+              <p class="small muted cp-empty" id="cp-friend-empty" hidden>검색 결과가 없어요.</p>
+            </div>
+          </div>
+        </div>
+
+        <dialog id="cp-dialog" class="cp-dialog" aria-labelledby="cp-dlg-title">
+          <form method="dialog">
+            <p class="cp-dlg-cat" id="cp-dlg-cat"></p>
+            <h3 id="cp-dlg-title"></h3>
+            <p id="cp-dlg-desc"></p>
+            <p class="small muted" id="cp-dlg-pos"></p>
+            <div class="btn-row"><button class="btn btn-primary btn-sm" value="close">닫기</button></div>
+          </form>
+        </dialog>
+      </div>
+    </section>
+
+    <section class="section" id="links" aria-labelledby="h-links">
+      <h2 id="h-links"><span class="step">06</span> 링크</h2>
+      <ul>
+        <li><a href="https://github.com/g9g9g/campung" rel="noopener">GitHub 저장소 (g9g9g/campung, 팀 저장소 포크)</a> — 프로젝트 소개는 저장소 README에서 볼 수 있어요</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© <span data-year></span> <span data-site="name">이름</span></span>
+    <a data-site="github" href="https://github.com/g9g9g">GitHub</a>
+  </div>
+</footer>
+<script src="demo.js" defer></script>
+</body>
+</html>

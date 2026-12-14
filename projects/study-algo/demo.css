@@ -1,0 +1,3 @@
+/* study-algo 소개 페이지 전용 (범위: #demo) */
+#demo .demo-steps { margin-bottom: var(--space-5); }
+#demo .demo-steps li + li { margin-top: var(--space-2); }

@@ -1,0 +1,156 @@
+/* Crescendo 체험하기 전용 스타일. 모두 #demo 아래로 범위를 좁힌다. */
+
+#demo .cr-demo + .cr-demo { margin-top: var(--space-5); }
+#demo .cr-demo > h3 { margin-bottom: var(--space-3); }
+#demo .cr-disclaimer { margin-bottom: var(--space-4); }
+@media (max-width: 480px) {
+  #demo .cr-demo { padding: var(--space-4) var(--space-3); }
+}
+#demo h4 { font-size: var(--fs-base); margin: 0 0 var(--space-2); }
+#demo h5 { font-size: var(--fs-sm); margin: var(--space-3) 0 var(--space-1); }
+#demo figure { margin: 0; min-width: 0; }
+#demo figcaption { font-size: var(--fs-sm); color: var(--text-muted); margin-bottom: var(--space-1); }
+
+/* ---------- 조작부 ---------- */
+#demo .cr-controls { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); margin-bottom: var(--space-4); }
+#demo .cr-field { border: 0; padding: 0; margin: 0; min-width: 0; }
+#demo .cr-field legend, #demo .cr-legend { display: block; font-size: var(--fs-sm); font-weight: 700; margin-bottom: var(--space-1); padding: 0; }
+#demo .cr-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+#demo .cr-seg label { position: relative; }
+#demo .cr-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+#demo .cr-seg span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-4); font-weight: 600; font-size: var(--fs-sm); }
+#demo .cr-seg label + label span { border-left: 1px solid var(--border); }
+#demo .cr-seg input:checked + span { background: var(--accent); color: var(--accent-contrast); }
+#demo .cr-seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: -3px; }
+#demo .cr-check { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; margin-right: var(--space-4); }
+#demo .cr-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+#demo .cr-select { min-height: 40px; padding: 0 var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: inherit; }
+
+/* ---------- 표 ---------- */
+#demo .cr-table-wrap { overflow-x: auto; margin-bottom: var(--space-3); }
+#demo .cr-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+#demo .cr-table caption { text-align: left; font-weight: 700; padding-bottom: var(--space-2); }
+#demo .cr-table th, #demo .cr-table td { border-bottom: 1px solid var(--border); padding: var(--space-2); text-align: left; vertical-align: top; }
+#demo .cr-table thead th { white-space: nowrap; }
+#demo .cr-table .is-on { background: var(--accent-soft); }
+#demo .cr-table-sm { max-width: 360px; }
+#demo .cr-pick { display: inline-block; font-size: .7rem; font-weight: 700; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--accent-contrast); vertical-align: middle; }
+#demo .cr-table-notes { margin-bottom: var(--space-5); }
+
+/* ---------- 단계 표시 ---------- */
+#demo .cr-stepper { list-style: none; padding: 0; margin: 0 0 var(--space-4); display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-2); }
+#demo .cr-stepper li { margin: 0; }
+#demo .cr-stepbtn {
+  width: 100%; min-height: 44px; display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-1) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text-muted); font: inherit; font-size: var(--fs-sm); font-weight: 600; text-align: left; cursor: pointer;
+}
+#demo .cr-stepbtn:hover { color: var(--text); border-color: var(--accent); }
+#demo .cr-stepno { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid currentColor; font-size: .75rem; }
+#demo .cr-stepbtn.is-done { color: var(--text); }
+#demo .cr-stepbtn.is-done .cr-stepno::after { content: "✓"; }
+#demo .cr-stepbtn.is-done .cr-stepno { font-size: 0; }
+#demo .cr-stepbtn.is-done .cr-stepno::after { font-size: .75rem; }
+#demo .cr-stepbtn[aria-current="step"] { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+
+#demo .cr-stage { border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4); background: var(--bg); min-height: 240px; }
+#demo .cr-stage > * { animation: cr-in .25s ease-out; }
+@keyframes cr-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #demo .cr-stage > * { animation: none; } }
+#demo .cr-nav { margin-top: var(--space-3); }
+#demo .cr-nav .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---------- 악보 SVG ---------- */
+#demo .cr-score { display: block; width: 100%; height: auto; color: var(--text); }
+#demo .cr-score .cr-line, #demo .cr-score .cr-stem { stroke: currentColor; stroke-width: 1.1; }
+#demo .cr-score .cr-stem { stroke-width: 1.4; }
+#demo .cr-score .cr-head { fill: currentColor; }
+#demo .cr-score .cr-head-open { fill: none; stroke: currentColor; stroke-width: 1.8; }
+#demo .cr-score .cr-flag, #demo .cr-score .cr-clef { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+#demo .cr-score .cr-time { fill: currentColor; font: 700 21px Georgia, "Times New Roman", serif; text-anchor: middle; }
+#demo .cr-score .cr-mnum { fill: currentColor; opacity: .7; font-size: 11px; font-family: var(--font-sans); }
+#demo .cr-score .cr-hl { color: var(--accent); }
+#demo .cr-score .cr-gap { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+#demo .cr-score .cr-gap-q { fill: var(--accent); font: 700 18px var(--font-sans); text-anchor: middle; dominant-baseline: middle; }
+#demo .cr-score.is-paper { color: #2d261f; }
+#demo .cr-score.is-paper .cr-paper { fill: #f4ead2; }
+
+#demo .cr-pages { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+#demo .cr-page { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow); transition: filter .4s; }
+#demo .cr-pages.is-gray .cr-page { filter: grayscale(1) contrast(1.05); }
+#demo .cr-two { display: grid; gap: var(--space-4); }
+
+/* ---------- 엔진 분기 ---------- */
+#demo .cr-branches { list-style: none; padding: 0; display: grid; gap: var(--space-2); }
+#demo .cr-branches li { margin: 0; }
+#demo .cr-branch { display: flex; gap: var(--space-3); align-items: flex-start; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-3); background: var(--surface); }
+#demo .cr-branch.is-on { border: 2px solid var(--accent); }
+#demo .cr-branch-mark { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2); font-weight: 700; }
+#demo .cr-branch.is-on .cr-branch-mark { background: var(--accent); color: var(--accent-contrast); }
+
+/* ---------- 후처리 카드 ---------- */
+#demo .cr-cards { display: grid; gap: var(--space-4); }
+#demo .cr-card { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-4); background: var(--surface); min-width: 0; }
+#demo .cr-card h5 { margin-top: 0; font-size: var(--fs-base); }
+#demo .cr-ba { display: grid; gap: var(--space-3); }
+#demo .cr-log { margin: var(--space-3) 0 0; }
+#demo .cr-volta { display: block; width: 100%; max-width: 420px; height: auto; color: var(--text); }
+#demo .cr-volta .cr-mbox { fill: var(--surface-2); stroke: var(--border); }
+#demo .cr-volta .cr-vnum { fill: var(--text-muted); font-size: 12px; }
+#demo .cr-volta .cr-vnotes { fill: var(--text); font: 600 14px var(--font-mono); }
+#demo .cr-volta .cr-bracket { fill: none; stroke: var(--accent); stroke-width: 2; }
+#demo .cr-volta .cr-vtext { fill: var(--accent); font-weight: 700; font-size: 13px; }
+#demo .cr-volta .cr-dotfill { fill: var(--text); }
+
+/* ---------- 코드 ---------- */
+#demo .cr-code {
+  margin: var(--space-3) 0 0; padding: var(--space-3); max-width: 100%; overflow: auto;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-family: var(--font-mono); font-size: .8rem; line-height: 1.5; white-space: pre;
+}
+#demo .cr-code code { background: none; padding: 0; font-size: inherit; }
+#demo .cr-code mark { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+#demo .cr-code-sm { font-size: .74rem; }
+#demo .cr-code-tall { max-height: 420px; }
+#demo .cr-result { display: grid; gap: var(--space-4); }
+
+@media (min-width: 720px) {
+  #demo .cr-pages, #demo .cr-ba { grid-template-columns: 1fr 1fr; }
+  #demo .cr-two { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 960px) {
+  #demo .cr-result { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; }
+}
+
+/* ---------- 데모 2: CI/CD 다이어그램 ---------- */
+#demo .cr-cicd-layout { display: grid; gap: var(--space-4); }
+@media (min-width: 880px) {
+  #demo .cr-cicd-layout { grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); align-items: start; }
+  #demo .cr-panel { position: sticky; top: 72px; }
+}
+#demo .cr-cicd { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+#demo .cr-cicd .cr-group { fill: none; stroke: var(--border); stroke-dasharray: 5 4; }
+#demo .cr-cicd .cr-group.is-cluster { stroke: var(--text-muted); }
+#demo .cr-cicd .cr-gtitle { fill: var(--text-muted); font-size: 12px; font-weight: 700; }
+#demo .cr-cicd .cr-arrow { stroke: var(--text-muted); stroke-width: 1.6; }
+#demo .cr-cicd .cr-arrow.is-dashed { stroke-dasharray: 4 3; }
+#demo .cr-cicd .cr-ahead { fill: var(--text-muted); }
+#demo .cr-cicd .cr-link { stroke: var(--border); stroke-width: 2; }
+#demo .cr-cicd .cr-elabel { fill: var(--text-muted); font: 600 12px var(--font-mono); }
+#demo .cr-node { cursor: pointer; outline: none; }
+#demo .cr-node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; transition: fill .15s, stroke .15s; }
+#demo .cr-node:hover rect { stroke: var(--accent); }
+#demo .cr-node:focus-visible rect { stroke: var(--focus); stroke-width: 3.5; }
+#demo .cr-node.is-on rect { fill: var(--accent); stroke: var(--accent); }
+#demo .cr-node text { text-anchor: middle; pointer-events: none; }
+#demo .cr-node .cr-ntitle { fill: var(--text); font-size: 15px; font-weight: 700; }
+#demo .cr-node .cr-nsub { fill: var(--text-muted); font-size: 11.5px; font-family: var(--font-mono); }
+#demo .cr-node.is-on .cr-ntitle, #demo .cr-node.is-on .cr-nsub { fill: var(--accent-contrast); }
+
+#demo .cr-panel { border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4); background: var(--bg); min-width: 0; }
+#demo .cr-panel:focus { outline: none; }
+#demo .cr-panel h4 { font-size: var(--fs-lg); }
+#demo .cr-panel h5 { color: var(--accent); }
+#demo .cr-panel p { margin-bottom: var(--space-2); }
+#demo .cr-src { margin-top: var(--space-3); }
+#demo .cr-cicd-foot { margin: var(--space-4) 0 0; }

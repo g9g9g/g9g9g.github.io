@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>study_algo · 코드 시각화 도구 (데모)</title>
+<!-- 포트폴리오: 정적 호스팅용 표시. javaclient.js 가 이 값을 보고 서버 요청 없이 안내만 한다. 바뀐 점은 PORTFOLIO_CHANGES.md -->
+<script>window.CV_STATIC_HOSTING = true;</script>
+<style>.topbar .backlink { text-decoration: none; white-space: nowrap; }</style>
+<script>try { if (localStorage.getItem('cv-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}</script>
+<link rel="stylesheet" href="tokens.css?v=3">
+<link rel="stylesheet" href="style.css?v=41">
+</head>
+<body>
+<header class="topbar">
+  <a class="themebtn backlink" href="../index.html" title="study_algo 소개 페이지로 돌아가기">← 소개</a>
+  <div class="brand"><span class="logo">▶</span>코드 시각화 도구</div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="py">🧩 알고리즘 (Java · C · Python)</button>
+    <button class="tab" data-tab="sql">🗄️ SQL</button>
+  </nav>
+  <div class="sr-only" id="ui-announcement" role="status" aria-atomic="true"></div>
+  <button class="themebtn sharebtn" id="share-btn" title="알고리즘은 언어·코드·입력값, SQL은 쿼리·변경한 테이블 설정을 링크에 담아요">🔗 코드 링크 복사</button>
+  <button class="themebtn" id="theme-btn" title="라이트 / 다크 테마 바꾸기">🌙 다크</button>
+</header>
+
+<main>
+  <!-- ================= Python ================= -->
+  <section id="tab-py" class="tabpanel active">
+    <div class="layout">
+      <div class="col-left">
+        <div class="panel grow">
+          <div class="toolbar">
+            <div class="toolbar-selects">
+              <select id="code-lang" title="언어 선택"><option value="java" selected>☕ Java</option><option value="c">🅲 C</option><option value="py">🐍 Python</option></select>
+              <select id="py-example" title="예제 불러오기"></select>
+            </div>
+            <div class="toolbar-actions">
+              <button id="py-edit" class="hidden">✎ 코드 수정</button>
+              <button id="py-run" class="primary" title="코드 입력 중 Ctrl+Enter로 실행">▶ 시각화 실행 <kbd class="run-key" aria-hidden="true">Ctrl+Enter</kbd></button>
+              <button id="py-stop" class="danger hidden" title="실행 멈추기">■ 중지 <kbd>Esc</kbd></button>
+            </div>
+            <div class="run-help muted">코드 입력 중 Ctrl+Enter로 실행</div>
+          </div>
+          <div class="run-feedback">
+            <div id="py-run-status"></div>
+            <div id="py-run-detail"></div>
+            <button id="py-fix-code" class="hidden" type="button">✎ 코드 수정</button>
+            <div id="py-java-note" class="muted" role="note">Java 실행은 로컬 서버(JDK + server.py)가 필요해서 이 웹 데모에서는 실행되지 않아요. Python · C · SQL은 바로 실행돼요.</div>
+          </div>
+          <details class="runopts" id="py-runopts">
+            <summary title="긴 실행에서 필요한 구간만 기록해요"><span class="ro-title">⏩ 기록 범위</span> <span class="ro-sum" id="py-ro-sum">처음부터 모두 기록</span></summary>
+            <div class="ro-body">
+              <div class="ro-field"><label for="py-ro-from">기록 시작</label> <input id="py-ro-from" list="py-ro-fns" placeholder="줄 번호 · 함수 이름" spellcheck="false" autocomplete="off"></div>
+              <datalist id="py-ro-fns"></datalist>
+              <div class="ro-field"><label for="py-ro-max">기록 단계 수</label> <input id="py-ro-max" type="number" min="1" max="5000" step="1" inputmode="numeric"></div>
+              <div class="ro-field"><label for="py-ro-every">샘플링 간격</label> <input id="py-ro-every" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="1" aria-describedby="py-ro-every-unit"> <span id="py-ro-every-unit">단계마다 1개</span></div>
+              <button type="button" id="py-ro-reset" title="기록 범위 옵션 모두 지우기">초기화</button>
+              <div class="ro-help muted">줄 번호 칸을 클릭해도 시작 줄을 정할 수 있어요(다시 누르면 해제) · 시작 전 구간은 화면 기록 없이 빠르게 실행해요</div>
+            </div>
+          </details>
+          <div class="editor-help muted" id="py-code-help">Tab 들여쓰기 · Esc 후 Tab으로 입력칸 나가기</div>
+          <div class="editor" id="py-editor-wrap">
+            <div class="gutter" id="py-gutter"></div>
+            <textarea id="py-code" aria-describedby="py-code-help" aria-label="알고리즘 코드" spellcheck="false" autocomplete="off"></textarea>
+          </div>
+          <div class="sniphint" id="py-sniphint"></div>
+          <div class="codeview hidden" id="py-codeview" role="group" aria-label="기록된 코드 줄" aria-describedby="py-code-jump-help"></div>
+          <div class="legend hidden" id="py-legend">
+            <span class="lg lg-prev"></span>방금 실행한 줄
+            <span class="lg lg-next" aria-hidden="true">➜</span>다음 실행
+            <span class="muted" id="py-code-jump-help">↑↓ 줄 선택 · Enter로 해당 줄의 다음 기록으로 이동 · 줄 번호를 클릭하면 다음 실행의 기록 시작 줄 지정</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title" id="py-stdin-title">입력값 (stdin) <span class="muted">Python input() · C scanf · Java Scanner 로 읽혀요</span></div>
+          <textarea id="py-stdin" aria-label="실행 입력값" class="stdin" spellcheck="false" rows="3" placeholder="예) 5&#10;3 1 4 1 5"></textarea>
+        </div>
+        <div class="panel player hidden" id="py-player" role="region" tabindex="0" aria-label="실행 재생" aria-describedby="py-player-help">
+          <div class="ctrls">
+            <button data-act="first" title="처음으로">⏮</button>
+            <div class="playback-dock">
+              <button data-act="prev" title="이전 단계 (←)">◀ 이전</button>
+              <button data-act="play" class="primary" id="py-play">▶ 재생</button>
+              <button data-act="next" title="다음 단계 (→)">다음 ▶</button>
+              <output class="stepno" id="py-stepno" for="py-slider" aria-live="off"></output>
+            </div>
+            <button data-act="last" title="끝으로">⏭</button>
+            <select id="py-speed" title="재생 속도">
+              <option value="1500">느리게</option>
+              <option value="800" selected>보통</option>
+              <option value="350">빠르게</option>
+              <option value="120">매우 빠르게</option>
+            </select>
+          </div>
+          <div class="step-navigation">
+            <div class="step-slider">
+              <input type="range" id="py-slider" aria-label="실행 단계" min="0" max="0" value="0">
+              <div class="gap-track" id="py-gap-track" aria-hidden="true"></div>
+            </div>
+            <form id="py-step-form">
+              <input id="py-step-target" type="number" min="1" step="1" required aria-label="이동할 단계 번호">
+              <button type="submit">이동</button>
+            </form>
+          </div>
+          <div class="muted small" id="py-player-help">입력칸 밖에서 ← → 단계 이동 · Space 재생/멈춤 · Home/End 처음/끝</div>
+          <div class="muted small hidden" id="py-step-seq"></div>
+          <div class="muted small hidden" id="py-gap-key">┆ 기록 생략 구간</div>
+          <div class="stepinfo" id="py-stepdesc"></div>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="panel grow trace-workspace">
+          <div class="panel-title workspace-toolbar">
+            <div class="vizmode" role="group" aria-label="시각화 보기">
+              <button type="button" data-vm="mem" class="on" aria-pressed="true" aria-controls="py-memory">메모리</button>
+              <button type="button" data-vm="dot" aria-pressed="false" aria-controls="py-dot-view">도트 무대</button>
+              <button type="button" data-vm="structure" aria-pressed="false" aria-controls="py-vpanel">자료구조</button>
+            </div>
+            <button type="button" id="py-view-together" class="hidden" aria-pressed="false" aria-controls="py-memory py-vpanel">메모리와 함께 보기</button>
+          </div>
+          <div class="workspace-views">
+            <section id="py-memory" class="workspace-view" aria-label="메모리 상태">
+              <div class="view-key">프레임(호출별 변수 공간) · 객체</div>
+              <div class="viz" id="py-viz" tabindex="0" role="region" aria-label="메모리 그림">
+                <div class="placeholder">
+                  <div class="big">🧩</div>
+                  코드를 작성하고 <b>▶ 시각화 실행</b>을 누르면<br>한 줄씩 변수와 자료구조가 어떻게 바뀌는지 보여드려요.
+                  <div class="muted small">Python은 처음 실행할 때 엔진을 내려받느라 10초 정도 걸려요 · C는 브라우저에서 바로.</div>
+                </div>
+              </div>
+            </section>
+            <section id="py-dot-view" class="workspace-view hidden" aria-label="도트 무대">
+              <div class="view-key">캐릭터 = 인덱스 위치 · 오른쪽 탑 = 호출 스택 · 노란 칸 = 값 변경</div>
+              <div class="dotstage" id="py-dot" aria-hidden="true"><canvas></canvas><div class="dot-bubble hidden"></div></div>
+              <div class="view-key" id="py-dot-summary"></div>
+            </section>
+            <section class="workspace-view vpanel hidden" id="py-vpanel" aria-label="자료구조">
+              <div class="vp-tabs" role="tablist" aria-label="자료구조 보기 종류"></div>
+              <div class="vp-content" id="py-vpanel-content" role="tabpanel">
+                <div class="vp-tools"></div>
+                <div class="vp-stage" tabindex="0" role="region" aria-label="자료구조 그림"></div>
+                <div class="vp-info"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+        <section class="panel console" aria-labelledby="py-out-title">
+          <div class="panel-title console-toolbar">
+            <span id="py-out-title">출력 (stdout)</span>
+            <span id="py-out-status" role="status"></span>
+            <button type="button" id="py-out-toggle" aria-expanded="false" aria-controls="py-out-body">펼치기</button>
+          </div>
+          <pre id="py-out-preview">아직 출력이 없어요.</pre>
+          <pre id="py-out-body" class="hidden" tabindex="0" aria-label="전체 출력"></pre>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SQL ================= -->
+  <section id="tab-sql" class="tabpanel">
+    <div class="layout">
+      <div class="col-left">
+        <div class="panel">
+          <details id="sql-setup-box">
+            <summary class="panel-title">① 테이블 &amp; 데이터 <span class="muted">(CREATE / INSERT — 실행할 때마다 새로 만들어요)</span></summary>
+            <div class="editor-help muted" id="sql-setup-help">Tab 들여쓰기 · Esc 후 Tab으로 입력칸 나가기</div>
+            <div class="editor small-editor">
+              <div class="gutter" id="sql-setup-gutter"></div>
+              <textarea id="sql-setup" aria-describedby="sql-setup-help" aria-label="SQL 테이블 및 데이터 설정" spellcheck="false" autocomplete="off"></textarea>
+            </div>
+          </details>
+        </div>
+        <div class="panel grow">
+          <div class="toolbar">
+            <div class="toolbar-selects">
+              <span class="panel-title inline">② 쿼리</span>
+              <select id="sql-example" title="예제 불러오기"></select>
+            </div>
+            <div class="toolbar-actions">
+              <button id="sql-run" class="primary" title="쿼리 또는 테이블 설정 입력 중 Ctrl+Enter로 실행">▶ 시각화 실행 <kbd class="run-key" aria-hidden="true">Ctrl+Enter</kbd></button>
+            </div>
+          </div>
+          <div class="run-feedback">
+            <div id="sql-run-status"></div>
+            <div id="sql-run-detail"></div>
+            <button class="hidden" id="sql-fix-code" type="button">✎ SQL 수정</button>
+          </div>
+          <div class="editor-help muted" id="sql-code-help">Tab 들여쓰기 · Esc 후 Tab으로 입력칸 나가기</div>
+          <div class="editor">
+            <div class="gutter" id="sql-gutter"></div>
+            <textarea id="sql-code" aria-describedby="sql-code-help" aria-label="SQL 쿼리" spellcheck="false" autocomplete="off"></textarea>
+          </div>
+          <div class="hint">
+            <div class="run-help">쿼리 또는 테이블 설정 입력 중 Ctrl+Enter로 실행</div>
+            여러 문장을 쓰면 앞 문장들은 먼저 실행하고 <b>마지막 문장</b>을 시각화해요.<br>
+            SQLite 엔진이라 오라클과 다른 점이 있어요: <code>NVL</code>·<code>NVL2</code>·<code>DECODE</code>·<code>DUAL</code>·<code>MINUS</code>는 지원하도록 맞춰뒀지만 <code>ROWNUM</code>, <code>(+)</code> 조인은 안 돼요. 정수끼리 나누면 소수점이 버려져요(7/2=3).
+          </div>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="panel grow">
+          <div class="sql-head">
+            <pre class="querybox" id="sql-query"><span class="muted">쿼리를 실행하면 여기에 현재 단계에 해당하는 부분이 표시돼요.</span></pre>
+            <div class="order-ref" id="sql-order-ref"></div>
+            <div class="chips" id="sql-chips"></div>
+          </div>
+          <div class="sql-step">
+            <div class="step-title" id="sql-step-title"></div>
+            <div class="step-desc" id="sql-step-desc"></div>
+            <div class="step-body" id="sql-step-body">
+              <div class="placeholder">
+                <div class="big">🗄️</div>
+                쿼리를 실행하면 <b>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</b><br>
+                SQL의 논리적 처리 순서에 따라 중간 결과 테이블을 단계별로 보여드려요.
+              </div>
+            </div>
+          </div>
+          <div class="sql-nav" tabindex="0" role="group" aria-label="SQL 단계 이동, 왼쪽 및 오른쪽 방향키">
+            <button id="sql-prev">◀ 이전 단계</button>
+            <span id="sql-stepno" class="muted"></span>
+            <button id="sql-next" class="primary">다음 단계 ▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 포트폴리오: vendor/vendor.js 는 올리지 않으므로 불러오지 않는다(404 방지). Pyodide·sql.js 는 처음 쓸 때 CDN 에서 (assets.js, 버전 고정) -->
+<script src="common.js?v=29"></script>
+<script src="assets.js?v=2"></script>
+<script src="persist.js?v=2"></script>
+<script src="cinterp.js?v=29"></script>
+<script src="cview.js?v=28"></script>
+<script src="javaclient.js?v=29"></script>
+<script src="python-tracer.js?v=29"></script>
+<script src="runner.js?v=31"></script>
+<script src="trace-model.js?v=27"></script>
+<script src="trace-adapters.js?v=29"></script>
+<script src="trace-memory-view.js?v=35"></script>
+<script src="trace-visual-model.js?v=28"></script>
+<script src="trace-visual-layout.js?v=27"></script>
+<script src="trace-history-model.js?v=28"></script>
+<script src="trace-visual-view.js?v=31"></script>
+<script src="trace-history-view.js?v=30"></script>
+<script src="trace-player.js?v=32"></script>
+<script src="trace-editor.js?v=32"></script>
+<script src="trace-runner-ui.js?v=31"></script>
+<script src="dotview.js?v=33"></script>
+<script src="py.js?v=29"></script>
+<script src="sqlviz.js?v=33"></script>
+<script src="share.js?v=3"></script>
+</body>
+</html>

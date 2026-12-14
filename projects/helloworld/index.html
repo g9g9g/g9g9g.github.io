@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>HelloWorld · 포트폴리오</title>
+<meta name="description" content="부부 연동, 임신 주차 계산, 진통 기록 차트를 갖춘 안드로이드 앱(TEAM 마미손). 안드로이드에서 Lottie 애니메이션, 부부 연동 기능, 23개 화면 구현을 맡았습니다.">
+<script>try{var t=localStorage.getItem('site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../site.config.js"></script>
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="../../index.html"><span data-site="name">이름</span> · 포트폴리오</a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="../../index.html#projects">프로젝트</a>
+      <a href="../../index.html#stack">기술 스택</a>
+      <a href="../../index.html#contact">연락처</a>
+    </nav>
+    <button type="button" class="btn btn-icon" data-theme-toggle aria-label="테마 바꾸기">🌙</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <section class="project-hero" aria-labelledby="title">
+      <p class="breadcrumb"><a href="../../index.html#projects">← 모든 프로젝트</a></p>
+      <h1 id="title">HelloWorld</h1>
+      <p class="summary">부부 연동, 출산예정일 기반 임신 주차 계산, 진통 기록 차트를 갖춘 안드로이드 앱이에요. 6명 팀에서 안드로이드를 맡아 Lottie 애니메이션, 부부 연동 기능, 주요 화면 23개를 구현했어요.</p>
+      <dl class="facts">
+        <dt>형태</dt><dd>팀 프로젝트 (TEAM 마미손, 6명 / Android 2 · Backend 2 · BigData 1 · DevOps 1)</dd>
+        <dt>기간</dt><dd>2025.08 ~ 2025.09 (6주)</dd>
+        <dt>맡은 역할</dt><dd>안드로이드: Lottie 애니메이션, 부부 연동 기능, 주요 화면 구현</dd>
+      </dl>
+      <ul class="tags" aria-label="기술 스택">
+        <li class="tag">Jetpack Compose</li><li class="tag">MVVM</li><li class="tag">StateFlow</li><li class="tag">Navigation Compose</li><li class="tag">Lottie</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="project-body container">
+    <section class="section" id="problem" aria-labelledby="h-problem">
+      <h2 id="h-problem"><span class="step">01</span> 서비스 소개</h2>
+      <p>초대코드로 부부 계정을 잇는 <strong>부부 연동</strong>, 출산예정일로 계산하는 임신 주차, 진통 기록 차트 같은 기능이 들어간 안드로이드 앱이에요.</p>
+      <p>팀 6명이 안드로이드, 백엔드, 빅데이터, DevOps로 나눠 만들었고, 저는 안드로이드 2명 중 한 명으로 앱 화면과 애니메이션, 부부 연동을 맡았어요.</p>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="h-work">
+      <h2 id="h-work"><span class="step">02</span> 내가 한 일</h2>
+      <ul>
+        <li><strong>부부 연동</strong>: 초대코드 생성·수락 API 연동, 성별에 따른 조건부 UI(여성만 초대코드 버튼), ModalBottomSheet로 초대코드 표시, 출산예정일로 임신 주차 자동 계산(Nägele's rule)</li>
+        <li><strong>주요 화면 23개</strong>: MVVM + StateFlow 구조, 화면에 돌아올 때(ON_RESUME) 데이터 자동 갱신, Navigation Compose 타입 안전한 화면 전환, HorizontalPager 기반 다단계 온보딩</li>
+        <li><strong>Lottie 애니메이션</strong>: rememberLottieComposition으로 JSON 애니메이션 관리, onGloballyPositioned로 기준점 좌표를 추적해 동적으로 배치, rememberInfiniteTransition으로 떠다니는 요소 무한 반복, LottieClipSpec.Frame으로 특정 프레임 구간만 재생</li>
+        <li><strong>UX 애니메이션</strong>: graphicsLayer(rotationY + cameraDistance) 3D 카드 플립, HorizontalPager + animateScrollToPage 스와이프 탭 전환, Canvas + Path 인터랙티브 진통 차트(누르면 툴팁), LazyRow 가로 스크롤 차트</li>
+      </ul>
+    </section>
+
+    <section class="section" id="decisions" aria-labelledby="h-decisions">
+      <h2 id="h-decisions"><span class="step">03</span> 구현한 기술</h2>
+      <div class="stack">
+        <div class="decision">
+          <h3>MVVM + StateFlow</h3>
+          <p>23개 화면을 MVVM + StateFlow 구조로 구현했어요.</p>
+        </div>
+        <div class="decision">
+          <h3>ON_RESUME 때 자동 갱신</h3>
+          <p>LifecycleEventObserver로 화면이 ON_RESUME 될 때 데이터를 자동으로 갱신해요.</p>
+        </div>
+        <div class="decision">
+          <h3>타입 안전한 내비게이션</h3>
+          <p>Navigation Compose의 타입 안전한 화면 전환을 썼어요.</p>
+        </div>
+        <div class="decision">
+          <h3>HorizontalPager 온보딩</h3>
+          <p>HorizontalPager로 다단계 온보딩을 만들었어요.</p>
+        </div>
+        <div class="decision">
+          <h3>graphicsLayer 3D 플립</h3>
+          <p>graphicsLayer의 rotationY와 cameraDistance로 3D 카드 플립을 만들었어요.</p>
+        </div>
+        <div class="decision">
+          <h3>Canvas + Path 차트</h3>
+          <p>Canvas + Path로 인터랙티브 진통 차트(누르면 툴팁)를 그리고, LazyRow로 가로 스크롤 차트를 최적화했어요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="result" aria-labelledby="h-result">
+      <h2 id="h-result"><span class="step">04</span> 결과</h2>
+      <ul>
+        <li>주요 화면 23개를 같은 MVVM 구조로 구현했어요.</li>
+        <li>아내가 만든 초대코드를 남편이 입력해 부부 계정을 연결하고, 출산예정일만 넣으면 임신 주차가 자동으로 계산돼요.</li>
+        <li>Lottie와 Compose 애니메이션으로 카드 플립, 스와이프 탭, 인터랙티브 차트 같은 화면 반응을 만들었어요.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="demo" aria-labelledby="h-demo">
+      <h2 id="h-demo"><span class="step">05</span> 체험하기</h2>
+      <div class="demo-frame">
+        <p class="note small hw-disclaimer">원본 앱의 코드가 아니라, 제가 맡은 부분의 개념을 브라우저에서 다시 만든 데모예요. 서버 호출 없이 샘플 데이터로만 동작해요.</p>
+
+        <div class="tabs" data-tabs>
+          <div role="tablist" aria-label="데모 고르기">
+            <button type="button" role="tab" id="hw-tab-couple" aria-controls="hw-panel-couple" aria-selected="true">부부 연동</button>
+            <button type="button" role="tab" id="hw-tab-week" aria-controls="hw-panel-week" aria-selected="false">주차 계산</button>
+            <button type="button" role="tab" id="hw-tab-ui" aria-controls="hw-panel-ui" aria-selected="false">카드 · 차트</button>
+          </div>
+
+          <!-- 1. 부부 연동 -->
+          <div role="tabpanel" id="hw-panel-couple" aria-labelledby="hw-tab-couple" tabindex="0">
+            <div class="hw-split">
+              <div class="hw-phone" aria-label="휴대폰 화면 예시" role="region">
+                <div class="hw-phone-top">
+                  <div class="hw-floaters" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  <p class="hw-phone-title" id="hw-couple-who">아내 화면</p>
+                </div>
+                <div class="hw-phone-body">
+                  <fieldset class="hw-gender">
+                    <legend>성별</legend>
+                    <label><input type="radio" name="hw-gender" value="F" checked> 여성</label>
+                    <label><input type="radio" name="hw-gender" value="M"> 남성</label>
+                  </fieldset>
+
+                  <div id="hw-f-view">
+                    <p class="small">배우자에게 초대코드를 보내 연결해요.</p>
+                    <button type="button" class="btn btn-primary hw-wide" id="hw-make-code">초대코드 만들기</button>
+                  </div>
+
+                  <form id="hw-m-view" hidden novalidate>
+                    <label for="hw-code-input" class="small">아내에게 받은 초대코드 6자리</label>
+                    <input id="hw-code-input" class="hw-input hw-code-input" inputmode="numeric" maxlength="6" autocomplete="off" pattern="[0-9]{6}" aria-describedby="hw-code-msg">
+                    <button type="submit" class="btn btn-primary hw-wide">연결하기</button>
+                    <p class="small" id="hw-code-msg" aria-live="polite"></p>
+                    <p class="small muted" id="hw-code-hint"></p>
+                  </form>
+
+                  <div class="hw-linked" id="hw-linked" hidden>
+                    <p class="hw-linked-badge"><span aria-hidden="true">✓</span> 부부 연동 완료</p>
+                    <p class="small">이제 서로의 기록을 함께 볼 수 있어요. (데모)</p>
+                    <button type="button" class="btn btn-sm" id="hw-reset">처음부터 다시</button>
+                  </div>
+                </div>
+
+                <div class="hw-sheet-scrim" id="hw-scrim" hidden></div>
+                <div class="hw-sheet" id="hw-sheet" role="dialog" aria-modal="true" aria-labelledby="hw-sheet-title" hidden>
+                  <div class="hw-sheet-handle" aria-hidden="true"></div>
+                  <h3 id="hw-sheet-title">초대코드</h3>
+                  <p class="hw-code" id="hw-code" aria-live="polite"></p>
+                  <p class="small muted">남편 화면에서 이 코드를 입력하면 연결돼요. (샘플 코드)</p>
+                  <div class="btn-row">
+                    <button type="button" class="btn btn-primary btn-sm" id="hw-to-husband">남편 화면으로 전환</button>
+                    <button type="button" class="btn btn-sm" id="hw-sheet-close">닫기</button>
+                  </div>
+                </div>
+              </div>
+              <div class="hw-explain small">
+                <ol>
+                  <li><strong>여성</strong>을 고르면 "초대코드 만들기" 버튼이 보여요. 남성을 고르면 대신 코드 입력 칸이 나와요(성별 조건부 UI).</li>
+                  <li>코드를 만들면 바텀 시트에 6자리 코드가 떠요.</li>
+                  <li><strong>남편 화면으로 전환</strong>해 코드를 입력하고 연결하면 연동이 끝나요.</li>
+                </ol>
+                <p class="muted">실제 앱에서는 초대코드 생성·수락 API(<code>POST /couples/invite</code>, <code>join</code>)와 연동했어요. 이 데모는 같은 흐름을 브라우저 안의 샘플 로직으로만 보여 줘요.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 임신 주차 계산 -->
+          <div role="tabpanel" id="hw-panel-week" aria-labelledby="hw-tab-week" tabindex="0" hidden>
+            <div class="hw-split">
+              <div class="hw-phone" aria-label="휴대폰 화면 예시" role="region">
+                <div class="hw-phone-top">
+                  <div class="hw-floaters" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  <p class="hw-phone-title">임신 주차</p>
+                </div>
+                <div class="hw-phone-body">
+                  <label class="small" for="hw-edd">출산예정일</label>
+                  <input type="date" id="hw-edd" class="hw-input">
+                  <label class="small" for="hw-ref">기준 날짜</label>
+                  <div class="hw-ref-row">
+                    <input type="date" id="hw-ref" class="hw-input">
+                    <button type="button" class="btn btn-sm" id="hw-today">오늘</button>
+                  </div>
+                  <div class="hw-week-out" id="hw-week-out" aria-live="polite"></div>
+                  <div class="hw-progress" aria-hidden="true"><span id="hw-progress-bar"></span></div>
+                </div>
+              </div>
+              <div class="hw-explain small">
+                <p><strong>Nägele's rule</strong>: 출산예정일(EDD)에서 280일을 빼면 마지막 생리 시작일(LMP)이에요. 기준 날짜가 LMP에서 며칠 지났는지 세어 7로 나누면 몫이 주, 나머지가 일이에요.</p>
+                <p class="muted">아래 표는 직접 손으로 계산한 값과 데모의 계산 함수가 낸 값을 나란히 놓고 확인한 거예요.</p>
+                <div class="hw-table-wrap">
+                  <table class="hw-table">
+                    <caption class="sr-only">임신 주차 계산 확인 예시</caption>
+                    <thead><tr><th scope="col">출산예정일</th><th scope="col">기준 날짜</th><th scope="col">손 계산</th><th scope="col">함수 결과</th></tr></thead>
+                    <tbody id="hw-examples"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. 카드 플립 · 진통 차트 -->
+          <div role="tabpanel" id="hw-panel-ui" aria-labelledby="hw-tab-ui" tabindex="0" hidden>
+            <div class="hw-split">
+              <div class="hw-phone" aria-label="휴대폰 화면 예시" role="region">
+                <div class="hw-phone-top">
+                  <div class="hw-floaters" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  <p class="hw-phone-title">오늘의 기록</p>
+                </div>
+                <div class="hw-phone-body">
+                  <button type="button" class="hw-flip" id="hw-flip" aria-pressed="false">
+                    <span class="hw-flip-inner">
+                      <span class="hw-face hw-front" id="hw-front">
+                        <span class="hw-face-label">앞면</span>
+                        <span class="hw-face-main">오늘의 한 줄 기록</span>
+                        <span class="small">눌러서 뒤집기</span>
+                      </span>
+                      <span class="hw-face hw-back" id="hw-back" aria-hidden="true">
+                        <span class="hw-face-label">뒷면</span>
+                        <span class="hw-face-main">"산책하고 따뜻한 차 한 잔"</span>
+                        <span class="small">샘플 기록 · 다시 누르면 앞면</span>
+                      </span>
+                    </span>
+                  </button>
+
+                  <h3 class="hw-chart-title">진통 간격 기록 (샘플)</h3>
+                  <div class="hw-chart-scroll" id="hw-chart-scroll" tabindex="0" role="group" aria-label="진통 간격 차트, 가로로 스크롤해요">
+                    <svg id="hw-chart" class="hw-chart" role="presentation"></svg>
+                    <div class="hw-tip" id="hw-tip" role="status" hidden></div>
+                  </div>
+                  <p class="small muted hw-chart-note">막대를 누르거나 Tab으로 옮겨 가면 시간과 간격이 보여요.</p>
+                </div>
+              </div>
+              <div class="hw-explain small">
+                <p><strong>3D 카드 플립</strong>: 앱에서는 graphicsLayer의 rotationY와 cameraDistance로, 여기서는 CSS <code>perspective</code>와 <code>rotateY</code>로 만들었어요. Enter나 Space로도 뒤집혀요.</p>
+                <p><strong>진통 차트</strong>: 앱에서는 Canvas + Path로 그렸고, 여기서는 SVG로 다시 그렸어요. 차트 칸에 포커스를 두고 ←/→ 키로 가로 스크롤할 수 있어요.</p>
+                <p class="note note-warn">의학적 조언이 아니라 UI 동작을 보여 주는 데모예요. 차트의 값은 지어낸 샘플이에요.</p>
+                <p class="muted">화면 위쪽에서 천천히 떠다니는 도형은 앱의 Lottie·무한 반복 애니메이션을 CSS로 가볍게 흉내 낸 거예요. 동작 줄이기 설정을 켜면 멈춰요.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="links" aria-labelledby="h-links">
+      <h2 id="h-links"><span class="step">06</span> 링크</h2>
+      <ul>
+        <li><a href="https://github.com/g9g9g/helloworld" rel="noopener">GitHub 저장소 (g9g9g/helloworld)</a> — 프로젝트 소개는 저장소 README에서 볼 수 있어요</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© <span data-year></span> <span data-site="name">이름</span></span>
+    <a data-site="github" href="https://github.com/g9g9g">GitHub</a>
+  </div>
+</footer>
+<script src="demo.js" defer></script>
+</body>
+</html>

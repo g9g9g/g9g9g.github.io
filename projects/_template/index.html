@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<!-- 사용법: 이 폴더를 projects/<slug>/ 로 복사한 뒤 [ ] 부분을 채운다. 규칙은 저장소 README의 "구조와 작성 규칙" -->
+<title>프로젝트 이름 · 포트폴리오</title>
+<meta name="description" content="[한 줄 요약]">
+<script>try{var t=localStorage.getItem('site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- 데모가 있으면 주석을 풀고 같은 폴더에 demo.css 를 만든다 -->
+<!-- <link rel="stylesheet" href="demo.css"> -->
+<script src="../../site.config.js"></script>
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="../../index.html"><span data-site="name">이름</span> · 포트폴리오</a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="../../index.html#projects">프로젝트</a>
+      <a href="../../index.html#stack">기술 스택</a>
+      <a href="../../index.html#contact">연락처</a>
+    </nav>
+    <button type="button" class="btn btn-icon" data-theme-toggle aria-label="테마 바꾸기">🌙</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <section class="project-hero" aria-labelledby="title">
+      <p class="breadcrumb"><a href="../../index.html#projects">← 모든 프로젝트</a></p>
+      <h1 id="title">[프로젝트 이름]</h1>
+      <p class="summary">[한두 문장 요약]</p>
+      <dl class="facts">
+        <dt>형태</dt><dd>[개인 / 팀(인원·구성)]</dd>
+        <dt>기간</dt><dd>[ ]</dd>
+        <dt>맡은 역할</dt><dd>[맡은 역할]</dd>
+      </dl>
+      <ul class="tags" aria-label="기술 스택">
+        <li class="tag">[ ]</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="project-body container">
+    <section class="section" id="problem" aria-labelledby="h-problem">
+      <h2 id="h-problem"><span class="step">01</span> 문제</h2>
+      <p>[어떤 문제를 풀려고 했는지.]</p>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="h-work">
+      <h2 id="h-work"><span class="step">02</span> 내가 한 일</h2>
+      <ul>
+        <li>[ ]</li>
+      </ul>
+    </section>
+
+    <section class="section" id="decisions" aria-labelledby="h-decisions">
+      <h2 id="h-decisions"><span class="step">03</span> 기술 결정과 이유</h2>
+      <div class="stack">
+        <div class="decision">
+          <h3>[결정]</h3>
+          <p>[이유]</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="result" aria-labelledby="h-result">
+      <h2 id="h-result"><span class="step">04</span> 결과</h2>
+      <p>[결과. 근거가 있는 수치만 쓴다]</p>
+    </section>
+
+    <!-- 체험하기: 안쪽은 이 폴더의 demo.js / demo.css 로 구현한다. 다른 폴더 파일은 건드리지 않는다. -->
+    <section class="section" id="demo" aria-labelledby="h-demo">
+      <h2 id="h-demo"><span class="step">05</span> 체험하기</h2>
+      <div class="demo-frame">
+        <div class="coming-soon">데모 준비 중</div>
+      </div>
+    </section>
+
+    <section class="section" id="links" aria-labelledby="h-links">
+      <h2 id="h-links"><span class="step">06</span> 링크</h2>
+      <ul>
+        <li>[저장소 / 스토어 / 문서]</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© <span data-year></span> <span data-site="name">이름</span></span>
+    <a data-site="github" href="https://github.com/g9g9g">GitHub</a>
+  </div>
+</footer>
+<!-- 데모가 있으면 주석을 풀고 같은 폴더에 demo.js 를 만든다 -->
+<!-- <script src="demo.js" defer></script> -->
+</body>
+</html>

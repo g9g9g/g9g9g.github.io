@@ -1,0 +1,101 @@
+/* 캠펑 체험 데모 전용 (범위: #demo) */
+#demo .cp-disclaimer { margin-bottom: var(--space-4); }
+#demo .cp-layout { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 880px) { #demo .cp-layout { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+
+/* 조작부 */
+#demo .cp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+#demo .cp-zoom { display: flex; flex-direction: column; gap: 2px; flex: 1 1 160px; min-width: 0; font-size: var(--fs-sm); font-weight: 600; }
+#demo .cp-zoom input { width: 100%; accent-color: var(--accent); min-height: 28px; }
+#demo .cp-zoom-btns { gap: var(--space-2); }
+#demo .cp-switch { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; }
+#demo .cp-switch input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+#demo .cp-help { margin: var(--space-2) 0 var(--space-3); }
+
+/* 카테고리 칩 */
+#demo .cp-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+#demo .cp-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 var(--space-3);
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-muted);
+  font: inherit; font-size: var(--fs-sm); font-weight: 600; cursor: pointer;
+}
+#demo .cp-chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+#demo .cp-chip[aria-pressed="true"]::before { content: "✓"; font-size: .8em; }
+#demo .cp-chip-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cp-cat); }
+#demo .cp-chip[aria-pressed="false"] .cp-chip-dot { background: transparent; border: 2px solid var(--cp-cat); }
+
+/* 지도 */
+#demo .cp-map-wrap { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface-2); }
+#demo #cp-map { display: block; width: 100%; height: auto; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+#demo #cp-map.cp-dragging { cursor: grabbing; }
+#demo #cp-map:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+#demo .cp-ground { fill: var(--surface-2); }
+#demo .cp-lawn { fill: color-mix(in srgb, var(--ok) 22%, transparent); }
+#demo .cp-road { fill: none; stroke: var(--surface); stroke-width: 9; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#demo .cp-bldg { fill: color-mix(in srgb, var(--text-muted) 22%, var(--surface)); stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+#demo .cp-link { stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 3 2; }
+#demo .cp-orig { fill: var(--surface); stroke: var(--text-muted); stroke-width: 1.5; }
+
+#demo .cp-poi { cursor: pointer; outline: none; }
+#demo .cp-poi .cp-ring { fill: none; stroke: transparent; stroke-width: 3; }
+#demo .cp-poi:focus-visible .cp-ring, #demo .cp-poi:hover .cp-ring { stroke: var(--focus); }
+#demo .cp-dot { stroke: var(--surface); stroke-width: 2; }
+#demo .cp-glyph { fill: #fff; font-size: 11px; font-weight: 700; pointer-events: none; }
+
+/* 내 위치: 맥동하는 원 (Lottie 대신 CSS 애니메이션) */
+#demo .cp-me-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 3; }
+#demo .cp-me-pulse { fill: var(--accent); opacity: 0; transform-box: fill-box; transform-origin: center; animation: cp-pulse 2s ease-out infinite; }
+#demo .cp-me-pulse-2 { animation-delay: 1s; }
+@keyframes cp-pulse { 0% { transform: scale(.8); opacity: .45; } 100% { transform: scale(2.6); opacity: 0; } }
+#demo .cp-me-fb-outer { fill: var(--surface); stroke: var(--accent); stroke-width: 3; }
+#demo .cp-me-fb-inner { fill: var(--accent); }
+
+/* 친구 마커 */
+#demo .cp-friend-box { fill: var(--ok); stroke: var(--surface); stroke-width: 2; }
+#demo .cp-friend-glyph { fill: var(--surface); font-size: 10px; font-weight: 700; }
+#demo .cp-friend-name { fill: var(--text); font-size: 9px; font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+#demo .cp-moving .cp-friend { transition: transform .9s linear; }
+
+#demo .cp-status { margin: var(--space-2) 0 var(--space-1); min-height: 1.5em; }
+#demo .cp-legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); list-style: none; padding: 0; margin: 0; }
+#demo .cp-legend li { margin: 0; display: inline-flex; align-items: center; gap: 6px; }
+#demo .cp-lg { display: inline-block; width: 12px; height: 12px; }
+#demo .cp-lg-me { border-radius: 50%; background: var(--accent); }
+#demo .cp-lg-orig { border-radius: 50%; border: 2px solid var(--text-muted); width: 8px; height: 8px; }
+#demo .cp-lg-friend { border-radius: 3px; background: var(--ok); }
+
+/* 오른쪽: 알림과 친구 목록 */
+#demo .cp-side { display: grid; gap: var(--space-4); align-content: start; }
+#demo .cp-panel { border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4); background: var(--bg); }
+#demo .cp-panel h3 { font-size: var(--fs-base); margin: 0 0 var(--space-3); }
+#demo .cp-panel-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+#demo .cp-panel-head h3 { margin: 0; }
+#demo .cp-panel-head .btn:disabled { opacity: .55; cursor: not-allowed; }
+#demo .cp-notis, #demo .cp-friend-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+#demo .cp-notis li, #demo .cp-friend-list li { margin: 0; }
+#demo .cp-noti { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); padding: var(--space-3); }
+#demo .cp-noti p { margin: 0 0 var(--space-2); }
+#demo .cp-noti .btn-row { gap: var(--space-2); }
+#demo .cp-empty { margin: 0; }
+#demo .cp-share-status { margin: var(--space-2) 0 0; color: var(--ok); font-weight: 600; }
+#demo .cp-share-status:empty { display: none; }
+#demo .cp-input {
+  width: 100%; min-height: 44px; padding: 0 var(--space-3); margin-bottom: var(--space-3);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: inherit;
+}
+#demo .cp-friend-item { display: flex; align-items: center; gap: var(--space-3); }
+#demo .cp-avatar { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); font-weight: 700; }
+#demo .cp-friend-info { display: flex; flex-direction: column; margin-right: auto; min-width: 0; line-height: 1.3; }
+
+/* 상세 다이얼로그 */
+#demo .cp-dialog { width: min(92vw, 380px); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: var(--space-5); box-shadow: var(--shadow); }
+#demo .cp-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+#demo .cp-dlg-cat { margin: 0 0 var(--space-1); font-size: var(--fs-sm); font-weight: 700; color: var(--accent); }
+#demo .cp-dialog h3 { margin-bottom: var(--space-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  #demo .cp-me-pulse { animation: none; opacity: .18; transform: scale(1.6); }
+  #demo .cp-moving .cp-friend { transition: none; }
+}
+@media (max-width: 400px) { #demo .demo-frame { padding: var(--space-4); } }

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>study_algo · 포트폴리오</title>
+<meta name="description" content="알고리즘 코드(Python · C · Java)와 SQL이 실제로 어떻게 실행되는지 단계별로 보여주는 브라우저 시각화 도구">
+<script>try{var t=localStorage.getItem('site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../site.config.js"></script>
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="../../index.html"><span data-site="name">이름</span> · 포트폴리오</a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="../../index.html#projects">프로젝트</a>
+      <a href="../../index.html#stack">기술 스택</a>
+      <a href="../../index.html#contact">연락처</a>
+    </nav>
+    <button type="button" class="btn btn-icon" data-theme-toggle aria-label="테마 바꾸기">🌙</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <section class="project-hero" aria-labelledby="title">
+      <p class="breadcrumb"><a href="../../index.html#projects">← 모든 프로젝트</a></p>
+      <h1 id="title">study_algo — 코드 시각화 도구</h1>
+      <p class="summary">알고리즘 코드(Python · C · Java)와 SQL이 실제로 어떻게 실행되는지 한 단계씩 보여주는 브라우저 도구예요. 변수, 호출 스택(재귀), 배열 · 리스트 · 객체를 그림으로 그려요.</p>
+      <dl class="facts">
+        <dt>형태</dt><dd>단독 제작</dd>
+        <dt>실행 환경</dt><dd>브라우저 (Java만 로컬 서버 필요)</dd>
+      </dl>
+      <ul class="tags" aria-label="기술 스택">
+        <li class="tag">JavaScript</li><li class="tag">Pyodide</li><li class="tag">C 인터프리터 직접 구현</li><li class="tag">sql.js (SQLite)</li><li class="tag">Web Worker</li><li class="tag">Java JDI</li>
+      </ul>
+      <div class="btn-row" style="margin-top: var(--space-5)">
+        <a class="btn btn-primary" href="app/index.html">▶ 바로 써보기</a>
+        <a class="btn" href="https://github.com/g9g9g/study_algo" rel="noopener">GitHub 저장소</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="project-body container">
+    <section class="section" id="problem" aria-labelledby="h-problem">
+      <h2 id="h-problem"><span class="step">01</span> 문제</h2>
+      <p>코드를 실행하면 보통 마지막 출력만 보여요. 재귀 호출이 어떻게 쌓였다가 풀리는지, 포인터가 어디를 가리키는지, SQL이 어떤 순서로 행을 거르고 묶는지는 출력만으로는 보이지 않아요.</p>
+      <p>그래서 내가 쓴 코드를 <strong>실제로 실행하면서</strong> 매 단계의 상태를 그림으로 보여주는 도구를 만들었어요. 백준 · 프로그래머스 코드를 그대로 붙여 넣어 쓸 수 있게 했어요.</p>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="h-work">
+      <h2 id="h-work"><span class="step">02</span> 내가 한 일</h2>
+      <p>기획부터 구현까지 혼자 만들었어요.</p>
+      <ul>
+        <li><strong>단계별 실행 추적과 재생</strong>: 한 줄씩 실행하며 변수, 호출 스택, 배열 · 리스트 · 객체를 그림으로 보여주고, 이전/다음 · 재생 · 슬라이더 · 단축키(← → Space)로 이동</li>
+        <li><strong>세 가지 보기</strong>: 메모리 그림, 픽셀아트 <strong>도트 무대</strong>(배열 인덱스를 캐릭터가 따라 걷고 오른쪽에 호출 스택 탑), <strong>자료구조 보기</strong>(트리 · 연결 리스트 · 그래프 · 호출 트리 · 값 변화)</li>
+        <li><strong>C 인터프리터</strong>(<code>cinterp.js</code>): 변수마다 타입과 메모리 주소, 포인터 화살표, <code>malloc</code> 힙, 구조체 · 함수 포인터 · <code>qsort</code> 지원</li>
+        <li><strong>SQL 단계 분해</strong>: SELECT를 FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT 순서로 나눠 중간 결과 표 표시</li>
+        <li><strong>코드 에디터</strong>: 문법 색, 괄호 짝 표시, 자동완성(변수 타입에 맞는 메서드 목록), 단축어(<code>sout</code>, <code>fori</code> 등)</li>
+        <li><strong>편의 기능</strong>: 공유 링크, 언어별 자동 저장, 라이트/다크 테마, 프로그래머스 <code>solution</code> 함수 자동 감싸기</li>
+      </ul>
+    </section>
+
+    <section class="section" id="decisions" aria-labelledby="h-decisions">
+      <h2 id="h-decisions"><span class="step">03</span> 기술 결정과 이유</h2>
+      <div class="stack">
+        <div class="decision">
+          <h3>언어마다 실행 방식을 다르게</h3>
+          <p>Python은 브라우저 안의 실제 Python(Pyodide)에서, C는 직접 만든 교육용 인터프리터에서, SQL은 sql.js(SQLite)에서 실행해요. Java는 실제 JDK로 컴파일하고 디버거(JDI)로 한 줄씩 멈추며 상태를 읽어야 해서 로컬 서버(<code>server.py</code>)가 필요해요. 그래서 이 웹 데모에서는 Java를 빼고 안내만 보여줘요.</p>
+        </div>
+        <div class="decision">
+          <h3>C는 인터프리터를 직접 구현</h3>
+          <p>실제 컴파일러로는 단계마다 타입 · 주소 · 포인터 관계를 꺼내 보이기 어려워서 직접 만들었어요. 덕분에 NULL 역참조, 배열 범위 초과, 문자열 상수 수정, free 후 접근, double free, <code>scanf</code>의 <code>&amp;</code> 누락 같은 오류를 실제 C처럼 잡아 설명할 수 있어요. 대신 <code>goto</code>, 지정 초기화, 조건부 컴파일, C++은 지원하지 않아요.</p>
+        </div>
+        <div class="decision">
+          <h3>Web Worker에서 실행하고 기록량을 제한</h3>
+          <p>Python · C는 백그라운드(Web Worker)에서 돌려서 실행 중에도 화면이 멈추지 않고, 중지 버튼(Esc)으로 언제든 끊을 수 있어요. 무한 루프 대비로 오래 걸리면 자동으로 멈추고, 처음 1000단계(C는 2000단계)까지만 기록한 뒤 나머지는 기록 없이 끝까지 실행해요. 긴 실행은 "기록 범위"로 시작 줄 · 단계 수 · 샘플링 간격을 정할 수 있어요.</p>
+        </div>
+        <div class="decision">
+          <h3>엔진은 처음 쓸 때만, 서버 없이 공유</h3>
+          <p>Pyodide와 sql.js는 페이지를 열 때 미리 받지 않고 처음 실행할 때 버전을 고정한 CDN에서 받아요. 공유 링크는 코드를 압축해 주소의 <code>#share=</code> 부분에 담아서 서버에 아무것도 올리지 않고, 작성 중인 코드는 브라우저(localStorage)에 언어별로 자동 저장해요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="result" aria-labelledby="h-result">
+      <h2 id="h-result"><span class="step">04</span> 결과</h2>
+      <ul>
+        <li>설치 없이 브라우저에서 Python · C · SQL 코드를 한 단계씩 실행하고 상태를 그림으로 확인할 수 있어요.</li>
+        <li>같은 실행 기록을 메모리 그림, 도트 무대, 자료구조 보기(트리 · 연결 리스트 · 그래프 · 호출 트리 · 값 변화) 세 가지 방식으로 볼 수 있어요.</li>
+        <li>로컬 서버로 열면 Java까지 네 언어를 같은 화면에서 다뤄요.</li>
+        <li>저장소에 JavaScript(<code>node --test</code>)와 Python(<code>unittest</code>) 테스트가 함께 있어요.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="demo" aria-labelledby="h-demo">
+      <h2 id="h-demo"><span class="step">05</span> 체험하기</h2>
+      <div class="demo-frame">
+        <ol class="demo-steps">
+          <li>아래 버튼으로 앱을 열면 <strong>Python 예제 코드가 미리 채워져</strong> 있어요.</li>
+          <li><strong>▶ 시각화 실행</strong>을 누르세요. Python은 처음 실행할 때 엔진을 내려받느라 10초 정도 걸려요.</li>
+          <li>아래에 생긴 재생 막대에서 <strong>▶ 재생</strong> 또는 <strong>다음 ▶</strong>(→ 키)로 한 단계씩 따라가 보세요.</li>
+          <li>오른쪽 위 <strong>도트 무대</strong> · <strong>자료구조</strong> 버튼으로 보기를 바꿔 보세요. 언어 선택에서 C를 고르거나 위쪽 <strong>SQL</strong> 탭도 써 볼 수 있어요.</li>
+        </ol>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="app/index.html">▶ 바로 써보기</a>
+        </div>
+        <p class="note small" style="margin-top: var(--space-4)">Java는 로컬 JDK와 서버가 필요해서 이 웹 데모에서는 실행되지 않아요. Python · C · SQL은 바로 실행돼요. 화면이 넓을수록 보기 편해요.</p>
+      </div>
+    </section>
+
+    <section class="section" id="links" aria-labelledby="h-links">
+      <h2 id="h-links"><span class="step">06</span> 링크</h2>
+      <ul>
+        <li><a href="https://github.com/g9g9g/study_algo" rel="noopener">GitHub 저장소 (g9g9g/study_algo)</a> — 로컬에서 Java까지 쓰려면 저장소의 <code>실행.bat</code>으로 열어요</li>
+        <li><a href="app/index.html">웹 데모 (Python · C · SQL)</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© <span data-year></span> <span data-site="name">이름</span></span>
+    <a data-site="github" href="https://github.com/g9g9g">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

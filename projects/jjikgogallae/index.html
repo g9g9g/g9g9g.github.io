@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>찍고갈래? · 포트폴리오</title>
+<meta name="description" content="스토어에 출시된 React Native 포토부스 앱(팀 프로젝트). 프레임 편집기, 내 프레임 저장, 합성·인쇄 흐름 안정화, 백엔드 포토부스 API 초기 구현을 맡았어요.">
+<script>try{var t=localStorage.getItem('site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../site.config.js"></script>
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="../../index.html"><span data-site="name">이름</span> · 포트폴리오</a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="../../index.html#projects">프로젝트</a>
+      <a href="../../index.html#stack">기술 스택</a>
+      <a href="../../index.html#contact">연락처</a>
+    </nav>
+    <button type="button" class="btn btn-icon" data-theme-toggle aria-label="테마 바꾸기">🌙</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <section class="project-hero" aria-labelledby="title">
+      <p class="breadcrumb"><a href="../../index.html#projects">← 모든 프로젝트</a></p>
+      <p><span class="badge">스토어 출시</span></p>
+      <h1 id="title">찍고갈래? — 포토부스 앱</h1>
+      <p class="summary">App Store와 Google Play에 출시된 React Native 포토부스 앱을 팀으로 만들었어요. 저는 사용자가 직접 꾸미는 <strong>프레임 만들기 편집기</strong>와 <strong>내 프레임</strong> 저장, 결과물 합성·인쇄 흐름 안정화, 백엔드 포토부스 API 초기 구현을 맡았어요.</p>
+      <dl class="facts">
+        <dt>형태</dt><dd>팀 프로젝트 (5명) · 스토어 출시 모바일 앱 (iOS · Android)</dd>
+        <dt>맡은 역할</dt><dd>프레임 만들기(사용자 커스텀 프레임 편집기), 내 프레임(기기 저장·목록·삭제), 결과물 합성·인쇄 흐름 안정화, 백엔드 포토부스 도메인 API 초기 구현</dd>
+      </dl>
+      <ul class="tags" aria-label="기술 스택">
+        <li class="tag">React Native</li><li class="tag">TypeScript</li><li class="tag">React Native Skia</li><li class="tag">Kotlin</li><li class="tag">TurboModule</li><li class="tag">Spring Boot</li><li class="tag">AWS S3</li>
+      </ul>
+      <div class="btn-row" style="margin-top: var(--space-5)">
+        <a class="btn btn-primary" href="#demo">▶ 웹 프레임 편집기 체험하기</a>
+      </div>
+      <p class="small jg-store-links">스토어:
+        <a href="https://apps.apple.com/kr/app/%EC%B0%8D%EA%B3%A0%EA%B0%88%EB%9E%98/id6828482327" target="_blank" rel="noopener noreferrer">App Store<span class="sr-only"> (새 탭)</span></a> ·
+        <a href="https://play.google.com/store/apps/details?id=com.fourcut.app" target="_blank" rel="noopener noreferrer">Google Play<span class="sr-only"> (새 탭)</span></a>
+      </p>
+    </section>
+  </div>
+
+  <div class="project-body container">
+    <section class="section" id="problem" aria-labelledby="h-problem">
+      <h2 id="h-problem"><span class="step">01</span> 문제</h2>
+      <p>포토부스 앱에서 사용자가 직접 만든 프레임은 <strong>편집 화면에서 본 그대로 저장되고, 그대로 인쇄</strong>돼야 해요. 화면에서는 멀쩡하던 글자가 저장하면 □로 깨지거나 위치가 어긋나면 결과물을 믿을 수 없어요.</p>
+      <p>또 프레임은 서버가 아니라 <strong>기기 안에</strong> 저장되기 때문에, 저장이나 삭제가 중간에 끊겨도 반쯤 남은 프레임이 생기지 않아야 하고, 갤러리 사진·번들 이미지처럼 플랫폼마다 다른 파일 경로도 안정적으로 다뤄야 했어요.</p>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="h-work">
+      <h2 id="h-work"><span class="step">02</span> 내가 한 일</h2>
+      <p>팀 프로젝트에서 앱 전체가 아니라 아래 영역을 맡았어요.</p>
+      <ul>
+        <li><strong>프레임 편집기</strong>: 세로형/가로형 캔버스에 배경(색·사진), 텍스트, 스티커를 배치하고 드래그로 이동·크기 조절. 팔레트 + RGB 슬라이더 + HEX 입력 색상 선택기(바텀시트를 화면 1/3 높이로 띄우고 캔버스를 실시간으로 축소). 앱 로고 기본 스티커, 저장할 때 프레임 이름 지정(카드 폭을 실측해 8자 제한)</li>
+        <li><strong>편집 화면 = 저장 = 인쇄 결과 일치</strong>: 화면 캡처 대신 Skia 오프스크린 렌더링으로 인쇄용 고해상도(1200px) 합성. 편집 미리보기와 최종 합성이 같은 드로잉 로직을 공유</li>
+        <li><strong>내 프레임(기기 로컬 저장)</strong>: 앱 전용 폴더에 프레임별 폴더(설정 JSON + 미리보기 + 이미지)로 저장. 하단 탭 "내 프레임" 그리드, 크게 보기·삭제, + 카드로 새 프레임 만들기. 촬영 후 프레임 목록은 썸네일 미리 렌더링·지연 로드와 중복 합성 제거로 표시 지연 개선</li>
+        <li><strong>네이티브 모듈(Kotlin · Objective-C++ TurboModule)</strong>: 파일 복사·읽기·쓰기·폴더 목록·삭제 API, 앱 저장 폴더 밖 접근 차단</li>
+        <li><strong>인쇄·촬영 안정화</strong>: 일부 기기에서 인쇄 미리보기 디코딩이 실패하던 문제를 비트맵 직접 디코딩으로, 카메라 전환 시 이전 카메라 세션이 남던 문제를 카메라 재마운트로 해결</li>
+        <li><strong>백엔드(Spring Boot)</strong>: 프레임·촬영 세션·사진 합성·영상 업로드 및 QR 생성 API 초기 구현, Swagger API 문서화</li>
+      </ul>
+    </section>
+
+    <section class="section" id="decisions" aria-labelledby="h-decisions">
+      <h2 id="h-decisions"><span class="step">03</span> 기술 결정과 이유</h2>
+      <div class="stack">
+        <div class="decision">
+          <h3>화면 캡처 대신 Skia 오프스크린 렌더링</h3>
+          <p>화면 캡처 대신 Skia 오프스크린 렌더링으로 인쇄용 고해상도(1200px) 이미지를 합성했어요. 편집 미리보기와 최종 합성이 같은 드로잉 로직을 공유해 편집 화면 = 저장 = 인쇄 결과가 일치해요.</p>
+        </div>
+        <div class="decision">
+          <h3>한글 11,172자 지원 서체 + 글자별 폴백 서체</h3>
+          <p>쌍자음·겹모음이 □로 깨지던 문제를 한글 11,172자를 모두 지원하는 서체로 바꿔 해결했어요. 한글과 가나·한자는 폴백 서체를 따로 두어 글자마다 맞는 서체로 그려지게 했어요.</p>
+        </div>
+        <div class="decision">
+          <h3>상대 경로 기록 + 원자적 저장</h3>
+          <p>iOS 앱 경로 변경에 대비해 파일 위치를 상대 경로로 기록했어요. 설정 파일은 마지막에 원자적으로 기록하고, 삭제는 이름 변경 후 삭제로 처리해 반쯤 저장·삭제된 상태를 막았어요.</p>
+        </div>
+        <div class="decision">
+          <h3>파일 작업은 TurboModule 네이티브 모듈로</h3>
+          <p>Kotlin · Objective-C++로 파일 복사·읽기·쓰기·폴더 목록·삭제 API를 만들고, 앱 저장 폴더 밖으로는 접근하지 못하게 막았어요.</p>
+        </div>
+        <div class="decision">
+          <h3>얼굴이 담긴 사진·영상은 비공개 스토리지 + 서명 URL</h3>
+          <p>백엔드에서 사진·영상을 비공개 스토리지(AWS S3)에 두고, 만료 기한이 있는 서명 URL로만 접근하도록 설계했어요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="result" aria-labelledby="h-result">
+      <h2 id="h-result"><span class="step">04</span> 결과</h2>
+      <h3 class="jg-sub">내가 맡은 부분</h3>
+      <ul>
+        <li>App Store와 Google Play에 출시된 앱에서 사용자가 프레임을 직접 만들고, 기기에 저장해 다시 쓰고, 인쇄할 수 있어요.</li>
+        <li>텍스트 위치 보정 후 편집·저장 좌표 오차 <strong>0.1% 이내</strong> (원본 앱 기준).</li>
+        <li>촬영 후 프레임 목록은 썸네일 미리 렌더링·지연 로드, 중복 합성 제거로 표시 지연을 줄였어요.</li>
+      </ul>
+      <h3 class="jg-sub">팀 전체 결과</h3>
+      <p>팀은 이 포토부스 앱을 App Store와 Google Play에 출시했어요. 위에 적은 영역 밖의 기능은 다른 팀원들의 작업이에요.</p>
+      <h3 class="jg-sub">해결한 문제</h3>
+      <ul class="jg-issues" role="list">
+        <li class="jg-issue">
+          <h4>한글 쌍자음·겹모음이 □로 깨짐</h4>
+          <dl>
+            <dt>해결</dt><dd>한글 11,172자를 지원하는 서체로 교체하고, 글자별 폴백 서체(한글 / 가나·한자)를 분리했어요.</dd>
+          </dl>
+        </li>
+        <li class="jg-issue">
+          <h4>저장 후 텍스트 위치가 어긋남</h4>
+          <dl>
+            <dt>해결</dt><dd>기준선 차이를 Paragraph 렌더링으로 맞추고 시스템 글꼴 배율을 제외해 편집·저장 좌표 오차를 0.1% 이내로 맞췄어요.</dd>
+          </dl>
+        </li>
+        <li class="jg-issue">
+          <h4>갤러리 사진(<code>content://</code> 경로)을 Skia가 읽지 못해 저장이 멈춤</h4>
+          <dl>
+            <dt>해결</dt><dd>사진을 캐시로 복사해 해결했어요.</dd>
+          </dl>
+        </li>
+        <li class="jg-issue">
+          <h4>릴리스 빌드에서만 번들 이미지 경로가 달라져 로고가 안 나옴</h4>
+          <dl>
+            <dt>해결</dt><dd>릴리스 빌드에서도 로고가 나오도록 해결했어요.</dd>
+          </dl>
+        </li>
+        <li class="jg-issue">
+          <h4>반쯤 저장·삭제된 프레임이 남을 수 있음</h4>
+          <dl>
+            <dt>해결</dt><dd>설정 파일을 마지막에 원자적으로 기록하고, 삭제는 이름 변경 후 삭제로 처리해 막았어요.</dd>
+          </dl>
+        </li>
+        <li class="jg-issue">
+          <h4>카메라 전환 시 이전 카메라 세션이 남음</h4>
+          <dl>
+            <dt>해결</dt><dd>카메라를 다시 마운트해 해결했어요.</dd>
+          </dl>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="demo" aria-labelledby="h-demo">
+      <h2 id="h-demo"><span class="step">05</span> 체험하기</h2>
+      <p class="note small">이 편집기는 원본 앱의 코드가 아니라, 제가 맡은 부분(프레임 편집기 · 내 프레임 저장 · 미리보기와 결과물의 같은 그리기 로직)의 개념을 보여 주는 웹 재현이에요.</p>
+      <div class="demo-frame">
+        <noscript><p>이 데모는 JavaScript가 켜져 있어야 동작해요.</p></noscript>
+        <div class="jg-editor" id="jg-editor">
+          <div class="jg-stage-col">
+            <div class="jg-stage" id="jg-stage">
+              <canvas id="jg-canvas" width="400" height="600" tabindex="0" aria-label="프레임 편집 캔버스" aria-describedby="jg-canvas-help">프레임 편집 캔버스. 오른쪽 컨트롤과 요소 목록으로도 편집할 수 있어요.</canvas>
+            </div>
+            <p id="jg-canvas-help" class="small muted jg-help">요소를 끌어서 옮기고, 선택 상자 오른쪽 아래 손잡이로 크기를 바꿔요. 키보드: "요소 목록"에서 고른 뒤 화살표 키로 이동(Shift는 크게), <kbd>+</kbd>/<kbd>-</kbd>로 크기, <kbd>Delete</kbd>로 삭제, <kbd>Esc</kbd>로 선택 해제.</p>
+
+            <div class="jg-picker" id="jg-picker" role="dialog" aria-modal="false" aria-labelledby="jg-picker-title">
+              <div class="jg-picker-head">
+                <h3 id="jg-picker-title">색 고르기</h3>
+                <span class="jg-picker-preview" id="jg-picker-preview" aria-hidden="true"></span>
+                <button type="button" class="btn btn-sm" id="jg-picker-close">완료</button>
+              </div>
+              <div class="jg-palette" id="jg-palette" role="group" aria-label="팔레트"></div>
+              <div class="jg-rgb">
+                <label for="jg-r">R</label><input type="range" id="jg-r" min="0" max="255" step="1"><output id="jg-r-out" for="jg-r">0</output>
+                <label for="jg-g">G</label><input type="range" id="jg-g" min="0" max="255" step="1"><output id="jg-g-out" for="jg-g">0</output>
+                <label for="jg-b">B</label><input type="range" id="jg-b" min="0" max="255" step="1"><output id="jg-b-out" for="jg-b">0</output>
+              </div>
+              <div class="jg-hex">
+                <label for="jg-hex">HEX</label>
+                <input type="text" id="jg-hex" inputmode="text" autocomplete="off" spellcheck="false" maxlength="7" aria-describedby="jg-hex-hint">
+                <span id="jg-hex-hint" class="small muted">예: #FF8FAB</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="jg-controls">
+            <div class="jg-group">
+              <h3>캔버스</h3>
+              <div class="jg-seg" role="group" aria-label="캔버스 방향">
+                <button type="button" class="btn btn-sm" data-orient="portrait" aria-pressed="true">세로형</button>
+                <button type="button" class="btn btn-sm" data-orient="landscape" aria-pressed="false">가로형</button>
+              </div>
+            </div>
+
+            <div class="jg-group">
+              <h3>배경</h3>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm" id="jg-bg-color"><span class="jg-swatch" id="jg-bg-swatch" aria-hidden="true"></span>배경 색</button>
+                <button type="button" class="btn btn-sm" id="jg-photo-btn">배경 사진 고르기</button>
+                <button type="button" class="btn btn-sm" id="jg-photo-clear" hidden>사진 빼기</button>
+              </div>
+              <input type="file" id="jg-photo" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true">
+              <p class="small muted jg-tip">선택 사항이에요. 고른 사진은 이 브라우저 안에서만 쓰이고 어디에도 올라가지 않아요.</p>
+            </div>
+
+            <div class="jg-group">
+              <h3>추가하기</h3>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm" id="jg-add-text">텍스트 추가</button>
+              </div>
+              <p class="small muted jg-tip" id="jg-sticker-label">스티커</p>
+              <div class="jg-stickers" id="jg-stickers" role="group" aria-labelledby="jg-sticker-label"></div>
+              <p class="small muted jg-tip" id="jg-hangul-label">한글 확인용 예시 (쌍자음·겹모음)</p>
+              <div class="btn-row" role="group" aria-labelledby="jg-hangul-label">
+                <button type="button" class="btn btn-sm" data-sample="똠방각하">"똠방각하" 넣기</button>
+                <button type="button" class="btn btn-sm" data-sample="꽊">"꽊" 넣기</button>
+              </div>
+            </div>
+
+            <div class="jg-group">
+              <h3 id="jg-layers-title">요소 목록</h3>
+              <ul class="jg-layers" id="jg-layers" aria-labelledby="jg-layers-title"></ul>
+            </div>
+
+            <div class="jg-group jg-inspector" id="jg-inspector" hidden>
+              <h3>선택한 요소</h3>
+              <div class="jg-field" id="jg-text-field">
+                <label for="jg-text">글자</label>
+                <input type="text" id="jg-text" maxlength="20" autocomplete="off">
+              </div>
+              <div class="jg-field">
+                <label for="jg-size">크기</label>
+                <input type="range" id="jg-size" min="16" max="200" step="1">
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm" id="jg-el-color"><span class="jg-swatch" id="jg-el-swatch" aria-hidden="true"></span>색</button>
+                <button type="button" class="btn btn-sm" id="jg-el-delete">삭제</button>
+              </div>
+            </div>
+
+            <div class="jg-group">
+              <h3>저장과 내보내기</h3>
+              <div class="jg-field">
+                <label for="jg-name">프레임 이름 (최대 8자)</label>
+                <div class="jg-name-row">
+                  <input type="text" id="jg-name" maxlength="8" autocomplete="off" placeholder="예: 우리의 하루" aria-describedby="jg-name-count">
+                  <span id="jg-name-count" class="small muted" aria-live="polite">0/8</span>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-primary" id="jg-save">내 프레임에 저장</button>
+                <button type="button" class="btn btn-sm" id="jg-export">PNG로 내보내기</button>
+              </div>
+              <p class="small muted jg-tip">미리보기와 PNG 내보내기는 같은 그리기 함수를 써요. 미리보기는 화면 크기로 줄여 그리고, 내보내기는 화면 밖 캔버스에 긴 변 1200px로 다시 그려요.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="jg-status" id="jg-status" role="status" aria-live="polite"></p>
+
+        <div class="jg-mine">
+          <h3 id="jg-mine-title">내 프레임</h3>
+          <p class="small muted">이 브라우저에만 저장돼요. 다른 기기나 브라우저에서는 보이지 않아요.</p>
+          <ul class="jg-grid" id="jg-grid" aria-labelledby="jg-mine-title"></ul>
+        </div>
+
+        <dialog class="jg-dialog" id="jg-view" aria-labelledby="jg-view-title">
+          <div class="jg-dialog-head">
+            <h3 id="jg-view-title">프레임 크게 보기</h3>
+            <button type="button" class="btn btn-sm" id="jg-view-close">닫기</button>
+          </div>
+          <canvas id="jg-view-canvas" width="400" height="600" aria-label="저장한 프레임 크게 보기"></canvas>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-primary" id="jg-view-edit">이 프레임으로 편집</button>
+            <button type="button" class="btn btn-sm" id="jg-view-export">PNG로 내보내기</button>
+            <button type="button" class="btn btn-sm" id="jg-view-delete">삭제</button>
+          </div>
+        </dialog>
+      </div>
+    </section>
+
+    <section class="section" id="links" aria-labelledby="h-links">
+      <h2 id="h-links"><span class="step">06</span> 링크</h2>
+      <ul>
+        <li><a href="https://apps.apple.com/kr/app/%EC%B0%8D%EA%B3%A0%EA%B0%88%EB%9E%98/id6828482327" target="_blank" rel="noopener noreferrer">App Store에서 보기<span class="sr-only"> (새 탭)</span></a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.fourcut.app" target="_blank" rel="noopener noreferrer">Google Play에서 보기<span class="sr-only"> (새 탭)</span></a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© <span data-year></span> <span data-site="name">이름</span></span>
+    <a data-site="github" href="https://github.com/g9g9g">GitHub</a>
+  </div>
+</footer>
+<script src="demo.js" defer></script>
+</body>
+</html>

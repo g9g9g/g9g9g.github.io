@@ -1,0 +1,4 @@
+/* shinsegae 페이지 전용: 문제 → 타깃 → 제안 목록 (범위: .idea) */
+.idea .ptp { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-3); margin: 0; font-size: var(--fs-sm); }
+.idea .ptp dt { font-weight: 700; color: var(--accent); }
+.idea .ptp dd { margin: 0; }

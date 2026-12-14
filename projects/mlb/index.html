@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>MLB 승부 예측 · 포트폴리오</title>
+<meta name="description" content="MLB 경기 데이터 수집부터 미래 정보 누수 없는 피처 설계, 모델 검증, 매일 예측과 결과 대조 자동화까지 혼자 만든 학습용 데이터 파이프라인">
+<script>try{var t=localStorage.getItem('site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../../site.config.js"></script>
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="container">
+    <a class="site-brand" href="../../index.html"><span data-site="name">이름</span> · 포트폴리오</a>
+    <nav class="site-nav" aria-label="사이트">
+      <a href="../../index.html#projects">프로젝트</a>
+      <a href="../../index.html#stack">기술 스택</a>
+      <a href="../../index.html#contact">연락처</a>
+    </nav>
+    <button type="button" class="btn btn-icon" data-theme-toggle aria-label="테마 바꾸기">🌙</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <section class="project-hero" aria-labelledby="title">
+      <p class="breadcrumb"><a href="../../index.html#projects">← 모든 프로젝트</a></p>
+      <h1 id="title">MLB 승부 예측</h1>
+      <p class="summary">MLB 경기 데이터를 모으고, 미래 정보가 섞이지 않는 피처로 승패를 예측하고, 매일 예측을 기록해 다음 날 실제 결과와 자동으로 대조하는 데이터 파이프라인이에요. 성능을 올리려다 실패한 실험까지 기록하면서 이 문제의 성능 한계를 확인했어요.</p>
+      <dl class="facts">
+        <dt>형태</dt><dd>개인 프로젝트</dd>
+        <dt>맡은 역할</dt><dd>데이터 수집 · 피처 설계 · 모델링 · 자동화 · 대시보드</dd>
+        <dt>용도</dt><dd>학습용 데이터 파이프라인 프로젝트 (베팅 용도 아님)</dd>
+        <dt>데이터 출처</dt><dd>MLB Stats API, Baseball Savant (Statcast)</dd>
+      </dl>
+      <ul class="tags" aria-label="기술 스택">
+        <li class="tag">Python</li><li class="tag">pandas</li><li class="tag">scikit-learn</li><li class="tag">Streamlit</li><li class="tag">MLB Stats API</li><li class="tag">Statcast</li>
+      </ul>
+      <div class="btn-row" style="margin-top: var(--space-5)">
+        <a class="btn btn-primary" href="#demo">▶ 대시보드 체험하기</a>
+        <a class="btn" href="https://github.com/g9g9g/mlb_data_pipeLine" rel="noopener">GitHub 저장소</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="project-body container">
+    <section class="section" id="problem" aria-labelledby="h-problem">
+      <h2 id="h-problem"><span class="step">01</span> 문제</h2>
+      <p>야구 한 경기의 승패는 선발투수 한 명, 몇십 번의 타석으로 갈려서 예측하기 어려워요. 그런데 더 큰 함정은 <strong>미래 정보 누수(look-ahead)</strong>였어요.</p>
+      <p>API에서 받는 팀 · 투수 스탯은 <strong>시즌이 끝난 시점의 누적치</strong>예요. 이걸 그대로 피처로 쓰면 4월 경기를 예측하면서 9월까지의 성적을 보는 셈이라 성능이 실제보다 좋아 보여요. 실제로 누적치를 쓴 모델은 홀드아웃 AUC가 0.630이었지만, 누수를 없앤 뒤의 진짜 성능은 0.57~0.58대였어요.</p>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="h-work">
+      <h2 id="h-work"><span class="step">02</span> 내가 한 일</h2>
+      <p>수집부터 대시보드까지 혼자 만들었어요.</p>
+      <ul>
+        <li><strong>수집</strong>: MLB Stats API로 2015~2026 경기 일정, 스코어, 선발투수, 게임로그를 수집해 Parquet으로 저장. Statcast 타석 데이터로 xwOBA 등 기대 지표 수집</li>
+        <li><strong>피처</strong>: 경기 시작 시점 기준(point-in-time) 롤링 집계로 look-ahead 제거. 자체 Elo 레이팅 구현. 휴식일 · 이동거리, 파크팩터, 부상자 명단, 날씨 등 피처 실험</li>
+        <li><strong>모델</strong>: LogisticRegression과 HistGradientBoosting 비교(학습 2021~23 / 테스트 2024 / 홀드아웃 2025). 실험 결과를 바탕으로 Elo + 선발투수 지표 중심의 간결한 모델로 정리</li>
+        <li><strong>자동화</strong>: Windows 작업 스케줄러로 매일 오전 6시에 수집 → 피처 갱신 → 예측 → 결과 대조 자동 실행</li>
+        <li><strong>대시보드</strong>: 매일 예측을 기록하고 다음 날 실제 결과와 자동 대조. Streamlit 대시보드에 경기별 예측 카드, 적중률 추이, 모델 신뢰도, 팀 Elo 표시</li>
+      </ul>
+    </section>
+
+    <section class="section" id="decisions" aria-labelledby="h-decisions">
+      <h2 id="h-decisions"><span class="step">03</span> 기술 결정과 이유</h2>
+      <div class="stack">
+        <div class="decision">
+          <h3>시즌 누적치 대신 경기 시점 기준(point-in-time) 피처</h3>
+          <p>시즌 누적 스탯을 버리고, 팀 · 투수 · 타자의 <em>경기별</em> 기록을 따로 받아 "그 경기 이전까지"만 잘라 롤링 집계했어요(팀 최근 15경기, 선발투수 최근 5선발). 과거 날짜로 예측을 검증할 때도 대상일 경기가 자기 레이팅과 스탯에 섞여 들어가지 않게 그날을 제외하는 처리를 넣었어요.</p>
+        </div>
+        <div class="decision">
+          <h3>Elo를 직접 구현하고 그리드서치로 조정</h3>
+          <p>팀 강도를 시즌을 가로질러 순차로 계산하고, 매 경기 "경기 전" 레이팅만 기록해 누수가 없게 했어요. 모델링 결과 가장 강력한 단일 피처였고, K · 홈 어드밴티지 · 시즌 리버전을 그리드서치해 K=4, 홈 어드밴티지 24, 리버전 없음으로 바꾼 것이 실제로 성능을 올린 변경이었어요.</p>
+        </div>
+        <div class="decision">
+          <h3>피처를 더하는 대신 lean 피처셋 선택</h3>
+          <p>부상자 명단, 모멘텀, xwOBA, 뜬공비율, 학습 시즌 확장까지 시도했지만 홀드아웃 AUC가 움직이지 않았어요. 그래서 실제 예측에는 Elo + 선발투수 ERA/WHIP/K9 + 휴식일 차이의 5개 피처만 쓰는 로지스틱 회귀를 두었어요. 시즌당 약 2,400경기, 학습 3시즌은 트리 모델에 부족해서 LogisticRegression이 HistGradientBoosting보다 거의 항상 나았어요.</p>
+        </div>
+        <div class="decision">
+          <h3>예측을 먼저 기록하고 나중에 자동 대조</h3>
+          <p>콘솔에 출력만 하면 예측이 맞았는지 사후 검증을 할 수 없어서, 경기 전 확률을 경기 고유 ID와 함께 기록하고 이미 기록된 경기는 덮어쓰지 않게 했어요. 다음 실행 때 끝난 경기만 실제 스코어로 채워 적중 여부를 계산해요. 경기 고유 ID로 맞추기 때문에 같은 팀끼리 하루 두 번 하는 더블헤더도 헷갈리지 않아요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="result" aria-labelledby="h-result">
+      <h2 id="h-result"><span class="step">04</span> 결과</h2>
+      <ul>
+        <li><strong>홀드아웃(2025) AUC 0.58</strong>: 전체 피처셋 0.582, 실제 예측에 쓰는 lean 모델 0.574 <span class="small muted">(PROGRESS.md 9번)</span></li>
+        <li><strong>캘리브레이션 오차(ECE) 0.009</strong>: 정확히는 0.0094. 40~70% 구간은 예측과 실제의 차이가 대부분 1%p 이내 <span class="small muted">(PROGRESS.md 19번)</span></li>
+        <li><strong>성능 한계 결론</strong>: 피처 · 데이터 추가 실험이 연속으로 개선에 실패해, 이 데이터와 문제 정의로는 홀드아웃 AUC 0.57~0.58대가 사실상 천장이라고 정리했어요. <span class="small muted">(PROGRESS.md 9 · 19 · 21번)</span></li>
+      </ul>
+      <p class="note small">이 프로젝트는 베팅 용도가 아닌 <strong>학습용 데이터 파이프라인 프로젝트</strong>예요. 데이터 출처는 MLB Stats API와 Baseball Savant(Statcast)예요.</p>
+    </section>
+
+    <section class="section" id="demo" aria-labelledby="h-demo">
+      <h2 id="h-demo"><span class="step">05</span> 체험하기</h2>
+      <div class="demo-frame">
+        <p class="note small mlb-disclaimer">원본 앱(Streamlit)의 코드가 아니라, 저장소에 실제로 남아 있는 예측 샘플과 PROGRESS.md 기록만으로 만든 정적 웹 재현이에요. 서버나 API 호출 없이 미리 옮겨 둔 JSON을 읽어요.</p>
+        <div class="tabs mlb-tabs" data-tabs>
+          <div role="tablist" aria-label="대시보드 보기">
+            <button type="button" role="tab" id="mlb-tab-pred" aria-controls="mlb-panel-pred" aria-selected="true">예측 카드</button>
+            <button type="button" role="tab" id="mlb-tab-exp" aria-controls="mlb-panel-exp" aria-selected="false">실패한 실험</button>
+            <button type="button" role="tab" id="mlb-tab-perf" aria-controls="mlb-panel-perf" aria-selected="false">성능 · 캘리브레이션</button>
+            <button type="button" role="tab" id="mlb-tab-track" aria-controls="mlb-panel-track" aria-selected="false">예측 추적</button>
+          </div>
+          <div role="tabpanel" id="mlb-panel-pred" aria-labelledby="mlb-tab-pred" tabindex="0">
+            <div class="mlb-loading" data-mlb-slot="pred">데이터를 불러오는 중…</div>
+          </div>
+          <div role="tabpanel" id="mlb-panel-exp" aria-labelledby="mlb-tab-exp" tabindex="0" hidden>
+            <div class="mlb-loading" data-mlb-slot="exp">데이터를 불러오는 중…</div>
+          </div>
+          <div role="tabpanel" id="mlb-panel-perf" aria-labelledby="mlb-tab-perf" tabindex="0" hidden>
+            <div class="mlb-loading" data-mlb-slot="perf">데이터를 불러오는 중…</div>
+          </div>
+          <div role="tabpanel" id="mlb-panel-track" aria-labelledby="mlb-tab-track" tabindex="0" hidden>
+            <div class="mlb-loading" data-mlb-slot="track">데이터를 불러오는 중…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="links" aria-labelledby="h-links">
+      <h2 id="h-links"><span class="step">06</span> 링크</h2>
+      <ul>
+        <li><a href="https://github.com/g9g9g/mlb_data_pipeLine" rel="noopener">GitHub 저장소 (g9g9g/mlb_data_pipeLine)</a> — 실험 기록은 저장소의 <code>PROGRESS.md</code>에 있어요</li>
+        <li>데이터 출처: <a href="https://statsapi.mlb.com" rel="noopener">MLB Stats API</a>, <a href="https://baseballsavant.mlb.com" rel="noopener">Baseball Savant (Statcast)</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>© <span data-year></span> <span data-site="name">이름</span></span>
+    <a data-site="github" href="https://github.com/g9g9g">GitHub</a>
+  </div>
+</footer>
+<script src="demo.js" defer></script>
+</body>
+</html>

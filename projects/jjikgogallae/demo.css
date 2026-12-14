@@ -1,0 +1,149 @@
+/* =====================================================================
+ *  찍고갈래? 페이지 전용 스타일
+ *  - 소개 영역: .jg- 접두어 클래스만 사용
+ *  - 데모(웹 프레임 편집기): #demo 아래로 범위를 좁힌다
+ * ===================================================================== */
+
+/* ---------- 소개 영역 ---------- */
+.jg-store-links { margin-top: var(--space-4); color: var(--text-muted); }
+.jg-sub { margin-top: var(--space-5); }
+.jg-issues { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
+@media (min-width: 640px) { .jg-issues { grid-template-columns: repeat(2, 1fr); } }
+.jg-issues li + li { margin-top: 0; }
+.jg-issue { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4); }
+.jg-issue h4 { margin: 0 0 var(--space-2); font-size: var(--fs-base); line-height: 1.4; }
+.jg-issue h4::before { content: "문제 · "; color: var(--accent); font-size: var(--fs-sm); }
+.jg-issue dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-3); margin: 0; font-size: var(--fs-sm); }
+.jg-issue dt { font-weight: 700; color: var(--text-muted); }
+.jg-issue dd { margin: 0; }
+
+/* ---------- 데모: 레이아웃 ---------- */
+#demo .jg-editor { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  #demo .jg-editor { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+  #demo .jg-stage-col { position: sticky; top: 72px; }
+}
+#demo .jg-stage {
+  display: flex; justify-content: center; align-items: center;
+  padding: var(--space-3); border-radius: var(--radius);
+  background: var(--surface-2); border: 1px solid var(--border);
+  scroll-margin-top: 72px;
+}
+#demo #jg-canvas {
+  display: block; width: 300px; max-width: 100%; height: auto;
+  touch-action: none; cursor: default;
+  border-radius: 4px; box-shadow: var(--shadow);
+  transition: width .25s ease;
+  background: #fff;
+}
+#demo .jg-help { margin: var(--space-2) 0 0; }
+#demo kbd { font-size: .8em; }
+
+#demo .jg-controls { display: grid; gap: var(--space-4); min-width: 0; }
+#demo .jg-group h3 { font-size: var(--fs-base); margin-bottom: var(--space-2); }
+#demo .jg-tip { margin: var(--space-2) 0; }
+#demo .btn-row { gap: var(--space-2); }
+#demo .jg-seg { display: flex; gap: var(--space-2); }
+#demo .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+#demo .jg-swatch { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--border); flex: none; }
+
+#demo .jg-stickers { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+#demo .jg-sticker-btn { min-width: 52px; min-height: 52px; padding: 4px; border-radius: var(--radius-sm); display: inline-flex; flex-direction: column; gap: 0; font-size: .7rem; font-weight: 600; line-height: 1.1; }
+#demo .jg-sticker-btn canvas { width: 32px; height: 32px; }
+#demo .jg-sticker-btn.is-logo canvas { width: 56px; height: 32px; }
+
+#demo .jg-layers { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-1); }
+#demo .jg-layers li { margin: 0; }
+#demo .jg-layer {
+  width: 100%; min-height: 40px; padding: 0 var(--space-3);
+  display: flex; align-items: center; gap: var(--space-2);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-sm); text-align: left; cursor: pointer;
+}
+#demo .jg-layer:hover { background: var(--surface-2); }
+#demo .jg-layer[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+#demo .jg-layer .jg-layer-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+#demo .jg-empty { color: var(--text-muted); font-size: var(--fs-sm); }
+
+#demo .jg-inspector { border: 1px solid var(--accent); border-radius: var(--radius); padding: var(--space-3) var(--space-4); }
+#demo .jg-field { display: grid; gap: var(--space-1); margin-bottom: var(--space-3); }
+#demo .jg-field label { font-size: var(--fs-sm); font-weight: 600; }
+#demo input[type="text"] {
+  min-height: 40px; width: 100%; padding: 0 var(--space-3);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text); font: inherit;
+}
+#demo input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 32px; }
+#demo .jg-name-row { display: flex; gap: var(--space-2); align-items: center; }
+#demo .jg-name-row input { flex: 1; min-width: 0; }
+#demo .jg-name-row span { flex: none; min-width: 2.5em; text-align: right; }
+
+#demo .jg-status { min-height: 1.65em; margin: var(--space-4) 0 0; font-size: var(--fs-sm); font-weight: 600; }
+#demo .jg-status.is-error { color: var(--warn); }
+
+/* ---------- 데모: 색상 선택기 (넓은 화면: 캔버스 아래 패널) ---------- */
+#demo .jg-picker {
+  display: none; margin-top: var(--space-3);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4); box-shadow: var(--shadow);
+}
+#demo .jg-picker.is-open { display: block; }
+#demo .jg-picker-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); }
+#demo .jg-picker-head h3 { margin: 0; font-size: var(--fs-base); margin-right: auto; }
+#demo .jg-picker-preview { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); flex: none; }
+#demo .jg-palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-2); margin-bottom: var(--space-2); }
+#demo .jg-chip { min-height: 36px; border-radius: var(--radius-sm); border: 1px solid var(--border); cursor: pointer; padding: 0; }
+#demo .jg-chip[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; }
+#demo .jg-rgb { display: grid; grid-template-columns: 1.2em 1fr 2.6em; align-items: center; gap: 0 var(--space-2); font-size: var(--fs-sm); font-weight: 600; }
+#demo .jg-rgb output { text-align: right; font-family: var(--font-mono); font-weight: 400; }
+#demo .jg-hex { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); font-size: var(--fs-sm); font-weight: 600; }
+#demo .jg-hex input { width: 7.5em; flex: none; font-family: var(--font-mono); text-transform: uppercase; }
+#demo .jg-hex input[aria-invalid="true"] { border-color: var(--warn); }
+
+/* ---------- 데모: 좁은 화면에서는 하단 시트(화면 1/3 높이) ---------- */
+@media (max-width: 719px) {
+  #demo .jg-picker {
+    display: block; visibility: hidden;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    height: 33.333vh; height: calc(100dvh / 3);
+    margin: 0; overflow-y: auto; overscroll-behavior: contain;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-bottom: 0;
+    transform: translateY(100%);
+    transition: transform .25s ease, visibility 0s linear .25s;
+  }
+  #demo .jg-picker.is-open { visibility: visible; transform: none; transition: transform .25s ease; }
+  #demo .jg-picker-head { position: sticky; top: calc(-1 * var(--space-3)); background: var(--surface); padding-top: var(--space-1); z-index: 1; }
+  #demo .jg-palette { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
+  #demo .jg-chip { min-height: 32px; }
+}
+
+/* ---------- 데모: 내 프레임 ---------- */
+#demo .jg-mine { margin-top: var(--space-5); border-top: 1px solid var(--border); padding-top: var(--space-5); }
+#demo .jg-mine h3 { margin-bottom: var(--space-1); }
+#demo .jg-grid { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+#demo .jg-grid li { margin: 0; }
+#demo .jg-card { height: 100%; display: flex; flex-direction: column; gap: var(--space-2); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-2); }
+#demo .jg-thumb { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; background: var(--surface-2); border-radius: var(--radius-sm); overflow: hidden; }
+#demo .jg-thumb img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
+#demo .jg-card-name { font-weight: 700; font-size: .875rem; letter-spacing: -.01em; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+#demo .jg-card .btn-row { gap: var(--space-1); }
+#demo .jg-card .btn { flex: 1 1 auto; min-height: 36px; padding: 0 var(--space-2); font-size: .8rem; }
+#demo .jg-new {
+  width: 100%; height: 100%; min-height: 180px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
+  border: 2px dashed var(--border); border-radius: var(--radius); background: transparent; color: var(--text-muted);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+#demo .jg-new:hover { border-color: var(--accent); color: var(--accent); }
+#demo .jg-new .jg-plus { font-size: 2rem; line-height: 1; }
+
+/* ---------- 데모: 크게 보기 대화상자 ---------- */
+#demo .jg-dialog {
+  width: min(92vw, 720px); max-height: 92vh; padding: var(--space-4);
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+#demo .jg-dialog::backdrop { background: rgba(0, 0, 0, .55); }
+#demo .jg-dialog-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+#demo .jg-dialog-head h3 { margin: 0 auto 0 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#demo #jg-view-canvas { display: block; margin: 0 auto var(--space-3); border-radius: 4px; box-shadow: var(--shadow); }

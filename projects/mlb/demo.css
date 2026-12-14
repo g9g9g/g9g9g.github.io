@@ -1,0 +1,100 @@
+/* MLB 승부 예측 데모 전용 (범위: #demo) */
+#demo .mlb-disclaimer { margin-bottom: var(--space-4); }
+#demo .mlb-tabs [role="tabpanel"] { min-width: 0; }
+#demo .mlb-tabs [role="tabpanel"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-sm); }
+#demo .mlb-loading { padding: var(--space-6) 0; color: var(--text-muted); text-align: center; }
+#demo .mlb-panel > * + * { margin-top: var(--space-4); }
+#demo .mlb-panel h3 { margin: 0 0 var(--space-1); font-size: var(--fs-lg); }
+#demo .mlb-panel h4 { margin: var(--space-6) 0 var(--space-1); font-size: var(--fs-base); }
+#demo .mlb-panel-head p { margin: 0; }
+#demo .mlb-ref {
+  display: inline-block; font-size: .72rem; line-height: 1.4; padding: 0 6px; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--text-muted); white-space: nowrap; vertical-align: middle; cursor: help;
+}
+
+/* 예측 카드 */
+#demo .mlb-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+#demo .mlb-controls select {
+  min-height: 36px; padding: 0 var(--space-3); border-radius: var(--radius-sm); max-width: 100%;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-sm);
+}
+#demo .mlb-controls .btn[aria-pressed="false"] { background: var(--surface-2); }
+#demo .mlb-games { list-style: none; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
+@media (min-width: 640px) { #demo .mlb-games { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { #demo .mlb-games { grid-template-columns: repeat(3, 1fr); } }
+#demo .mlb-game {
+  margin: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-3) var(--space-4);
+}
+#demo .mlb-game-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); align-items: center; }
+#demo .mlb-matchup { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+#demo .mlb-team { display: flex; flex-direction: column; min-width: 0; padding: var(--space-2); border-radius: var(--radius-sm); border: 1px solid transparent; }
+#demo .mlb-team strong { overflow-wrap: anywhere; line-height: 1.35; }
+#demo .mlb-team .small { overflow-wrap: anywhere; }
+#demo .mlb-team.is-pick { border-color: var(--accent); background: var(--accent-soft); }
+#demo .mlb-side { font-size: .72rem; font-weight: 700; color: var(--text-muted); }
+#demo .mlb-prob { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-2); }
+#demo .mlb-prob-num strong { font-size: var(--fs-lg); }
+#demo .mlb-pick { font-size: var(--fs-sm); font-weight: 700; color: var(--accent); }
+#demo .mlb-bar { position: relative; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+#demo .mlb-bar-fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 999px; }
+#demo .mlb-bar-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--text); opacity: .5; }
+#demo .mlb-foot { margin-top: var(--space-3); }
+
+/* 실험 타임라인 */
+#demo .mlb-timeline { list-style: none; padding: 0 0 0 var(--space-5); margin-left: var(--space-2); border-left: 2px solid var(--border); }
+#demo .mlb-exp { position: relative; margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+#demo .mlb-exp::before {
+  content: ""; position: absolute; left: calc(-1 * var(--space-5) - 9px); top: 18px;
+  width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--text-muted);
+}
+#demo .mlb-exp.is-improved::before { background: var(--ok); border-color: var(--ok); }
+#demo .mlb-exp.is-worse::before { background: var(--warn); border-color: var(--warn); }
+#demo .mlb-exp h4 { margin: var(--space-1) 0; font-size: var(--fs-base); }
+#demo .mlb-exp p { margin: var(--space-1) 0 0; }
+#demo .mlb-exp-head { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+#demo .mlb-exp-tag { font-size: .75rem; font-weight: 700; padding: 1px var(--space-2); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text-muted); }
+#demo .mlb-exp.is-improved .mlb-exp-tag { color: var(--ok); border: 1px solid var(--ok); background: transparent; }
+#demo .mlb-exp.is-worse .mlb-exp-tag { color: var(--warn); background: var(--warn-soft); }
+#demo .mlb-exp-auc { font-family: var(--font-mono); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+#demo .mlb-ceiling h4 { margin-top: 0; }
+#demo .mlb-ceiling ul { margin-bottom: 0; }
+
+/* 성능 */
+#demo .mlb-kpis, #demo .mlb-cal { list-style: none; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: 1fr; }
+@media (min-width: 640px) { #demo .mlb-kpis { grid-template-columns: repeat(3, 1fr); } #demo .mlb-cal { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { #demo .mlb-cal { grid-template-columns: repeat(3, 1fr); } }
+#demo .mlb-kpi, #demo .mlb-cal li {
+  margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-3) var(--space-4);
+}
+#demo .mlb-kpi strong { font-size: var(--fs-xl); line-height: 1.3; }
+#demo .mlb-cal strong { font-size: var(--fs-base); }
+#demo .mlb-kpi .mlb-ref, #demo .mlb-cal .mlb-ref { margin-top: var(--space-1); }
+#demo .mlb-seg { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+#demo .mlb-seg .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+#demo .mlb-chart-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-3); }
+#demo .mlb-chart { display: block; width: 100%; max-width: 760px; height: auto; }
+#demo .mlb-chart .mlb-grid { stroke: var(--border); stroke-width: 1; }
+#demo .mlb-chart .mlb-axis, #demo .mlb-chart .mlb-label { fill: var(--text-muted); font-size: 13px; font-family: var(--font-sans); }
+#demo .mlb-chart .mlb-val { fill: var(--text); font-size: 13px; font-weight: 700; font-family: var(--font-sans); }
+#demo .mlb-chart .mlb-barrect { fill: var(--text-muted); opacity: .55; }
+#demo .mlb-chart .mlb-barrect.is-serving { fill: var(--accent); opacity: 1; }
+#demo .mlb-chart .mlb-barrect.is-leak { fill: var(--warn); opacity: .9; }
+#demo .mlb-details summary { cursor: pointer; font-size: var(--fs-sm); color: var(--accent); min-height: 32px; }
+#demo .mlb-table-wrap { overflow-x: auto; }
+#demo .mlb-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+#demo .mlb-table th, #demo .mlb-table td { padding: var(--space-2); border-bottom: 1px solid var(--border); text-align: left; }
+#demo .mlb-table td { font-family: var(--font-mono); white-space: nowrap; }
+#demo .mlb-table thead th { color: var(--text-muted); font-weight: 600; }
+
+/* 예측 추적 다이어그램 */
+#demo .mlb-flow-box { width: 100%; min-width: 0; }
+#demo .mlb-flow { display: block; max-width: 100%; height: auto; }
+#demo .mlb-flow .mlb-node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+#demo .mlb-flow .mlb-node.is-track rect { fill: var(--accent-soft); stroke: var(--accent); }
+#demo .mlb-flow .mlb-node-num { fill: var(--accent); font-size: 13px; font-weight: 700; font-family: var(--font-sans); }
+#demo .mlb-flow .mlb-node-name { fill: var(--text); font-size: 15px; font-weight: 700; font-family: var(--font-sans); }
+#demo .mlb-flow .mlb-edge { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
+#demo .mlb-flow .mlb-arrowhead { fill: var(--text-muted); }
+#demo .mlb-steps li + li { margin-top: var(--space-2); }
