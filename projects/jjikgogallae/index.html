@@ -8,7 +8,10 @@
 <meta name="description" content="스토어에 출시된 React Native 포토부스 앱(팀 프로젝트). 프레임 편집기, 내 프레임 저장, 합성·인쇄 흐름 안정화, 백엔드 포토부스 API 초기 구현을 맡았어요.">
 <script>try{var t=localStorage.getItem('site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/proto.css">
 <link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="proto-extra.css">
+<script src="../../assets/proto.js" defer></script>
 <script src="../../site.config.js"></script>
 <script src="../../assets/site.js" defer></script>
 </head>
@@ -41,7 +44,8 @@
         <li class="tag">React Native</li><li class="tag">TypeScript</li><li class="tag">React Native Skia</li><li class="tag">Kotlin</li><li class="tag">TurboModule</li><li class="tag">Spring Boot</li><li class="tag">AWS S3</li>
       </ul>
       <div class="btn-row" style="margin-top: var(--space-5)">
-        <a class="btn btn-primary" href="#demo">▶ 웹 프레임 편집기 체험하기</a>
+        <a class="btn btn-primary" href="#prototype">▶ 앱 프로토타입 써 보기</a>
+        <a class="btn" href="#demo">웹 프레임 편집기 체험하기</a>
       </div>
       <p class="small jg-store-links">스토어:
         <a href="https://apps.apple.com/kr/app/%EC%B0%8D%EA%B3%A0%EA%B0%88%EB%9E%98/id6828482327" target="_blank" rel="noopener noreferrer">App Store<span class="sr-only"> (새 탭)</span></a> ·
@@ -51,6 +55,401 @@
   </div>
 
   <div class="project-body container">
+    <section class="section proto-section" id="prototype" aria-labelledby="h-proto">
+      <div class="section-head">
+        <h2 id="h-proto">프로토타입</h2>
+        <p>앱의 화면 흐름(찰칵 → 안내사항 → 레이아웃 → 촬영 → 사진 선택 → 프레임 고르기·저장, 내 프레임 → 프레임 만들기, 갤러리)을 그대로 따라 눌러 볼 수 있어요. 폰 안의 버튼을 누르거나 화면 목록에서 원하는 화면으로 바로 이동해 보세요.</p>
+      </div>
+      <p class="proto-note jgp-disclaimer">원본 앱 저장소의 화면 코드(화면 구성, 문구, 색, 내비게이션)를 근거로 다시 그린 프로토타입이며 실제 앱 캡처가 아니에요. 사진·이름은 샘플 데이터이고, 로그인·촬영·저장·인쇄·QR은 흉내만 낼 뿐 서버나 기기와 통신하지 않아요. 화면 목록의 <strong>내 구현</strong> 배지는 제가 구현한 화면(내 프레임, 프레임 만들기), <strong>팀원</strong> 배지는 다른 팀원이 구현한 화면이에요.</p>
+
+      <svg class="jgp-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+        <symbol id="jgi-back" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="jgi-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+        <symbol id="jgi-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="jgi-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+        <symbol id="jgi-camera" viewBox="0 0 24 24"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H8l1.6-2.2h4.8L16 7h3.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+        <symbol id="jgi-frame" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8.6" y="5.2" width="6.8" height="4.6" fill="currentColor"/><rect x="8.6" y="11.4" width="6.8" height="4.6" fill="currentColor"/></symbol>
+        <symbol id="jgi-gallery" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m5.5 17 4.5-5 3.5 3.5 2-2 3 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15.5" cy="8.5" r="1.6" fill="currentColor"/></symbol>
+        <symbol id="jgi-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9M7 17H4.5A1.5 1.5 0 0 1 3 15.5v-5A1.5 1.5 0 0 1 4.5 9h15a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="13.5" width="10" height="7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+        <symbol id="jgi-save" viewBox="0 0 24 24"><path d="M12 3.5v11m-4.5-4.5L12 14.5 16.5 10M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="jgi-share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="jgi-qr" viewBox="0 0 24 24"><path d="M3.5 3.5h6.5v6.5H3.5zM14 3.5h6.5v6.5H14zM3.5 14h6.5v6.5H3.5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM18 14h2.5v2H18zM14 18h2v2.5h-2z" fill="currentColor"/></symbol>
+        <symbol id="jgi-text" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="jgi-sticker" viewBox="0 0 24 24"><path d="M20 13.5V5.5A1.5 1.5 0 0 0 18.5 4h-13A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20h8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 20v-5a1.5 1.5 0 0 1 1.5-1.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/></symbol>
+        <symbol id="jgi-rotate" viewBox="0 0 24 24"><path d="M19 8a8 8 0 0 0-14.3 1M5 16a8 8 0 0 0 14.3-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M19.5 3.5V8.5h-5M4.5 20.5v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="jgi-logo" viewBox="0 0 120 100"><rect x="8" y="22" width="104" height="70" rx="18" fill="#161616"/><rect x="40" y="10" width="40" height="18" rx="6" fill="#161616"/><circle cx="60" cy="57" r="24" fill="#F8F8F8"/><circle cx="60" cy="57" r="15" fill="#161616"/><circle cx="54" cy="51" r="4.5" fill="#F8F8F8"/><circle cx="94" cy="36" r="5" fill="#FFD84D"/></symbol>
+        <symbol id="jgs-logo" viewBox="0 0 120 100"><use href="#jgi-logo"/></symbol>
+        <symbol id="jgs-heart" viewBox="0 0 100 100"><path d="M50 88S10 62 10 35a20 20 0 0 1 40-6 20 20 0 0 1 40 6c0 27-40 53-40 53z" fill="#F25C7A" stroke="#1C1B19" stroke-width="4" stroke-linejoin="round"/></symbol>
+        <symbol id="jgs-star" viewBox="0 0 100 100"><path d="m50 8 12 27 29 3-22 20 7 29-26-15-26 15 7-29-22-20 29-3z" fill="#FFD84D" stroke="#1C1B19" stroke-width="4" stroke-linejoin="round"/></symbol>
+        <symbol id="jgs-sparkle" viewBox="0 0 100 100"><path d="M50 6c4 26 18 40 44 44-26 4-40 18-44 44-4-26-18-40-44-44 26-4 40-18 44-44z" fill="#9BD3F5" stroke="#1C1B19" stroke-width="4" stroke-linejoin="round"/></symbol>
+        <symbol id="jgs-flower" viewBox="0 0 100 100"><g fill="#FFB3C7" stroke="#1C1B19" stroke-width="4"><circle cx="50" cy="26" r="17"/><circle cx="74" cy="44" r="17"/><circle cx="64" cy="72" r="17"/><circle cx="36" cy="72" r="17"/><circle cx="26" cy="44" r="17"/></g><circle cx="50" cy="50" r="12" fill="#FFD84D" stroke="#1C1B19" stroke-width="4"/></symbol>
+        <symbol id="jgs-note" viewBox="0 0 100 100"><path d="M38 72V20l44-10v52" fill="none" stroke="#1C1B19" stroke-width="7" stroke-linejoin="round"/><ellipse cx="28" cy="74" rx="14" ry="11" fill="#6B4EA0" stroke="#1C1B19" stroke-width="4"/><ellipse cx="72" cy="64" rx="14" ry="11" fill="#6B4EA0" stroke="#1C1B19" stroke-width="4"/></symbol>
+        <symbol id="jgs-crown" viewBox="0 0 100 100"><path d="M12 78 8 30l24 20 18-32 18 32 24-20-4 48z" fill="#FFC93C" stroke="#1C1B19" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="62" r="6" fill="#E8543E"/></symbol>
+        <symbol id="jgs-speech" viewBox="0 0 100 100"><path d="M14 18h72a6 6 0 0 1 6 6v40a6 6 0 0 1-6 6H44L24 88l4-18H14a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z" fill="#fff" stroke="#1C1B19" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="44" r="5" fill="#1C1B19"/><circle cx="50" cy="44" r="5" fill="#1C1B19"/><circle cx="68" cy="44" r="5" fill="#1C1B19"/></symbol>
+      </svg>
+
+      <div class="proto-stage">
+        <div class="proto jgp" id="jgp" data-proto data-start="home" data-app-name="찍고갈래?"
+             style="--app-bg:#F8F8F8; --app-surface:#FFFFFF; --app-surface-2:#F2F3F5; --app-text:#111111; --app-muted:#6E7480; --app-border:#EDEEF0; --app-primary:#161616; --app-on-primary:#FFFFFF; --app-danger:#D8342B; --app-tabbar-bg:#FFFFFF;">
+
+          <!-- 찰칵 탭: 홈 -->
+          <section data-screen="home" data-title="찰칵 (홈)" data-owner="team">
+            <div class="jgp-topbar">
+              <button type="button" class="jgp-iconbtn jgp-muted-icon" data-dialog-open="jgp-settings" aria-label="설정 열기"><svg aria-hidden="true"><use href="#jgi-gear"/></svg></button>
+            </div>
+            <div class="jgp-hero">
+              <svg class="jgp-logo" viewBox="0 0 120 100" aria-hidden="true"><use href="#jgi-logo"/></svg>
+              <h3 class="jgp-wordmark" data-screen-title>찍고갈래?</h3>
+            </div>
+            <div class="jgp-actions">
+              <button type="button" class="jgp-primary" data-jg-gate="guide">촬영하기</button>
+              <button type="button" class="jgp-primary" data-jg-gate="layout" data-jg-source="album">앨범에서 선택</button>
+            </div>
+          </section>
+
+          <!-- 로그인 (모달) -->
+          <section data-screen="login" data-title="로그인" data-owner="team">
+            <div class="jgp-topbar jgp-topbar-start">
+              <button type="button" class="jgp-iconbtn" data-back aria-label="닫기"><svg aria-hidden="true"><use href="#jgi-close"/></svg></button>
+            </div>
+            <div class="jgp-hero">
+              <svg class="jgp-logo jgp-logo-sm" viewBox="0 0 120 100" aria-hidden="true"><use href="#jgi-logo"/></svg>
+              <h3 class="jgp-wordmark jgp-wordmark-sm">찍고갈래?</h3>
+              <p class="jgp-guide">로그인하고 시작해요</p>
+            </div>
+            <div class="jgp-actions">
+              <label class="jgp-consent"><input type="checkbox" id="jgp-consent"> <span>만 14세 이상이며, 이용약관과 개인정보처리방침에 동의합니다</span></label>
+              <p class="jgp-legal"><button type="button" class="jgp-link" data-toast="프로토타입에서는 문서를 열지 않아요">이용약관</button><button type="button" class="jgp-link" data-toast="프로토타입에서는 문서를 열지 않아요">개인정보처리방침</button></p>
+              <button type="button" class="jgp-primary" data-jg-login="kakao" disabled>카카오로 시작하기</button>
+              <button type="button" class="jgp-primary" data-jg-login="google" disabled>구글로 시작하기</button>
+              <button type="button" class="jgp-primary" data-jg-login="apple" disabled>Apple로 계속하기</button>
+            </div>
+          </section>
+
+          <!-- 안내사항 -->
+          <section data-screen="guide" data-title="안내사항" data-owner="team" data-tab-of="home">
+            <div class="jgp-topbar jgp-topbar-start">
+              <button type="button" class="jgp-iconbtn" data-back aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#jgi-back"/></svg></button>
+            </div>
+            <div class="jgp-guide-body">
+              <h3 class="jgp-screen-title">안내사항</h3>
+              <ol class="jgp-notices">
+                <li>타이머는 6초</li>
+                <li>촬영하기 누르면 바로 촬영</li>
+                <li>QR로 사진, 영상 저장</li>
+              </ol>
+            </div>
+            <div class="jgp-actions">
+              <button type="button" class="jgp-primary" data-go="layout" data-jg-source="camera">레이아웃 고르기</button>
+            </div>
+          </section>
+
+          <!-- 레이아웃 선택 -->
+          <section data-screen="layout" data-title="레이아웃 선택" data-owner="team">
+            <div class="jgp-topbar jgp-topbar-start">
+              <button type="button" class="jgp-iconbtn" data-back aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#jgi-back"/></svg></button>
+              <h3 class="proto-sr-only">레이아웃 선택</h3>
+            </div>
+            <div class="jgp-cards">
+              <button type="button" class="jgp-layout-card" data-jg-layout="portrait" aria-label="세로형 레이아웃">
+                <span class="jgp-sheet jgp-sheet-portrait" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="jgp-card-label">세로형</span>
+              </button>
+              <button type="button" class="jgp-layout-card" data-jg-layout="landscape" aria-label="가로형 레이아웃">
+                <span class="jgp-sheet jgp-sheet-landscape" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="jgp-card-label">가로형</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 촬영 -->
+          <section data-screen="capture" data-title="촬영" data-owner="team" class="jgp-capture">
+            <h3 class="proto-sr-only">촬영</h3>
+            <div class="jgp-cam" aria-hidden="true"><span class="jgp-cam-person"></span><span class="jgp-cam-person jgp-cam-person-2"></span></div>
+            <div class="jgp-flash" aria-hidden="true"></div>
+            <div class="jgp-cam-pick" id="jgp-cam-pick">
+              <p class="jgp-pick-title">어느 카메라로 찍을까요?</p>
+              <div class="jgp-pick-row">
+                <button type="button" class="jgp-pick-btn" data-jg-cam="front" aria-label="전면 카메라로 촬영">전면</button>
+                <button type="button" class="jgp-pick-btn" data-jg-cam="back" aria-label="후면 카메라로 촬영">후면</button>
+              </div>
+            </div>
+            <button type="button" class="jgp-rotate" id="jgp-rotate" hidden aria-label="기기를 돌려주세요. 눌러서 촬영으로 이동">
+              <svg aria-hidden="true"><use href="#jgi-rotate"/></svg>
+              <span class="jgp-rotate-title">기기를 돌려주세요!</span>
+              <span class="jgp-rotate-hint">프로토타입에서는 눌러서 넘어가요</span>
+            </button>
+            <div class="jgp-shoot-ui" id="jgp-shoot-ui" hidden>
+              <span class="jgp-countdown" id="jgp-countdown" aria-hidden="true">6</span>
+              <div class="jgp-shoot-footer">
+                <span class="jgp-progress" id="jgp-progress" aria-live="polite">1/8</span>
+                <button type="button" class="jgp-shutter" id="jgp-shutter" aria-label="바로 촬영"></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 사진 선택 -->
+          <section data-screen="photo" data-title="사진 선택" data-owner="team">
+            <div class="jgp-topbar jgp-topbar-start">
+              <button type="button" class="jgp-iconbtn" data-jg-leave="shots" aria-label="홈으로"><svg aria-hidden="true"><use href="#jgi-home"/></svg></button>
+            </div>
+            <h3 class="jgp-screen-title jgp-title-sm">사진을 선택해주세요</h3>
+            <div class="jgp-select-body">
+              <div class="jgp-select-preview"><div class="jgp-strip-host" id="jgp-photo-strip"></div></div>
+              <div class="jgp-select-side">
+                <p class="jgp-count" id="jgp-photo-count" aria-live="polite">사진 선택 (0/4)</p>
+                <ul class="jgp-shots" id="jgp-shots"></ul>
+              </div>
+            </div>
+            <div class="jgp-actions">
+              <button type="button" class="jgp-primary" id="jgp-photo-next" data-go="result" disabled>다음</button>
+            </div>
+          </section>
+
+          <!-- 앨범에서 선택 -->
+          <section data-screen="album" data-title="앨범에서 선택" data-owner="team">
+            <div class="jgp-topbar jgp-topbar-start">
+              <button type="button" class="jgp-iconbtn" data-back aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#jgi-back"/></svg></button>
+            </div>
+            <h3 class="jgp-screen-title jgp-title-sm">앨범에서 사진을 골라주세요</h3>
+            <p class="jgp-count jgp-count-center" id="jgp-album-count" aria-live="polite">0/4장 선택</p>
+            <div class="proto-body jgp-album-body"><ul class="jgp-album-grid" id="jgp-album-grid"></ul></div>
+            <div class="jgp-actions">
+              <button type="button" class="jgp-primary" id="jgp-album-next" data-go="result" disabled>다음</button>
+            </div>
+          </section>
+
+          <!-- 결과: 프레임 고르기·인쇄·저장·QR -->
+          <section data-screen="result" data-title="프레임 고르기·저장" data-owner="team">
+            <div class="jgp-topbar jgp-topbar-start">
+              <button type="button" class="jgp-iconbtn" data-jg-leave="result" aria-label="홈으로"><svg aria-hidden="true"><use href="#jgi-home"/></svg></button>
+              <h3 class="proto-sr-only">결과물</h3>
+            </div>
+            <div class="jgp-result-preview">
+              <button type="button" class="jgp-strip-btn" data-dialog-open="jgp-result-zoom" aria-label="결과물 크게 보기"><span class="jgp-strip-host" id="jgp-result-strip"></span></button>
+            </div>
+            <div class="jgp-result-controls">
+              <p class="jgp-section-label">내 프레임 고르기</p>
+              <ul class="jgp-frame-list" id="jgp-frame-list"></ul>
+              <div class="jgp-action-row">
+                <button type="button" class="jgp-action jgp-action-outline" id="jgp-print"><svg aria-hidden="true"><use href="#jgi-print"/></svg><span>인쇄</span></button>
+                <button type="button" class="jgp-action" id="jgp-save"><svg aria-hidden="true"><use href="#jgi-save"/></svg><span>저장</span></button>
+                <button type="button" class="jgp-action jgp-action-outline" id="jgp-qr"><svg aria-hidden="true"><use href="#jgi-qr"/></svg><span>QR</span></button>
+              </div>
+              <p class="jgp-save-note" id="jgp-save-note" aria-live="polite"></p>
+            </div>
+          </section>
+
+          <!-- 내 프레임 탭 -->
+          <section data-screen="myframes" data-title="내 프레임" data-owner="me">
+            <div class="jgp-topbar"><h3 class="proto-sr-only">내 프레임</h3></div>
+            <div class="proto-body jgp-grid-body"><ul class="jgp-mf-grid" id="jgp-mf-grid"></ul></div>
+          </section>
+
+          <!-- 프레임 만들기 -->
+          <section data-screen="builder" data-title="프레임 만들기" data-owner="me" class="jgp-builder">
+            <div class="jgp-builder-head">
+              <button type="button" class="jgp-iconbtn" data-back aria-label="뒤로 가기"><svg aria-hidden="true"><use href="#jgi-back"/></svg></button>
+              <h3 class="jgp-builder-title">프레임 만들기</h3>
+              <button type="button" class="jgp-done-btn" data-dialog-open="jgp-name">완료</button>
+            </div>
+            <div class="jgp-seg-row">
+              <div class="jgp-seg" role="group" aria-label="레이아웃">
+                <button type="button" data-jg-orient="portrait" aria-pressed="true">세로형</button>
+                <button type="button" data-jg-orient="landscape" aria-pressed="false">가로형</button>
+              </div>
+            </div>
+            <div class="jgp-canvas-area" id="jgp-canvas-area">
+              <div class="jgp-strip-host jgp-canvas" id="jgp-canvas" role="group" aria-label="프레임 캔버스. 요소를 끌어서 옮기거나, 고른 뒤 화살표 키로 옮겨요"></div>
+            </div>
+            <div class="jgp-toolbar" id="jgp-toolbar">
+              <button type="button" class="jgp-tool" id="jgp-add-text"><span class="jgp-tool-tile"><svg aria-hidden="true"><use href="#jgi-text"/></svg></span>텍스트</button>
+              <button type="button" class="jgp-tool" data-sheet-open="jgp-sticker"><span class="jgp-tool-tile"><svg aria-hidden="true"><use href="#jgi-sticker"/></svg></span>스티커</button>
+              <button type="button" class="jgp-tool" id="jgp-open-bg"><span class="jgp-tool-tile"><span class="jgp-bg-dot" id="jgp-bg-dot"></span></span>배경</button>
+            </div>
+            <div class="jgp-edit-bar" id="jgp-text-bar" hidden>
+              <div class="jgp-edit-row">
+                <label class="proto-sr-only" for="jgp-text-input">텍스트</label>
+                <input class="jgp-text-input" id="jgp-text-input" maxlength="20" placeholder="텍스트 입력" autocomplete="off">
+                <button type="button" class="jgp-pill jgp-pill-danger" data-jg-del aria-label="텍스트 삭제">삭제</button>
+                <button type="button" class="jgp-pill" data-jg-done aria-label="편집 완료">완료</button>
+              </div>
+              <div class="jgp-edit-row">
+                <span class="jgp-ctrl-label">크기</span>
+                <button type="button" class="jgp-step" data-jg-size="-1" aria-label="글자 작게">−</button>
+                <button type="button" class="jgp-step" data-jg-size="1" aria-label="글자 크게">+</button>
+                <span class="jgp-ctrl-label">글씨</span>
+                <span class="jgp-weights" id="jgp-weights" role="group" aria-label="글씨 굵기"></span>
+              </div>
+              <div class="jgp-edit-row jgp-swatches" id="jgp-text-swatches"></div>
+            </div>
+            <div class="jgp-edit-bar" id="jgp-sticker-bar" hidden>
+              <div class="jgp-edit-row">
+                <span class="jgp-ctrl-title">스티커</span>
+                <button type="button" class="jgp-pill jgp-pill-danger" data-jg-del aria-label="스티커 삭제">삭제</button>
+                <button type="button" class="jgp-pill" data-jg-done aria-label="편집 완료">완료</button>
+              </div>
+              <div class="jgp-edit-row">
+                <span class="jgp-ctrl-label">크기</span>
+                <button type="button" class="jgp-step" data-jg-size="-1" aria-label="스티커 작게">−</button>
+                <button type="button" class="jgp-step" data-jg-size="1" aria-label="스티커 크게">+</button>
+              </div>
+            </div>
+            <div class="jgp-color-panel" id="jgp-color-panel" role="region" aria-labelledby="jgp-color-title" hidden>
+              <div class="jgp-color-head">
+                <h4 id="jgp-color-title">배경</h4>
+                <button type="button" class="jgp-link-strong" id="jgp-color-done">완료</button>
+              </div>
+              <p class="jgp-color-sub">색상을 선택하세요</p>
+              <div class="jgp-palette" id="jgp-palette" role="group" aria-label="팔레트"></div>
+              <div class="jgp-rgb" id="jgp-rgb">
+                <label for="jgp-r">R</label><input type="range" id="jgp-r" min="0" max="255"><output for="jgp-r" id="jgp-r-out">0</output>
+                <label for="jgp-g">G</label><input type="range" id="jgp-g" min="0" max="255"><output for="jgp-g" id="jgp-g-out">0</output>
+                <label for="jgp-b">B</label><input type="range" id="jgp-b" min="0" max="255"><output for="jgp-b" id="jgp-b-out">0</output>
+              </div>
+              <div class="jgp-hex-row">
+                <label for="jgp-hex">HEX</label>
+                <input id="jgp-hex" maxlength="7" autocomplete="off" spellcheck="false" placeholder="#FF8800">
+                <button type="button" class="jgp-pill" id="jgp-hex-apply">적용</button>
+              </div>
+              <p class="jgp-hex-error" id="jgp-hex-error" hidden>올바른 색상 코드가 아니에요 (예: #FF8800)</p>
+              <button type="button" class="jgp-outline-btn" id="jgp-bg-photo" data-toast="프로토타입에서는 앨범을 열지 않아요">사진으로 배경 만들기</button>
+            </div>
+          </section>
+
+          <!-- 갤러리 탭 -->
+          <section data-screen="gallery" data-title="갤러리" data-owner="team">
+            <div class="jgp-topbar"><h3 class="proto-sr-only">갤러리</h3><button type="button" class="jgp-signout" id="jgp-signout">로그아웃</button></div>
+            <div class="proto-body jgp-grid-body" id="jgp-gallery-body"></div>
+          </section>
+
+          <nav data-proto-tabbar aria-label="하단 탭" class="jgp-tabbar">
+            <button type="button" data-tab="home"><svg class="jgp-tab-icon" aria-hidden="true"><use href="#jgi-camera"/></svg>찰칵</button>
+            <button type="button" data-tab="myframes" data-jg-gate-tab="myframes"><svg class="jgp-tab-icon" aria-hidden="true"><use href="#jgi-frame"/></svg>내 프레임</button>
+            <button type="button" data-tab="gallery" data-jg-gate-tab="gallery"><svg class="jgp-tab-icon" aria-hidden="true"><use href="#jgi-gallery"/></svg>갤러리</button>
+          </nav>
+
+          <!-- 설정 -->
+          <div data-dialog="jgp-settings" class="jgp-dialog">
+            <h3 class="proto-dialog-title">설정</h3>
+            <p class="jgp-dlg-section">언어</p>
+            <div class="jgp-lang" role="group" aria-label="언어">
+              <button type="button" class="jgp-lang-btn" aria-pressed="true">한국어</button>
+              <button type="button" class="jgp-lang-btn" aria-pressed="false" data-toast="프로토타입은 한국어 화면만 있어요">日本語</button>
+            </div>
+            <p class="jgp-dlg-section">계정</p>
+            <div class="jgp-dlg-rows" id="jgp-account-rows"></div>
+            <p class="jgp-dlg-section">정보</p>
+            <div class="jgp-dlg-rows">
+              <button type="button" class="jgp-dlg-row" data-toast="프로토타입에서는 문서를 열지 않아요">개인정보처리방침</button>
+              <button type="button" class="jgp-dlg-row" data-toast="프로토타입에서는 문서를 열지 않아요">이용약관</button>
+            </div>
+            <div class="proto-dialog-actions"><button type="button" class="proto-btn proto-btn-primary" data-close>완료</button></div>
+          </div>
+
+          <!-- 회원 탈퇴 확인 -->
+          <div data-dialog="jgp-withdraw" class="jgp-dialog">
+            <h3 class="proto-dialog-title">정말 탈퇴하시겠어요?</h3>
+            <p class="proto-muted">계정과 로그인 정보, 내가 만든 프레임이 삭제되고 되돌릴 수 없습니다. 사진 앱에 저장한 네컷 사진은 지워지지 않습니다.</p>
+            <div class="proto-dialog-actions">
+              <button type="button" class="proto-btn proto-btn-ghost" data-close>취소</button>
+              <button type="button" class="proto-btn proto-btn-danger" id="jgp-withdraw-ok">탈퇴하기</button>
+            </div>
+          </div>
+
+          <!-- 촬영 플로우 나가기 확인 -->
+          <div data-dialog="jgp-leave" class="jgp-dialog">
+            <h3 class="proto-dialog-title">정말 나가시겠어요?</h3>
+            <p class="proto-muted" id="jgp-leave-body">지금까지 찍은 사진이 사라지고 처음 화면으로 돌아갑니다.</p>
+            <div class="proto-dialog-actions">
+              <button type="button" class="proto-btn proto-btn-ghost" data-close>계속하기</button>
+              <button type="button" class="proto-btn proto-btn-danger" data-close data-tab="home">나가기</button>
+            </div>
+          </div>
+
+          <!-- 결과물 크게 보기 -->
+          <div data-dialog="jgp-result-zoom" class="jgp-zoom" aria-label="결과물 크게 보기">
+            <div class="jgp-zoom-strip"><div class="jgp-strip-host" id="jgp-zoom-strip"></div></div>
+            <button type="button" class="jgp-zoom-close" data-close>닫기</button>
+          </div>
+
+          <!-- QR -->
+          <div data-dialog="jgp-qr" class="jgp-dialog jgp-qr-dialog">
+            <h3 class="proto-dialog-title">QR을 찍어 받아가세요</h3>
+            <div class="jgp-qr-img" id="jgp-qr-img" role="img" aria-label="QR 코드 자리 (샘플 그림)"></div>
+            <p class="proto-muted">휴대폰 카메라로 찍으면 다운로드 화면이 열립니다</p>
+            <p class="proto-muted" id="jgp-qr-extra"></p>
+            <p class="jgp-qr-sample">샘플 그림이라 실제로 읽히는 QR 코드가 아니에요.</p>
+            <div class="proto-dialog-actions"><button type="button" class="proto-btn proto-btn-primary" data-close>닫기</button></div>
+          </div>
+
+          <!-- 내 프레임 크게 보기 -->
+          <div data-dialog="jgp-mf-zoom" class="jgp-zoom" aria-label="프레임 크게 보기">
+            <div class="jgp-zoom-strip"><div class="jgp-strip-host" id="jgp-mf-zoom-strip"></div></div>
+            <p class="jgp-zoom-name" id="jgp-mf-zoom-name"></p>
+            <div class="jgp-zoom-actions">
+              <button type="button" class="jgp-zoom-close" data-close>닫기</button>
+              <button type="button" class="jgp-zoom-delete" id="jgp-mf-delete" aria-label="이 프레임 삭제">삭제</button>
+            </div>
+          </div>
+
+          <div data-dialog="jgp-mf-confirm" class="jgp-dialog">
+            <h3 class="proto-dialog-title">이 프레임을 삭제할까요?</h3>
+            <p class="proto-muted" id="jgp-mf-confirm-body"></p>
+            <div class="proto-dialog-actions">
+              <button type="button" class="proto-btn proto-btn-ghost" data-close>취소</button>
+              <button type="button" class="proto-btn proto-btn-danger" id="jgp-mf-confirm-ok">삭제</button>
+            </div>
+          </div>
+
+          <!-- 갤러리 크게 보기 -->
+          <div data-dialog="jgp-gal-zoom" class="jgp-zoom" aria-label="네컷 크게 보기">
+            <div class="jgp-zoom-strip"><div class="jgp-strip-host" id="jgp-gal-zoom-strip"></div></div>
+            <div class="jgp-zoom-actions">
+              <button type="button" class="jgp-zoom-close" data-close>닫기</button>
+              <button type="button" class="jgp-zoom-delete" id="jgp-gal-delete" aria-label="이 네컷 삭제">삭제</button>
+            </div>
+          </div>
+
+          <div data-dialog="jgp-gal-confirm" class="jgp-dialog">
+            <h3 class="proto-dialog-title">이 네컷을 삭제할까요?</h3>
+            <p class="proto-muted">사진 앱의 "최근 삭제된 항목"으로 옮겨져요. 거기서 되돌릴 수 있어요.</p>
+            <div class="proto-dialog-actions">
+              <button type="button" class="proto-btn proto-btn-ghost" data-close>취소</button>
+              <button type="button" class="proto-btn proto-btn-danger" id="jgp-gal-confirm-ok">삭제</button>
+            </div>
+          </div>
+
+          <!-- 스티커 고르기 -->
+          <div data-sheet="jgp-sticker" class="jgp-sticker-sheet">
+            <div class="jgp-color-head">
+              <h3 class="proto-sheet-title">스티커</h3>
+              <button type="button" class="jgp-link-strong" data-close>완료</button>
+            </div>
+            <button type="button" class="jgp-gallery-pick" data-toast="프로토타입에서는 앨범을 열지 않아요"><strong>갤러리에서 선택</strong><span>나만의 이미지를 스티커로 사용하세요</span></button>
+            <p class="jgp-dlg-section">기본 스티커</p>
+            <div class="jgp-sticker-grid" id="jgp-sticker-grid"></div>
+          </div>
+
+          <!-- 프레임 이름 -->
+          <div data-dialog="jgp-name" class="jgp-dialog">
+            <form id="jgp-name-form" novalidate>
+              <h3 class="proto-dialog-title">프레임 이름</h3>
+              <p class="proto-muted">내 프레임에서 이 이름으로 구분돼요</p>
+              <label class="proto-sr-only" for="jgp-name-input">프레임 이름</label>
+              <input class="proto-input" id="jgp-name-input" maxlength="8" placeholder="예: 우리 반 네컷" autocomplete="off" required>
+              <p class="proto-hint" id="jgp-name-count">0/8</p>
+              <div class="proto-dialog-actions">
+                <button type="button" class="proto-btn proto-btn-ghost" data-close>취소</button>
+                <button type="submit" class="proto-btn proto-btn-primary">저장</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <p class="proto-note">화면 전환은 원본 앱의 내비게이션 구성(하단 탭 찰칵·내 프레임·갤러리, 탭바를 덮는 촬영 흐름과 프레임 만들기, 모달 로그인)을 따랐어요. 로그인이 필요한 동작(촬영하기, 앨범에서 선택, 내 프레임·갤러리 탭)은 처음 한 번 로그인 화면을 거쳐요. 프레임 만들기에서 저장한 프레임은 내 프레임 탭과 촬영 후 "내 프레임 고르기" 목록에 바로 나타나요. 크기 조절 손잡이와 PNG 내보내기까지 있는 웹 편집기는 아래 <a href="#demo">기능 체험</a>에 있어요.</p>
+    </section>
+
     <section class="section" id="problem" aria-labelledby="h-problem">
       <h2 id="h-problem"><span class="step">01</span> 문제</h2>
       <p>포토부스 앱에서 사용자가 직접 만든 프레임은 <strong>편집 화면에서 본 그대로 저장되고, 그대로 인쇄</strong>돼야 해요. 화면에서는 멀쩡하던 글자가 저장하면 □로 깨지거나 위치가 어긋나면 결과물을 믿을 수 없어요.</p>
@@ -148,7 +547,7 @@
     </section>
 
     <section class="section" id="demo" aria-labelledby="h-demo">
-      <h2 id="h-demo"><span class="step">05</span> 체험하기</h2>
+      <h2 id="h-demo"><span class="step">05</span> 기능 체험: 웹 프레임 편집기</h2>
       <p class="note small">이 편집기는 원본 앱의 코드가 아니라, 제가 맡은 부분(프레임 편집기 · 내 프레임 저장 · 미리보기와 결과물의 같은 그리기 로직)의 개념을 보여 주는 웹 재현이에요.</p>
       <div class="demo-frame">
         <noscript><p>이 데모는 JavaScript가 켜져 있어야 동작해요.</p></noscript>
@@ -292,5 +691,6 @@
   </div>
 </footer>
 <script src="demo.js" defer></script>
+<script src="proto-extra.js" defer></script>
 </body>
 </html>
