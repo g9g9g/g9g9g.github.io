@@ -1,0 +1,213 @@
+/* HelloWorld 프로토타입 전용 스타일 (범위: .hwp = #hw-proto)
+ * 앱 색: MainColor #F49699, SubColor #88A9F8, 온보딩 배경 #FFF7F5, 스플래시·로그인 배경 #F3EDDE, 일기 배경 #F5F5F5 */
+.hwp .proto-body.hwp-flush { padding: 0; }
+.hwp .proto-body.hwp-gray { background: #f5f5f5; }
+.hwp .hwp-pad { padding: 4px 16px 16px; }
+.hwp .hwp-rel { position: relative; }
+.hwp .hwp-center { text-align: center; }
+.hwp .hwp-centertext { text-align: center; }
+.hwp .hwp-appbar-spacer { width: 44px; flex: none; }
+.hwp .hwp-logo { color: #c94f61; font-weight: 800; letter-spacing: -.01em; }
+.hwp .hwp-h { margin: 18px 0 10px; font-size: 16px; font-weight: 700; }
+.hwp .hwp-divider { border: 0; border-top: .5px solid #d0d0d0; margin: 20px 0 8px; }
+.hwp .hwp-divider-full { margin: 16px -16px 0; }
+.hwp .hwp-row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hwp .hwp-row-start { display: flex; align-items: center; gap: 12px; }
+.hwp button { font: inherit; color: inherit; }
+.hwp button:focus-visible, .hwp [tabindex="0"]:focus-visible { outline: 2px solid var(--app-primary); outline-offset: 2px; }
+
+/* ---------- 홈 ---------- */
+.hwp .hwp-profile {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 24px 16px; border: 0; background: none;
+  text-align: left; cursor: pointer;
+}
+.hwp .hwp-profile-text { flex: 1; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.hwp .hwp-profile-name { font-size: 18px; }
+.hwp .hwp-hero {
+  position: relative; height: 180px; overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #fce4ec 0, #f8bbd9 38%, #ffe0e6 62%, transparent 78%);
+}
+.hwp .hwp-baby { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px;
+  border-radius: 50%; background: #fff3f4; box-shadow: 0 6px 18px rgba(244, 150, 153, .35);
+  animation: hwp-bob 2.4s ease-in-out infinite; }
+.hwp .hwp-baby span { position: absolute; left: 22px; top: 22px; width: 48px; height: 48px; border-radius: 50%; background: #f8c9cf; }
+.hwp .hwp-baby span::before, .hwp .hwp-baby span::after { content: ""; position: absolute; top: 18px; width: 6px; height: 6px; border-radius: 50%; background: #7a4a52; }
+.hwp .hwp-baby span::before { left: 13px; } .hwp .hwp-baby span::after { right: 13px; }
+.hwp .hwp-float { position: absolute; width: 22px; height: 22px; animation: hwp-float 3.2s ease-in-out infinite; }
+.hwp .hwp-f1 { left: 16%; top: 22%; } .hwp .hwp-f2 { left: 74%; top: 18%; animation-delay: -.8s; }
+.hwp .hwp-f3 { left: 24%; top: 66%; animation-delay: -1.6s; width: 16px; } .hwp .hwp-f4 { left: 70%; top: 64%; animation-delay: -2.4s; width: 16px; }
+@keyframes hwp-float { 0%, 100% { transform: translateY(0); opacity: .9; } 50% { transform: translateY(-10px); opacity: .6; } }
+@keyframes hwp-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .hwp .hwp-float, .hwp .hwp-baby { animation: none; } }
+.hwp .hwp-week-head { margin: 8px 0; font-size: 15px; }
+.hwp .hwp-weekstrip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.hwp .hwp-weekstrip button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 58px;
+  padding: 6px 0; border: 0; border-radius: 12px; background: none; cursor: pointer;
+}
+.hwp .hwp-weekstrip span { font-size: 12px; color: var(--app-muted); }
+.hwp .hwp-weekstrip b { font-size: 15px; }
+.hwp .hwp-weekstrip [aria-current="date"] { background: #fde7e8; }
+.hwp .hwp-weekstrip [aria-current="date"] b { color: #b53f52; }
+.hwp .hwp-dot { position: absolute; bottom: 4px; width: 5px; height: 5px; border-radius: 50%; background: #f49699; }
+.hwp .hwp-reco { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hwp .hwp-reco button {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0; min-height: 84px;
+  border: 1px solid #ececec; border-radius: 14px; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .06);
+  font-size: 13px; font-weight: 600; cursor: pointer;
+}
+
+/* ---------- 프로필 ---------- */
+.hwp .hwp-couple { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 8px 0 18px; }
+.hwp .hwp-couple[hidden] { display: none; }
+.hwp .hwp-person { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 14px; }
+.hwp .hwp-face { width: 80px; height: 80px; border-radius: 50%; position: relative; }
+.hwp .hwp-face::after { content: ""; position: absolute; left: 24px; top: 20px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, .75); }
+.hwp .hwp-face-mom { background: #a8d5a8; }
+.hwp .hwp-face-dad { background: #b5d3f7; }
+.hwp .hwp-kv { margin: 0; display: grid; gap: 12px; }
+.hwp .hwp-kv div { display: flex; justify-content: space-between; }
+.hwp .hwp-kv dt { color: #6b6b6b; font-size: 14px; }
+.hwp .hwp-kv dd { margin: 0; font-weight: 700; }
+.hwp .hwp-setting { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+.hwp .hwp-pill { min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--app-primary); color: #fff !important; font-weight: 700; cursor: pointer; }
+.hwp .hwp-menu { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.hwp .hwp-codebox { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0; }
+.hwp .hwp-code { font-size: 28px; letter-spacing: .12em; color: #b53f52; font-family: ui-monospace, Consolas, monospace; }
+
+/* ---------- 캘린더 ---------- */
+.hwp .hwp-month-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.hwp .hwp-month { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.hwp .hwp-dow { font-size: 12px; color: var(--app-muted); padding: 4px 0; }
+.hwp .hwp-month button { position: relative; min-height: 38px; border: 0; border-radius: 50%; background: none; font-size: 14px; cursor: pointer; }
+.hwp .hwp-month button.hwp-today { color: #b53f52; font-weight: 700; }
+.hwp .hwp-month button.hwp-has::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #88a9f8; }
+.hwp .hwp-month button[aria-pressed="true"] { background: var(--app-primary); color: #fff; }
+.hwp .hwp-events { list-style: none; margin: 0; padding: 0 0 72px; display: grid; gap: 8px; }
+.hwp .hwp-events li { padding: 12px 14px; border-radius: 12px; background: #f5f5f5; border-left: 4px solid #f49699; font-size: 14px; }
+.hwp .hwp-events li.hwp-empty { border-left: 0; text-align: center; background: none; }
+.hwp .hwp-fab {
+  position: sticky; bottom: 0; float: right; margin-top: -60px; width: 56px; height: 56px; border: 0; border-radius: 16px;
+  background: var(--app-primary); color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, .2); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ---------- 리포트·카드 ---------- */
+.hwp .hwp-card { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); font-size: 14px; }
+.hwp .hwp-card p:last-child { margin-bottom: 0; }
+.hwp .hwp-card-title { display: flex; align-items: center; gap: 8px; margin: 0 0 8px !important; font-size: 15px !important; font-weight: 700; }
+.hwp .hwp-swatch { width: 10px; height: 10px; border-radius: 3px; }
+
+/* ---------- 출산일기 ---------- */
+.hwp .hwp-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 6px 0 10px; }
+.hwp .hwp-daycircle { aspect-ratio: 1; border: 0; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #222 !important; }
+.hwp .hwp-daycircle[aria-current="date"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #b53f52; }
+.hwp .hwp-daycircle:disabled { cursor: default; opacity: .55; }
+.hwp .hwp-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--app-muted); }
+.hwp .hwp-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+.hwp .hwp-link { border: 0; background: none; color: #6b6b6b !important; font-size: 13px; min-height: 36px; cursor: pointer; }
+.hwp .hwp-metric { display: grid; grid-template-columns: 36px 1fr 60px; align-items: center; gap: 8px; margin: 8px 0; font-size: 13px; }
+.hwp .hwp-metric b { text-align: right; }
+.hwp .hwp-bar { height: 8px; border-radius: 999px; background: #eee; overflow: hidden; }
+.hwp .hwp-bar i { display: block; height: 100%; border-radius: inherit; }
+.hwp .hwp-diarycard { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 2px solid; }
+.hwp .hwp-birth { border-color: #f49699; }
+.hwp .hwp-obs { border-color: #88a9f8; }
+.hwp .hwp-entry { display: flex; align-items: center; gap: 12px; width: 100%; padding: 0; border: 0; background: none; text-align: left; font-size: 14px; cursor: pointer; }
+.hwp .hwp-entry-static { cursor: default; }
+.hwp .hwp-thumb { flex: none; width: 56px; height: 56px; border-radius: 10px; background: linear-gradient(135deg, #f8bbd9, #fce4ec); }
+.hwp .hwp-thumb-blue { background: linear-gradient(135deg, #b5d3f7, #e3edff); }
+.hwp .hwp-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hwp .hwp-flip { padding: 0; border: 0; background: none; cursor: pointer; perspective: 800px; aspect-ratio: 3 / 4; }
+.hwp .hwp-flip-inner { position: relative; display: block; width: 100%; height: 100%; transition: transform .6s; transform-style: preserve-3d; }
+.hwp .hwp-flip[aria-pressed="true"] .hwp-flip-inner { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .hwp .hwp-flip-inner { transition: none; } }
+.hwp .hwp-flip-face { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: block; }
+.hwp .hwp-flip-front { background: #2b2d33; }
+.hwp .hwp-flip-back { background: #fff7f5; transform: rotateY(180deg); }
+.hwp .hwp-us { position: absolute; left: 50%; top: 58%; width: 120%; height: 120%; transform: translate(-50%, -50%); border-radius: 50% 50% 0 0;
+  background: radial-gradient(ellipse at 50% 45%, #8a8f99 0, #5a5f68 22%, #33363c 48%, transparent 60%); }
+.hwp .hwp-cari { position: absolute; left: 50%; top: 55%; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: #f8c9cf; }
+.hwp .hwp-cari i { position: absolute; left: 18px; top: 28px; width: 34px; height: 8px; border-radius: 0 0 8px 8px; border-bottom: 3px solid #7a4a52; }
+.hwp .hwp-photo { position: relative; aspect-ratio: 3 / 4; border-radius: 14px; background: linear-gradient(160deg, #c1f59a, #a3d7ff); }
+.hwp .hwp-tag { position: absolute; left: 8px; top: 8px; z-index: 1; padding: 2px 8px; border-radius: 999px; background: #b53f52; color: #fff; font-size: 11px; font-weight: 700; }
+.hwp .hwp-tag-blue { background: #3d63c9; }
+.hwp .hwp-tag-gray { background: rgba(0, 0, 0, .6); }
+.hwp .hwp-addphoto { width: 64px; height: 64px; border: 1px dashed #bdbdbd; border-radius: 12px; background: #fafafa; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+/* ---------- 임신 통계 ---------- */
+.hwp .hwp-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.hwp .hwp-seg button { min-height: 42px; border-radius: 999px; border: 1px solid rgba(128, 128, 128, .6); background: #fff; color: #6b6b6b !important; cursor: pointer; }
+.hwp .hwp-seg button[aria-selected="true"] { border-color: transparent; color: #fff !important; font-weight: 700; box-shadow: 0 2px 4px rgba(0, 0, 0, .15); }
+.hwp .hwp-seg button[aria-selected="true"]:first-child { background: #3a7fd0; }
+.hwp .hwp-seg button[aria-selected="true"]:last-child { background: var(--app-primary); }
+.hwp .hwp-pager { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.hwp .hwp-pager::-webkit-scrollbar { display: none; }
+.hwp .hwp-page { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.hwp .hwp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hwp .hwp-two .hwp-card { display: flex; flex-direction: column; gap: 2px; text-align: center; }
+.hwp .hwp-two b { font-size: 18px; }
+.hwp .hwp-two-inline { margin: 8px 0 12px; }
+.hwp .hwp-two-inline div { display: flex; flex-direction: column; font-size: 12px; }
+.hwp .hwp-green { color: #2e7d32; }
+.hwp .hwp-bars { display: flex; align-items: flex-end; gap: 8px; height: 140px; padding-top: 6px; }
+.hwp .hwp-bcol { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; font-size: 11px; }
+.hwp .hwp-bfill { width: 70%; border-radius: 6px 6px 2px 2px; background: #6bb6ff; }
+.hwp .hwp-chart-wrap { position: relative; }
+.hwp .hwp-chart-scroll { overflow-x: auto; border-radius: 10px; background: #fafafa; }
+.hwp .hwp-chart { display: block; max-width: none !important; }
+.hwp .hwp-grid { stroke: #e0e0e0; stroke-dasharray: 4 4; }
+.hwp .hwp-axis { font-size: 10px; fill: #6b6b6b; }
+.hwp .hwp-line { fill: none; stroke: #ff6b9d; stroke-width: 2; }
+.hwp .hwp-gaplabel { font-size: 10px; fill: #c2185b; font-weight: 700; }
+.hwp .hwp-pt { cursor: pointer; outline: none; }
+.hwp .hwp-pt-hit { fill: transparent; }
+.hwp .hwp-pt-dot { fill: #ff6b9d; stroke: #fff; stroke-width: 2; }
+.hwp .hwp-pt.is-on .hwp-pt-dot { fill: #ff1744; r: 8; }
+.hwp .hwp-pt:focus-visible .hwp-pt-hit { stroke: var(--app-primary); stroke-width: 2; }
+.hwp .hwp-tip { position: absolute; z-index: 2; display: flex; flex-direction: column; min-width: 104px; padding: 8px 10px; border-radius: 10px; background: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, .18); font-size: 12px; pointer-events: none; }
+.hwp .hwp-tip[hidden] { display: none; }
+
+/* ---------- 로그인·온보딩 ---------- */
+.hwp .hwp-login { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 32px; background: #f3edde; padding-bottom: 56px; }
+.hwp .hwp-baby-lg { position: absolute; top: 38%; transform: scale(1.6); }
+.hwp .hwp-google { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 54px; border: 1px solid rgba(0, 0, 0, .3); border-radius: 16px; background: #fff; color: #000 !important; font-size: 17px; font-weight: 600; cursor: pointer; }
+.hwp .hwp-onb { background: #fff7f5; padding: 0; display: flex; }
+.hwp .hwp-slides { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hwp .hwp-slides::-webkit-scrollbar { display: none; }
+.hwp .hwp-slide { flex: 0 0 100%; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+.hwp .hwp-slide-night { background: #26304f; color: #fff; }
+.hwp .hwp-slide-night .hwp-onb-desc, .hwp .hwp-slide-night .hwp-onb-sub { color: #fff; }
+.hwp .hwp-art { display: flex; gap: 10px; margin-bottom: 28px; }
+.hwp .hwp-art i { width: 64px; height: 64px; border-radius: 18px; }
+.hwp .hwp-onb-title { font-size: 20px !important; font-weight: 800; }
+.hwp .hwp-onb-sub { font-size: 20px; font-weight: 800; margin-bottom: 12px; }
+.hwp .hwp-onb-desc { color: #555; font-size: 15px; }
+.hwp .hwp-onb-foot { border-top: 0; }
+.hwp .hwp-steps { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; }
+.hwp .hwp-steps i { width: 22px; height: 4px; border-radius: 2px; background: #e0e0e0; }
+.hwp .hwp-steps i.on { background: #f49699; }
+.hwp .proto-btn:disabled { background: #d0d0d0; border-color: #d0d0d0; color: #4a4a4a; cursor: not-allowed; }
+.hwp .hwp-form-title { font-size: 20px !important; font-weight: 800; margin: 12px 0 20px !important; }
+.hwp .hwp-fieldset { border: 0; margin: 0 0 14px; padding: 0; }
+.hwp .hwp-select2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hwp .hwp-select2 button { min-height: 46px; border: 1px solid #e0e0e0; border-radius: 12px; background: transparent; color: #6b6b6b !important; cursor: pointer; }
+.hwp .hwp-select2 button[aria-pressed="true"] { background: var(--app-primary); border-color: var(--app-primary); color: #fff !important; font-weight: 700; }
+.hwp .hwp-nickprev { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 12px; background: rgba(244, 150, 153, .12); }
+.hwp .hwp-nickprev[hidden] { display: none; }
+.hwp .hwp-calc { display: grid; gap: 8px; }
+.hwp .hwp-calc div { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 12px; background: #f5f5f5; border: 1px solid #e0e0e0; font-size: 14px; }
+.hwp .hwp-calc .hwp-calc-edd { background: #f0f9ff; border-color: rgba(244, 150, 153, .5); }
+.hwp .hwp-codeinput { text-transform: uppercase; letter-spacing: .1em; }
+.hwp .hwp-err { min-height: 1.2em; margin: 6px 0 0; color: #c53030; font-size: 12px; }
+.hwp .proto-btn.hwp-ok { background: #2e7d32; border-color: #2e7d32; }
+
+/* 탭 바: 프로토타입에 담지 않은 "추천" 탭도 같은 모양으로 */
+.hwp .proto-tabbar .hwp-tab-extra {
+  flex: 1; min-width: 0; min-height: 54px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 0; background: none; color: var(--app-muted);
+  font-size: 11px; font-weight: 600; cursor: pointer;
+}
+.hwp .proto-tabbar [data-tab][aria-current="page"] { color: #111; }
+.hwp .proto-tab-icon svg { display: block; }
