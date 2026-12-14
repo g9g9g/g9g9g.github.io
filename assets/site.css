@@ -242,3 +242,63 @@ code, kbd { font-family: var(--font-mono); font-size: .9em; background: var(--su
 .placeholder-value { color: var(--warn); font-style: italic; }
 
 @media (max-width: 400px) { .tabs [role="tab"] { padding: 0 var(--space-3); } }
+
+/* ---------- 브레드크럼 (프로젝트 페이지 상단) ---------- */
+.breadcrumb .crumb-sep { color: var(--text-muted); margin: 0 var(--space-1); }
+.breadcrumb [aria-current="page"] { color: var(--text-muted); }
+
+/* ---------- 허브: 프로젝트 목록 ---------- */
+.hero.hero-compact { padding: var(--space-7) 0 var(--space-5); }
+.hero.hero-compact .lead { margin-bottom: 0; }
+.project-group + .project-group { margin-top: var(--space-6); }
+.project-group > h3 { font-size: var(--fs-base); color: var(--text-muted); margin-bottom: var(--space-3); }
+.project-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+.project-list > li { margin: 0; display: flex; }
+@media (min-width: 640px) { .project-list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) {
+  .project-list.is-featured { grid-template-columns: repeat(3, 1fr); }
+  .project-list.is-more { grid-template-columns: repeat(4, 1fr); }
+}
+.project-card { width: 100%; padding: 0; overflow: hidden; gap: 0; }
+.project-card .project-card-body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-4) var(--space-5); flex: 1; }
+.project-card h4 { font-size: var(--fs-lg); margin: 0; }
+.project-card .project-role { font-size: var(--fs-sm); color: var(--text); margin: 0; }
+.project-card .project-role b { color: var(--text-muted); font-weight: 600; margin-right: var(--space-1); }
+.project-card .tags { margin-top: auto; padding-top: var(--space-2); }
+.project-card .card-badges { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
+.badge-type { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
+.badge-try { background: color-mix(in srgb, var(--ok) 14%, var(--surface)); color: var(--ok); }
+.badge-plan { background: var(--warn-soft); color: var(--warn); }
+.project-art {
+  --ink: var(--art, var(--accent));
+  display: block; height: 128px; border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--ink) 16%, transparent), transparent 55%),
+    color-mix(in srgb, var(--ink) 9%, var(--surface));
+  color: var(--ink);
+}
+.project-art svg { display: block; width: 100%; height: 100%; }
+.project-art .s { fill: var(--surface); }
+.project-art .i { fill: currentColor; }
+.project-art .m { fill: currentColor; opacity: .22; }
+.project-art .o { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.project-art .f { fill: none; stroke: var(--border); stroke-width: 1.5; }
+.project-art .t { fill: var(--text-muted); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .project-art { --ink: color-mix(in srgb, var(--art, var(--accent)) 55%, #fff); } }
+:root[data-theme="dark"] .project-art { --ink: color-mix(in srgb, var(--art, var(--accent)) 55%, #fff); }
+.project-list.is-more .project-art { height: 104px; }
+
+/* ---------- 프로젝트 페이지: 프로토타입 섹션 (개요 바로 아래, 설명보다 먼저) ----------
+ *  <section class="section proto-section" id="prototype" aria-labelledby="h-proto">
+ *    <div class="section-head"><h2 id="h-proto">프로토타입</h2><p>안내 한 줄</p></div>
+ *    <div class="proto-stage"> <div class="proto" data-proto ...> ... </div> </div>
+ *  </section>
+ *  폰 프레임·화면 이동은 assets/proto.css, assets/proto.js */
+.proto-section { padding-top: var(--space-4); }
+.project-body .proto-section h2 { display: flex; align-items: baseline; gap: var(--space-2); flex-wrap: wrap; }
+.proto-stage {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-3);
+}
+@media (min-width: 720px) { .proto-stage { padding: var(--space-6); } }
+.proto-section .proto-note { margin: var(--space-3) 0 0; font-size: var(--fs-sm); color: var(--text-muted); }
