@@ -8,7 +8,10 @@
 <meta name="description" content="지도 기반 학교 커뮤니티(신한 해커톤 with SSAFY). 안드로이드에서 내 위치 표시, POI 시스템, 친구 위치 공유를 맡았습니다.">
 <script>try{var t=localStorage.getItem('site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/proto.css">
 <link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="proto-extra.css">
+<script src="../../assets/proto.js" defer></script>
 <script src="../../site.config.js"></script>
 <script src="../../assets/site.js" defer></script>
 </head>
@@ -44,6 +47,465 @@
   </div>
 
   <div class="project-body container">
+    <section class="section proto-section" id="prototype" aria-labelledby="h-proto">
+      <div class="section-head">
+        <h2 id="h-proto">프로토타입</h2>
+        <p>원본 저장소의 화면 코드(Compose)를 근거로 화면 구성, 문구, 색, 화면 이동을 다시 만든 프로토타입이에요. 실제 앱 캡처가 아니고, 샘플 데이터라 서버와 통신하지 않아요.</p>
+        <p class="small muted">배지 뜻: <strong>내 구현</strong>은 제가 구현한 화면, <strong>팀원</strong>은 팀원이 구현한 화면이에요. 팀원이 만든 지도 화면 위의 <strong>내 위치 마커, POI 마커, 친구 위치 마커</strong>는 제가 구현했어요.</p>
+      </div>
+
+      <svg class="cpp-sprite" aria-hidden="true" focusable="false">
+        <symbol id="cpp-i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="cpp-i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="cpp-i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7z" fill="currentColor"/></symbol>
+        <symbol id="cpp-i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+        <symbol id="cpp-i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15zM10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+        <symbol id="cpp-i-logout" viewBox="0 0 24 24"><path d="M14 4H6v16h8M10 12h10M16 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="cpp-i-friend" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17.5 14c2.2.3 3.6 1.9 4 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+        <symbol id="cpp-i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+        <symbol id="cpp-i-refresh" viewBox="0 0 24 24"><path d="M19 12a7 7 0 11-2.1-5M19 4v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="cpp-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="cpp-i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0112 8a4 4 0 017 2.5C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="cpp-i-comment" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="cpp-i-pen" viewBox="0 0 24 24"><path d="M5 19l1-4L16 5l3 3L9 18zM14 7l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="cpp-i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="cpp-i-board" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="cpp-i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="cpp-i-school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="cpp-i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-5-1.5S12 9 12 9zm0 0c2-4 6-4 5-1.5S12 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+        <symbol id="cpp-i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="cpp-i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="currentColor"/></symbol>
+        <symbol id="cpp-i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="cpp-i-send" viewBox="0 0 24 24"><path d="M4 12l16-7-6 16-3-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="cpp-i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <!-- POI 카테고리 글리프 -->
+        <symbol id="cpp-p-book" viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="cpp-p-food" viewBox="0 0 24 24"><path d="M7 3v7a2 2 0 004 0V3M9 10v11M16 3c-2 2-2 7 0 8v10" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="cpp-p-cup" viewBox="0 0 24 24"><path d="M5 8h11v6a4 4 0 01-4 4H9a4 4 0 01-4-4zM16 10h2a2 2 0 010 4h-2M8 3v3M12 3v3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></symbol>
+        <symbol id="cpp-p-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="cpp-p-truck" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="#fff"/><circle cx="17" cy="17.5" r="1.8" fill="#fff"/></symbol>
+        <symbol id="cpp-p-flag" viewBox="0 0 24 24"><path d="M6 21V4h11l-2 4 2 4H6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="cpp-p-bldg" viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-4 6 4v11M9 12h2M13 12h2M9 16h2M13 16h2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      </svg>
+
+      <div class="proto-stage">
+        <div class="proto cpp" id="campung-proto" data-proto data-start="home" data-app-name="캠펑" data-status-time="10:24"
+             style="--app-primary:#4A9EAE; --app-on-primary:#ffffff; --app-bg:#ffffff; --app-surface:#ffffff; --app-surface-2:#f5f5f5; --app-text:#111111; --app-muted:#6f6f6f; --app-border:#e0e0e0; --app-danger:#d32f2f; --app-statusbar-bg:#ffffff; --app-statusbar-text:#111111; --app-tabbar-bg:#ffffff;">
+
+          <!-- ================= 로그인 ================= -->
+          <section data-screen="login" data-title="로그인" data-owner="team">
+            <header class="proto-appbar cpp-center-bar">
+              <h3 class="proto-appbar-title">로그인</h3>
+            </header>
+            <form class="proto-body cpp-auth" id="cpp-login-form" novalidate>
+              <div class="cpp-outlined">
+                <input class="proto-input" id="cpp-login-id" name="id" required autocomplete="off" placeholder=" ">
+                <label for="cpp-login-id">아이디</label>
+              </div>
+              <div class="cpp-outlined">
+                <input class="proto-input" id="cpp-login-pw" name="pw" type="password" required autocomplete="off" placeholder=" ">
+                <label for="cpp-login-pw">비밀번호</label>
+              </div>
+              <button type="submit" class="proto-btn cpp-m3-btn proto-btn-block">로그인</button>
+              <button type="button" class="proto-btn proto-btn-ghost cpp-m3-text" data-go="signup">회원가입</button>
+              <p class="cpp-error" id="cpp-login-error" role="alert" hidden>아이디와 비밀번호를 입력해 주세요.</p>
+              <p class="proto-hint cpp-center">샘플이라 아무 값이나 입력하면 로그인돼요.</p>
+            </form>
+          </section>
+
+          <!-- ================= 회원가입 ================= -->
+          <section data-screen="signup" data-title="회원가입" data-owner="team">
+            <header class="proto-appbar cpp-center-bar">
+              <button type="button" class="proto-btn proto-btn-ghost cpp-m3-text cpp-bar-left" data-back>뒤로</button>
+              <h3 class="proto-appbar-title">회원가입</h3>
+            </header>
+            <form class="proto-body cpp-auth cpp-auth-top" data-go="login" data-toast="회원가입이 완료되었습니다.">
+              <div class="cpp-dup-row">
+                <div class="cpp-outlined">
+                  <input class="proto-input" id="cpp-su-id" required autocomplete="off" placeholder=" ">
+                  <label for="cpp-su-id">아이디</label>
+                </div>
+                <button type="button" class="proto-btn cpp-m3-btn" id="cpp-dup-btn">중복확인</button>
+              </div>
+              <p class="cpp-dup-msg" id="cpp-dup-msg" role="status"></p>
+              <div class="cpp-outlined">
+                <input class="proto-input" id="cpp-su-nick" required autocomplete="off" placeholder=" ">
+                <label for="cpp-su-nick">닉네임</label>
+              </div>
+              <div class="cpp-outlined">
+                <input class="proto-input" id="cpp-su-pw" type="password" required autocomplete="off" placeholder=" ">
+                <label for="cpp-su-pw">비밀번호</label>
+              </div>
+              <div class="cpp-outlined">
+                <input class="proto-input" id="cpp-su-pw2" type="password" required autocomplete="off" placeholder=" ">
+                <label for="cpp-su-pw2">비밀번호 확인</label>
+              </div>
+              <button type="submit" class="proto-btn cpp-m3-btn proto-btn-block">회원가입 완료</button>
+            </form>
+          </section>
+
+          <!-- ================= 홈 ================= -->
+          <section data-screen="home" data-title="홈" data-owner="team">
+            <header class="proto-appbar cpp-home-bar">
+              <span class="cpp-logo" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#e8f4f6"/><path d="M11 24c3-9 15-9 18 0" fill="none" stroke="#4A9EAE" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="15" r="3.5" fill="#4A9EAE"/></svg></span>
+              <h3 class="proto-appbar-title cpp-brand"><span>신한캠퍼스</span><small>SHINHAN CAMPUS</small></h3>
+              <div class="proto-appbar-actions">
+                <button type="button" class="proto-icon-btn cpp-bell" data-go="notification" aria-label="알림"><svg><use href="#cpp-i-bell"/></svg><span class="cpp-dot" id="cpp-bell-dot" aria-hidden="true"></span></button>
+                <button type="button" class="proto-icon-btn" id="cpp-logout" aria-label="로그아웃"><svg><use href="#cpp-i-logout"/></svg></button>
+              </div>
+            </header>
+            <div class="proto-body cpp-home">
+              <div class="cpp-student">
+                <p class="cpp-student-label">전자확인증</p>
+                <div class="cpp-student-row">
+                  <span class="cpp-student-photo" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="7" fill="#c9e3e8"/><path d="M7 36c2-9 24-9 26 0" fill="#c9e3e8"/></svg></span>
+                  <div>
+                    <p class="cpp-student-dept">컴퓨터공학과, 재학 3학년</p>
+                    <p class="cpp-student-name"><span class="cpp-nick">캠펑이</span> (2021001)</p>
+                  </div>
+                </div>
+                <button type="button" class="cpp-qr" data-toast="샘플 QR이라 실제 확인증으로 쓸 수 없어요"><svg aria-hidden="true"><use href="#cpp-i-qr"/></svg>QR</button>
+              </div>
+
+              <button type="button" class="cpp-mapcard" data-go="map" aria-label="캠퍼스 지도 크게 보기">
+                <span class="cpp-mapcard-map" aria-hidden="true">
+                  <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"><rect width="300" height="150" fill="#eef0f3"/><path d="M0 95L300 70M120 0L140 150M220 0l-30 150" stroke="#fff" stroke-width="9"/><rect x="20" y="20" width="70" height="40" rx="4" fill="#dfe3ea"/><rect x="160" y="15" width="45" height="38" rx="4" fill="#dfe3ea"/><rect x="230" y="90" width="55" height="45" rx="4" fill="#dfe3ea"/><ellipse cx="60" cy="125" rx="45" ry="20" fill="#d6ead0"/><circle cx="135" cy="85" r="16" fill="#3b6ff5" opacity=".2"/><circle cx="135" cy="85" r="6" fill="#3b6ff5"/><circle cx="135" cy="85" r="2" fill="#fff"/></svg>
+                </span>
+                <span class="cpp-mapcard-foot"><span>캠퍼스 지도</span><span class="cpp-mapcard-go">크게 보기 <svg aria-hidden="true"><use href="#cpp-i-next"/></svg></span></span>
+              </button>
+
+              <button type="button" class="cpp-banner" data-toast="샘플이라 혜택 화면은 없어요">
+                <span><strong>신한캠퍼스 전용 혜택!</strong><br><span>학기별 장학금 및 포인트 혜택 확인하기</span></span>
+                <svg aria-hidden="true"><use href="#cpp-i-gift"/></svg>
+              </button>
+
+              <div class="cpp-card cpp-schedule">
+                <div class="cpp-row-between"><h4>오늘의 일정</h4><span class="cpp-today">오늘</span></div>
+                <p class="cpp-muted-center">오늘은 일정이 없습니다</p>
+              </div>
+
+              <div class="cpp-card cpp-cal" aria-label="달력">
+                <div class="cpp-row-between">
+                  <button type="button" class="proto-icon-btn" aria-label="이전 달" data-toast="샘플 달력은 한 달만 보여요"><svg><use href="#cpp-i-back"/></svg></button>
+                  <h4>2025년 8월</h4>
+                  <button type="button" class="proto-icon-btn" aria-label="다음 달" data-toast="샘플 달력은 한 달만 보여요"><svg><use href="#cpp-i-next"/></svg></button>
+                </div>
+                <div class="cpp-cal-grid" id="cpp-cal-grid" aria-hidden="true"></div>
+              </div>
+            </div>
+            <nav class="cpp-bottomnav" aria-label="하단 메뉴">
+              <button type="button" aria-current="page"><svg aria-hidden="true"><use href="#cpp-i-school"/></svg>학사</button>
+              <button type="button" data-toast="샘플이라 혜택 탭 화면은 없어요"><span class="cpp-new" aria-hidden="true">NEW</span><svg aria-hidden="true"><use href="#cpp-i-gift"/></svg>혜택</button>
+              <button type="button" data-toast="샘플이라 전체 메뉴 화면은 없어요"><svg aria-hidden="true"><use href="#cpp-i-menu"/></svg>전체 메뉴</button>
+            </nav>
+          </section>
+
+          <!-- ================= 전체 지도 ================= -->
+          <section data-screen="map" data-title="전체 지도" data-owner="team">
+            <h3 class="proto-sr-only" data-screen-title tabindex="-1">전체 지도</h3>
+            <div class="cpp-map">
+              <svg class="cpp-map-bg" viewBox="0 0 340 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="340" height="600" fill="#eef0f3"/>
+                <ellipse cx="70" cy="420" rx="90" ry="60" fill="#d6ead0"/>
+                <ellipse cx="290" cy="140" rx="70" ry="45" fill="#d6ead0"/>
+                <path d="M-10 300C80 290 200 320 350 280" stroke="#fff" stroke-width="16" fill="none"/>
+                <path d="M120 -10C110 150 150 380 130 610" stroke="#fff" stroke-width="14" fill="none"/>
+                <path d="M240 -10L210 610" stroke="#fff" stroke-width="10" fill="none"/>
+                <path d="M-10 160L350 190" stroke="#fff" stroke-width="8" fill="none"/>
+                <rect x="20" y="110" width="80" height="40" rx="5" fill="#dfe3ea"/>
+                <rect x="150" y="200" width="55" height="70" rx="5" fill="#dfe3ea"/>
+                <rect x="255" y="210" width="70" height="55" rx="5" fill="#dfe3ea"/>
+                <rect x="150" y="330" width="50" height="60" rx="5" fill="#dfe3ea"/>
+                <rect x="245" y="330" width="75" height="50" rx="5" fill="#dfe3ea"/>
+                <rect x="30" y="200" width="70" height="60" rx="5" fill="#dfe3ea"/>
+                <rect x="160" y="60" width="50" height="45" rx="5" fill="#dfe3ea"/>
+                <text x="60" y="235" font-size="10" fill="#8a909c" text-anchor="middle">인문관</text>
+                <text x="177" y="240" font-size="10" fill="#8a909c" text-anchor="middle">중앙도서관</text>
+                <text x="290" y="242" font-size="10" fill="#8a909c" text-anchor="middle">공학관</text>
+                <text x="175" y="365" font-size="10" fill="#8a909c" text-anchor="middle">학생회관</text>
+                <text x="282" y="360" font-size="10" fill="#8a909c" text-anchor="middle">자연과학관</text>
+              </svg>
+
+              <div class="cpp-map-top">
+                <div class="cpp-map-header">
+                  <button type="button" class="cpp-round-btn" data-back aria-label="닫기"><svg><use href="#cpp-i-close"/></svg></button>
+                  <div class="cpp-date-pill">
+                    <button type="button" class="cpp-date-arrow" id="cpp-date-prev" aria-label="이전 날짜"><svg><use href="#cpp-i-back"/></svg></button>
+                    <button type="button" class="cpp-date-text" data-sheet-open="date" aria-label="날짜 선택"><span id="cpp-date-label">2025년 8월 20일</span><svg aria-hidden="true"><use href="#cpp-i-down"/></svg></button>
+                    <button type="button" class="cpp-date-arrow" id="cpp-date-next" aria-label="다음 날짜"><svg><use href="#cpp-i-next"/></svg></button>
+                  </div>
+                  <button type="button" class="cpp-round-btn cpp-friend-btn" data-go="friend" aria-label="친구"><svg><use href="#cpp-i-friend"/></svg></button>
+                </div>
+                <div class="cpp-tags" role="group" aria-label="게시판 필터" id="cpp-tags">
+                  <button type="button" class="cpp-tag" data-tag="HOT" aria-pressed="false"><i style="--c:#F44336" aria-hidden="true"></i>인기</button>
+                  <button type="button" class="cpp-tag" data-tag="PROMOTION" aria-pressed="false"><i style="--c:#FF9800" aria-hidden="true"></i>홍보</button>
+                  <button type="button" class="cpp-tag" data-tag="INFO" aria-pressed="false"><i style="--c:#2196F3" aria-hidden="true"></i>정보</button>
+                  <button type="button" class="cpp-tag" data-tag="MARKET" aria-pressed="false"><i style="--c:#9C27B0" aria-hidden="true"></i>장터</button>
+                  <button type="button" class="cpp-tag" data-tag="FREE" aria-pressed="false"><i style="--c:#4CAF50" aria-hidden="true"></i>자유</button>
+                </div>
+              </div>
+
+              <!-- 게시글 마커 (팀원 구현) -->
+              <div class="cpp-markers" id="cpp-content-markers"></div>
+
+              <!-- POI 마커 (내 구현). 겹치는 두 마커는 8방향 중 빈 쪽으로 옮겨 배치 -->
+              <div class="cpp-markers" id="cpp-poi-markers">
+                <button type="button" class="cpp-poi" style="left:52%;top:39%;--c:#1d7a46" data-poi="lib" aria-label="POI 중앙도서관, 도서관"><svg><use href="#cpp-p-book"/></svg></button>
+                <button type="button" class="cpp-poi cpp-poi-moved" style="left:61%;top:33.5%;--c:#7a5230" data-poi="cafe" aria-label="POI 북카페 담쟁이, 카페 (겹쳐서 옆으로 옮김)"><svg><use href="#cpp-p-cup"/></svg></button>
+                <button type="button" class="cpp-poi" style="left:52%;top:61%;--c:#b5541c" data-poi="food" aria-label="POI 학생식당 한솥마루, 식당"><svg><use href="#cpp-p-food"/></svg></button>
+                <button type="button" class="cpp-poi" style="left:84%;top:21%;--c:#2f5bd3" data-poi="dorm" aria-label="POI 별빛관, 기숙사"><svg><use href="#cpp-p-home"/></svg></button>
+                <button type="button" class="cpp-poi" style="left:20%;top:62%;--c:#c2410c" data-poi="truck" aria-label="POI 잔디광장 푸드트럭, 푸드트럭"><svg><use href="#cpp-p-truck"/></svg></button>
+                <button type="button" class="cpp-poi" style="left:84%;top:59%;--c:#7b3fb0" data-poi="event" aria-label="POI 가을 동아리 박람회, 행사"><svg><use href="#cpp-p-flag"/></svg></button>
+                <button type="button" class="cpp-poi" style="left:85%;top:40%;--c:#475569" data-poi="eng" aria-label="POI 공학관, 대학건물"><svg><use href="#cpp-p-bldg"/></svg></button>
+              </div>
+
+              <!-- 친구 위치 마커 (내 구현). 위치 공유가 수락되면 보인다 -->
+              <div class="cpp-markers" id="cpp-friend-markers"></div>
+
+              <!-- 내 위치 마커 (내 구현). 원본은 Lottie 애니메이션, 여기서는 CSS로 맥박 효과를 흉내 낸다 -->
+              <div class="cpp-me" style="left:38%;top:52%" role="img" aria-label="내 위치"><span class="cpp-me-pulse"></span><span class="cpp-me-ring"></span><span class="cpp-me-dot"></span></div>
+
+              <div class="cpp-map-side">
+                <div class="cpp-weather" aria-label="캠퍼스현황 맑음 24도"><span>캠퍼스현황</span><strong><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#f5b400"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="#f5b400" stroke-width="2" stroke-linecap="round"/></svg>24°</strong></div>
+                <button type="button" class="cpp-round-btn cpp-locate" id="cpp-locate" aria-label="내 위치" aria-pressed="false"><svg><use href="#cpp-i-locate"/></svg></button>
+              </div>
+
+              <div class="cpp-fab-wrap">
+                <div class="cpp-fab-menu" id="cpp-fab-menu" hidden>
+                  <button type="button" class="cpp-fab-mini" data-go="write" aria-label="글쓰기"><svg><use href="#cpp-i-pen"/></svg></button>
+                  <button type="button" class="cpp-fab-mini" data-dialog-open="record" aria-label="녹음 이동"><svg><use href="#cpp-i-mic"/></svg></button>
+                  <button type="button" class="cpp-fab-mini" aria-label="게시판 이동" data-toast="게시판 이동은 원본 앱에서도 준비 중이에요"><svg><use href="#cpp-i-board"/></svg></button>
+                </div>
+                <button type="button" class="cpp-fab" id="cpp-fab" aria-expanded="false" aria-controls="cpp-fab-menu" aria-label="메뉴 열기"><svg><use href="#cpp-i-plus"/></svg></button>
+              </div>
+
+              <div class="cpp-sheet" aria-label="이 날짜의 게시글">
+                <span class="cpp-handle" aria-hidden="true"></span>
+                <ul class="cpp-content-list" id="cpp-content-list"></ul>
+                <p class="cpp-muted-center" id="cpp-content-empty" hidden>이 조건에 맞는 게시글이 없어요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= POI 상세 ================= -->
+          <section data-screen="poi" data-title="POI 상세" data-owner="me">
+            <div class="cpp-dim-map" aria-hidden="true"></div>
+            <div class="cpp-poi-dialog" role="group" aria-labelledby="cpp-poi-name">
+              <div class="cpp-poi-photo" id="cpp-poi-photo" aria-hidden="true"><svg><use href="#cpp-p-book"/></svg></div>
+              <h3 id="cpp-poi-name" data-screen-title tabindex="-1">중앙도서관</h3>
+              <p class="cpp-poi-cat"><span id="cpp-poi-cat">도서관</span></p>
+              <p class="cpp-poi-loading" id="cpp-poi-loading" role="status"><span class="cpp-spin" aria-hidden="true"></span>상세 정보 로드 중...</p>
+              <p class="cpp-poi-summary" id="cpp-poi-summary" hidden></p>
+              <button type="button" class="proto-btn cpp-poi-close proto-btn-block" data-back>닫기</button>
+              <p class="proto-hint cpp-center">원본 앱에서는 카드를 아무 방향으로 밀어 닫아요.</p>
+            </div>
+          </section>
+
+          <!-- ================= 게시글 상세 ================= -->
+          <section data-screen="detail" data-title="게시글 상세" data-owner="team">
+            <header class="proto-appbar cpp-center-bar">
+              <button type="button" class="proto-icon-btn cpp-bar-left" data-back aria-label="뒤로가기"><svg><use href="#cpp-i-back"/></svg></button>
+              <h3 class="proto-appbar-title" id="cpp-detail-board">자유게시판</h3>
+            </header>
+            <div class="proto-body cpp-detail">
+              <div class="cpp-author"><span class="cpp-avatar" aria-hidden="true"></span><span><strong>익명</strong><br><span class="cpp-gray" id="cpp-detail-time">12분 전</span></span></div>
+              <h4 class="cpp-detail-title" id="cpp-detail-title">제목</h4>
+              <p class="cpp-detail-body" id="cpp-detail-body">본문</p>
+              <div class="cpp-media" aria-hidden="true"><svg><use href="#cpp-i-image"/></svg></div>
+              <div class="cpp-interact">
+                <button type="button" class="cpp-like" id="cpp-like" aria-pressed="false"><svg aria-hidden="true"><use href="#cpp-i-heart"/></svg>좋아요 <span id="cpp-like-n">0</span></button>
+                <span><svg aria-hidden="true"><use href="#cpp-i-comment"/></svg>댓글 <span id="cpp-cmt-n">0</span></span>
+              </div>
+              <ul class="cpp-comments" id="cpp-comments"></ul>
+            </div>
+            <form class="cpp-comment-bar" id="cpp-comment-form">
+              <label class="proto-sr-only" for="cpp-comment-input">댓글</label>
+              <input id="cpp-comment-input" class="proto-input" placeholder="댓글을 입력하세요..." autocomplete="off">
+              <button type="submit" class="proto-icon-btn" aria-label="댓글 전송"><svg><use href="#cpp-i-send"/></svg></button>
+            </form>
+          </section>
+
+          <!-- ================= 글쓰기 ================= -->
+          <section data-screen="write" data-title="글쓰기" data-owner="team">
+            <header class="proto-appbar">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로가기"><svg><use href="#cpp-i-back"/></svg></button>
+              <h3 class="proto-appbar-title proto-sr-only">글쓰기</h3>
+            </header>
+            <form class="cpp-write" id="cpp-write-form" novalidate>
+              <div class="proto-body">
+                <div class="cpp-write-top">
+                  <button type="button" class="cpp-board-select" data-sheet-open="board" id="cpp-board-btn"><span id="cpp-board-label">게시판을 선택해 주세요.</span><svg aria-hidden="true"><use href="#cpp-i-down"/></svg></button>
+                  <button type="button" class="cpp-anon" id="cpp-anon" aria-pressed="false"><svg aria-hidden="true"><use href="#cpp-i-check"/></svg><span>실명게시</span></button>
+                </div>
+                <label class="proto-sr-only" for="cpp-write-title">제목</label>
+                <input class="cpp-write-title" id="cpp-write-title" placeholder="제목을 입력해주세요." autocomplete="off">
+                <label class="proto-sr-only" for="cpp-write-body">내용</label>
+                <textarea class="cpp-write-body" id="cpp-write-body" placeholder="내용을 입력해주세요."></textarea>
+                <div class="cpp-media-row"><button type="button" class="proto-icon-btn" aria-label="미디어 추가" data-toast="샘플이라 사진을 고를 수 없어요"><svg><use href="#cpp-i-image"/></svg></button><span class="cpp-gray">0/3</span></div>
+                <p class="cpp-error" id="cpp-write-error" role="alert" hidden></p>
+              </div>
+              <div class="proto-footer"><button type="submit" class="proto-btn proto-btn-block cpp-write-submit">등록</button></div>
+            </form>
+          </section>
+
+          <!-- ================= 친구 ================= -->
+          <section data-screen="friend" data-title="친구" data-owner="me">
+            <header class="proto-appbar cpp-friend-bar">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로가기"><svg><use href="#cpp-i-back"/></svg></button>
+              <h3 class="proto-sr-only" data-screen-title tabindex="-1">친구</h3>
+              <div class="cpp-search">
+                <svg aria-hidden="true"><use href="#cpp-i-search"/></svg>
+                <label class="proto-sr-only" for="cpp-friend-search">친구 검색</label>
+                <input type="search" id="cpp-friend-search" placeholder="이름으로 친구를 검색하세요." autocomplete="off">
+              </div>
+              <button type="button" class="proto-icon-btn" id="cpp-friend-refresh" aria-label="새로고침"><svg><use href="#cpp-i-refresh"/></svg></button>
+              <button type="button" class="proto-icon-btn" data-dialog-open="addfriend" aria-label="친구 추가"><svg><use href="#cpp-i-plus"/></svg></button>
+            </header>
+            <div class="proto-body cpp-friend-body">
+              <ul class="cpp-friends" id="cpp-friend-list"></ul>
+              <p class="cpp-muted-center" id="cpp-friend-empty" hidden>검색 결과가 없어요.</p>
+            </div>
+          </section>
+
+          <!-- ================= 알림 ================= -->
+          <section data-screen="notification" data-title="알림" data-owner="me">
+            <header class="proto-appbar cpp-center-bar">
+              <button type="button" class="proto-icon-btn cpp-bar-left" data-back aria-label="뒤로가기"><svg><use href="#cpp-i-back"/></svg></button>
+              <h3 class="proto-appbar-title">알림</h3>
+            </header>
+            <div class="proto-body cpp-noti-body">
+              <ul class="cpp-notis" id="cpp-noti-list"></ul>
+              <p class="cpp-muted-center" id="cpp-noti-empty" hidden>알림이 없습니다</p>
+            </div>
+          </section>
+
+          <!-- 날짜 선택 (팀원 구현) -->
+          <div data-sheet="date" aria-label="날짜 선택">
+            <h3 class="proto-sheet-title">2025년 8월</h3>
+            <div class="cpp-cal-grid cpp-cal-pick" id="cpp-date-grid"></div>
+          </div>
+
+          <!-- 게시판 선택 (팀원 구현) -->
+          <div data-sheet="board" aria-label="게시판 선택">
+            <h3 class="proto-sheet-title">게시판 선택</h3>
+            <ul class="cpp-boards">
+              <li><button type="button" data-board="FREE"><strong>자유게시판</strong><span>헤이영 친구들과 자유롭게 소통하고 즐겨요.</span></button></li>
+              <li><button type="button" data-board="MARKET"><strong>장터게시판</strong><span>전공책 등 중고물품을 사고 팔 수 있어요.</span></button></li>
+              <li><button type="button" data-board="INFO"><strong>정보게시판</strong><span>친구들에게 꼭 필요한 정보를 공유해 주세요.</span></button></li>
+              <li><button type="button" data-board="PROMOTION"><strong>홍보게시판</strong><span>동아리, 학회, 스터디 등을 홍보할 수 있어요.</span></button></li>
+            </ul>
+          </div>
+
+          <!-- 녹음 등록 (팀원 구현) -->
+          <div data-dialog="record" aria-label="녹음 등록">
+            <h3 class="proto-dialog-title cpp-center">녹음을 등록해주세요!</h3>
+            <div class="cpp-rec">
+              <button type="button" class="cpp-rec-btn" id="cpp-rec-btn" aria-pressed="false" aria-describedby="cpp-rec-state"><svg aria-hidden="true"><use href="#cpp-i-mic"/></svg><span class="proto-sr-only">녹음</span></button>
+              <p id="cpp-rec-state" role="status">대기 중</p>
+            </div>
+            <p class="proto-hint cpp-center">샘플이라 마이크를 쓰지 않아요.</p>
+            <div class="cpp-dlg-actions">
+              <button type="button" class="proto-btn cpp-btn-gray" data-close>취소</button>
+              <button type="button" class="proto-btn cpp-btn-purple" id="cpp-rec-register">등록</button>
+            </div>
+          </div>
+
+          <!-- 친구 추가 (내 구현) -->
+          <div data-dialog="addfriend" aria-label="친구 추가">
+            <form id="cpp-addfriend-form">
+              <h3 class="proto-dialog-title cpp-center">추가할 친구의 아이디를<br>입력해주세요.</h3>
+              <label class="proto-sr-only" for="cpp-addfriend-id">친구 아이디</label>
+              <input class="proto-input cpp-purple-focus" id="cpp-addfriend-id" autocomplete="off" required>
+              <div class="cpp-dlg-actions">
+                <button type="button" class="proto-btn cpp-btn-gray" data-close>취소</button>
+                <button type="submit" class="proto-btn cpp-btn-purple">확인</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <p class="proto-note">근거로 읽은 코드: 내비게이션 그래프(<code>AppNav.kt</code>, <code>Route.kt</code>), 화면(<code>HomeScreen</code>, <code>FullMapScreen</code>, <code>FriendScreen</code>, <code>NotificationScreen</code>, <code>ContentDetailScreen</code>, <code>WritePostScreen</code>, <code>LoginScreen</code>, <code>SignupScreen</code>), 지도 컴포넌트(<code>MapTopHeader</code>, <code>HorizontalFilterTags</code>, <code>MyLocationMarker</code>, <code>POIDetailDialog</code>, <code>SharedLocationMarkerManager</code>). 원본의 이미지, 애니메이션, 아이콘 파일은 쓰지 않고 단순한 도형으로 대신했어요. 이름, 장소, 게시글은 모두 가상 샘플이에요.</p>
+      <p class="proto-note">따라 해 보기: 홈 → 캠퍼스 지도 → POI 마커 누르기 → 닫기 → 상단 친구 버튼 → <strong>위치공유요청</strong> → 지도로 돌아가면 친구 위치 마커가 보여요. 홈의 종 버튼으로 알림에서 친구 요청과 위치 공유 요청을 수락·거절할 수 있어요.</p>
+
+      <section class="cpp-demo-sub" id="demo" aria-labelledby="h-demo">
+        <h3 id="h-demo">기능 체험: POI 충돌 회피와 친구 위치 공유</h3>
+        <p class="small muted">프로토타입 지도에서는 겹치는 POI 하나만 옮겨 보여 줘요. 아래에서는 줌을 바꿔 가며 8방향 오프셋 배치를 직접 비교해 볼 수 있어요.</p>
+        <div class="demo-frame">
+          <p class="note small cp-disclaimer">원본 앱의 코드가 아니라, 제가 맡은 부분의 개념을 브라우저에서 다시 만든 데모예요. 지도, POI, 친구는 모두 가짜 샘플이고 실제 위치 권한은 요청하지 않아요.</p>
+
+          <div class="cp-layout">
+            <div class="cp-map-col">
+              <div class="cp-controls">
+                <label class="cp-zoom">
+                  <span>줌 <output id="cp-zoom-out">2.0</output>배</span>
+                  <input type="range" id="cp-zoom" min="1" max="4" step="0.25" value="2" aria-describedby="cp-zoom-help">
+                </label>
+                <div class="btn-row cp-zoom-btns">
+                  <button type="button" class="btn btn-sm btn-icon" id="cp-zoom-minus" aria-label="축소">−</button>
+                  <button type="button" class="btn btn-sm btn-icon" id="cp-zoom-plus" aria-label="확대">+</button>
+                </div>
+                <label class="cp-switch">
+                  <input type="checkbox" id="cp-avoid" checked>
+                  <span>충돌 회피</span>
+                </label>
+                <label class="cp-switch">
+                  <input type="checkbox" id="cp-fallback">
+                  <span>애니메이션 실패 가정</span>
+                </label>
+              </div>
+              <p id="cp-zoom-help" class="small muted cp-help">줌을 줄이면 마커 사이 화면 거리가 줄어 겹쳐요. 충돌 회피를 껐다 켜며 비교해 보세요.</p>
+
+              <div class="cp-chips" role="group" aria-label="카테고리 필터" id="cp-chips"></div>
+
+              <div class="cp-map-wrap">
+                <svg id="cp-map" viewBox="0 0 360 300" role="group" aria-labelledby="cp-map-title">
+                  <title id="cp-map-title">가상 캠퍼스 지도</title>
+                  <g id="cp-campus"></g>
+                  <g id="cp-links" aria-hidden="true"></g>
+                  <g id="cp-me"></g>
+                  <g id="cp-friends"></g>
+                  <g id="cp-pois"></g>
+                </svg>
+              </div>
+              <p class="small muted cp-status" id="cp-status" aria-live="polite"></p>
+              <ul class="cp-legend small muted" aria-label="범례">
+                <li><span class="cp-lg cp-lg-me" aria-hidden="true"></span>내 위치</li>
+                <li><span class="cp-lg cp-lg-orig" aria-hidden="true"></span>원래 위치(옮긴 마커)</li>
+                <li><span class="cp-lg cp-lg-friend" aria-hidden="true"></span>친구</li>
+              </ul>
+            </div>
+
+            <div class="cp-side">
+              <div class="cp-panel">
+                <div class="cp-panel-head">
+                  <h3>알림</h3>
+                  <button type="button" class="btn btn-sm" id="cp-new-req">새 요청 받기</button>
+                </div>
+                <ul class="cp-notis" id="cp-notis"></ul>
+                <p class="small muted cp-empty" id="cp-notis-empty" hidden>새 알림이 없어요.</p>
+                <p class="small cp-share-status" id="cp-share-status" role="status"></p>
+              </div>
+              <div class="cp-panel">
+                <h3><label for="cp-search">친구 목록</label></h3>
+                <input type="search" id="cp-search" class="cp-input" placeholder="이름으로 검색" autocomplete="off">
+                <ul class="cp-friend-list" id="cp-friend-list"></ul>
+                <p class="small muted cp-empty" id="cp-friend-empty" hidden>검색 결과가 없어요.</p>
+              </div>
+            </div>
+          </div>
+
+          <dialog id="cp-dialog" class="cp-dialog" aria-labelledby="cp-dlg-title">
+            <form method="dialog">
+              <p class="cp-dlg-cat" id="cp-dlg-cat"></p>
+              <h3 id="cp-dlg-title"></h3>
+              <p id="cp-dlg-desc"></p>
+              <p class="small muted" id="cp-dlg-pos"></p>
+              <div class="btn-row"><button class="btn btn-primary btn-sm" value="close">닫기</button></div>
+            </form>
+          </dialog>
+        </div>
+      </section>
+    </section>
     <section class="section" id="problem" aria-labelledby="h-problem">
       <h2 id="h-problem"><span class="step">01</span> 문제</h2>
       <p>텍스트 게시판 중심의 학교 커뮤니티는 "지금, 여기"에서 일어나는 일을 전하기에 즉시성과 현장감이 부족해요.</p>
@@ -91,86 +553,9 @@
       </ul>
     </section>
 
-    <section class="section" id="demo" aria-labelledby="h-demo">
-      <h2 id="h-demo"><span class="step">05</span> 체험하기</h2>
-      <div class="demo-frame">
-        <p class="note small cp-disclaimer">원본 앱의 코드가 아니라, 제가 맡은 부분의 개념을 브라우저에서 다시 만든 데모예요. 지도, POI, 친구는 모두 가짜 샘플이고 실제 위치 권한은 요청하지 않아요.</p>
-
-        <div class="cp-layout">
-          <div class="cp-map-col">
-            <div class="cp-controls">
-              <label class="cp-zoom">
-                <span>줌 <output id="cp-zoom-out">2.0</output>배</span>
-                <input type="range" id="cp-zoom" min="1" max="4" step="0.25" value="2" aria-describedby="cp-zoom-help">
-              </label>
-              <div class="btn-row cp-zoom-btns">
-                <button type="button" class="btn btn-sm btn-icon" id="cp-zoom-minus" aria-label="축소">−</button>
-                <button type="button" class="btn btn-sm btn-icon" id="cp-zoom-plus" aria-label="확대">+</button>
-              </div>
-              <label class="cp-switch">
-                <input type="checkbox" id="cp-avoid" checked>
-                <span>충돌 회피</span>
-              </label>
-              <label class="cp-switch">
-                <input type="checkbox" id="cp-fallback">
-                <span>애니메이션 실패 가정</span>
-              </label>
-            </div>
-            <p id="cp-zoom-help" class="small muted cp-help">줌을 줄이면 마커 사이 화면 거리가 줄어 겹쳐요. 충돌 회피를 껐다 켜며 비교해 보세요.</p>
-
-            <div class="cp-chips" role="group" aria-label="카테고리 필터" id="cp-chips"></div>
-
-            <div class="cp-map-wrap">
-              <svg id="cp-map" viewBox="0 0 360 300" role="group" aria-labelledby="cp-map-title">
-                <title id="cp-map-title">가상 캠퍼스 지도</title>
-                <g id="cp-campus"></g>
-                <g id="cp-links" aria-hidden="true"></g>
-                <g id="cp-me"></g>
-                <g id="cp-friends"></g>
-                <g id="cp-pois"></g>
-              </svg>
-            </div>
-            <p class="small muted cp-status" id="cp-status" aria-live="polite"></p>
-            <ul class="cp-legend small muted" aria-label="범례">
-              <li><span class="cp-lg cp-lg-me" aria-hidden="true"></span>내 위치</li>
-              <li><span class="cp-lg cp-lg-orig" aria-hidden="true"></span>원래 위치(옮긴 마커)</li>
-              <li><span class="cp-lg cp-lg-friend" aria-hidden="true"></span>친구</li>
-            </ul>
-          </div>
-
-          <div class="cp-side">
-            <div class="cp-panel">
-              <div class="cp-panel-head">
-                <h3>알림</h3>
-                <button type="button" class="btn btn-sm" id="cp-new-req">새 요청 받기</button>
-              </div>
-              <ul class="cp-notis" id="cp-notis"></ul>
-              <p class="small muted cp-empty" id="cp-notis-empty" hidden>새 알림이 없어요.</p>
-              <p class="small cp-share-status" id="cp-share-status" role="status"></p>
-            </div>
-            <div class="cp-panel">
-              <h3><label for="cp-search">친구 목록</label></h3>
-              <input type="search" id="cp-search" class="cp-input" placeholder="이름으로 검색" autocomplete="off">
-              <ul class="cp-friend-list" id="cp-friend-list"></ul>
-              <p class="small muted cp-empty" id="cp-friend-empty" hidden>검색 결과가 없어요.</p>
-            </div>
-          </div>
-        </div>
-
-        <dialog id="cp-dialog" class="cp-dialog" aria-labelledby="cp-dlg-title">
-          <form method="dialog">
-            <p class="cp-dlg-cat" id="cp-dlg-cat"></p>
-            <h3 id="cp-dlg-title"></h3>
-            <p id="cp-dlg-desc"></p>
-            <p class="small muted" id="cp-dlg-pos"></p>
-            <div class="btn-row"><button class="btn btn-primary btn-sm" value="close">닫기</button></div>
-          </form>
-        </dialog>
-      </div>
-    </section>
 
     <section class="section" id="links" aria-labelledby="h-links">
-      <h2 id="h-links"><span class="step">06</span> 링크</h2>
+      <h2 id="h-links"><span class="step">05</span> 링크</h2>
       <ul>
         <li><a href="https://github.com/g9g9g/campung" rel="noopener">GitHub 저장소 (g9g9g/campung, 팀 저장소 포크)</a> — 프로젝트 소개는 저장소 README에서 볼 수 있어요</li>
       </ul>
@@ -185,5 +570,6 @@
   </div>
 </footer>
 <script src="demo.js" defer></script>
+<script src="proto-extra.js" defer></script>
 </body>
 </html>
