@@ -8,7 +8,10 @@
 <meta name="description" content="부부 연동, 임신 주차 계산, 진통 기록 차트를 갖춘 안드로이드 앱(TEAM 마미손). 안드로이드에서 Lottie 애니메이션, 부부 연동 기능, 23개 화면 구현을 맡았습니다.">
 <script>try{var t=localStorage.getItem('site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/proto.css">
 <link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="proto-extra.css">
+<script src="../../assets/proto.js" defer></script>
 <script src="../../site.config.js"></script>
 <script src="../../assets/site.js" defer></script>
 </head>
@@ -44,63 +47,499 @@
   </div>
 
   <div class="project-body container">
-    <section class="section" id="problem" aria-labelledby="h-problem">
-      <h2 id="h-problem"><span class="step">01</span> 서비스 소개</h2>
-      <p>초대코드로 부부 계정을 잇는 <strong>부부 연동</strong>, 출산예정일로 계산하는 임신 주차, 진통 기록 차트 같은 기능이 들어간 안드로이드 앱이에요.</p>
-      <p>팀 6명이 안드로이드, 백엔드, 빅데이터, DevOps로 나눠 만들었고, 저는 안드로이드 2명 중 한 명으로 앱 화면과 애니메이션, 부부 연동을 맡았어요.</p>
-    </section>
+    <section class="section proto-section" id="prototype" aria-labelledby="h-proto">
+      <div class="section-head">
+        <h2 id="h-proto">프로토타입</h2>
+        <p>원본 저장소의 화면 코드(Compose)를 근거로 다시 만든 프로토타입이에요. 실제 앱 캡처가 아니고, 샘플 데이터로만 움직이며 서버와 통신하지 않아요. 폰 안의 버튼을 누르거나 화면 목록에서 원하는 화면으로 바로 이동해 보세요.</p>
+      </div>
+      <div class="proto-stage">
+        <div class="proto hwp" id="hw-proto" data-proto data-start="home" data-app-name="HelloWorld"
+             style="--app-primary:#d65f6e; --app-on-primary:#ffffff; --app-bg:#ffffff; --app-surface:#ffffff; --app-surface-2:#f5f5f5; --app-text:#111111; --app-muted:#6b6b6b; --app-border:#e0e0e0; --app-danger:#c53030; --app-tabbar-bg:#ffffff;">
 
-    <section class="section" id="work" aria-labelledby="h-work">
-      <h2 id="h-work"><span class="step">02</span> 내가 한 일</h2>
-      <ul>
-        <li><strong>부부 연동</strong>: 초대코드 생성·수락 API 연동, 성별에 따른 조건부 UI(여성만 초대코드 버튼), ModalBottomSheet로 초대코드 표시, 출산예정일로 임신 주차 자동 계산(Nägele's rule)</li>
-        <li><strong>주요 화면 23개</strong>: MVVM + StateFlow 구조, 화면에 돌아올 때(ON_RESUME) 데이터 자동 갱신, Navigation Compose 타입 안전한 화면 전환, HorizontalPager 기반 다단계 온보딩</li>
-        <li><strong>Lottie 애니메이션</strong>: rememberLottieComposition으로 JSON 애니메이션 관리, onGloballyPositioned로 기준점 좌표를 추적해 동적으로 배치, rememberInfiniteTransition으로 떠다니는 요소 무한 반복, LottieClipSpec.Frame으로 특정 프레임 구간만 재생</li>
-        <li><strong>UX 애니메이션</strong>: graphicsLayer(rotationY + cameraDistance) 3D 카드 플립, HorizontalPager + animateScrollToPage 스와이프 탭 전환, Canvas + Path 인터랙티브 진통 차트(누르면 툴팁), LazyRow 가로 스크롤 차트</li>
-      </ul>
-    </section>
+          <!-- 홈 -->
+          <section data-screen="home" data-title="홈" data-owner="me">
+            <header class="proto-appbar">
+              <h3 class="proto-appbar-title hwp-logo" data-screen-title tabindex="-1">HelloWorld</h3>
+              <div class="proto-appbar-actions">
+                <button type="button" class="proto-icon-btn" data-toast="알림 화면은 이 프로토타입에 담지 않았어요" aria-label="알림">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+            </header>
+            <div class="proto-body hwp-flush">
+              <button type="button" class="hwp-profile" data-go="profile">
+                <span class="hwp-profile-text">
+                  <strong class="hwp-profile-name"><span data-hwp="nick">봄이</span>의 임신 정보</strong>
+                  <span>167일째 (24주차)</span>
+                  <span class="proto-muted">출산예정일 2027.04.07</span>
+                </span>
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="hwp-hero" aria-hidden="true">
+                <svg class="hwp-float hwp-f1" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.5C19 15.6 12 20 12 20z" fill="#f49699"/></svg>
+                <svg class="hwp-float hwp-f2" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="#f6c35b"/></svg>
+                <svg class="hwp-float hwp-f3" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.5C19 15.6 12 20 12 20z" fill="#f8bbd9"/></svg>
+                <svg class="hwp-float hwp-f4" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="#a3d7ff"/></svg>
+                <span class="hwp-baby"><span></span></span>
+              </div>
+              <hr class="hwp-divider">
+              <div class="hwp-pad">
+                <div class="hwp-week-head"><strong>2026년 12월</strong></div>
+                <div class="hwp-weekstrip" role="group" aria-label="이번 주 날짜, 누르면 캘린더로 이동">
+                  <button type="button" data-go="calendar"><span>일</span><b>13</b></button>
+                  <button type="button" data-go="calendar" aria-current="date"><span>월</span><b>14</b><i class="hwp-dot" aria-label="일정 있음"></i></button>
+                  <button type="button" data-go="calendar"><span>화</span><b>15</b></button>
+                  <button type="button" data-go="calendar"><span>수</span><b>16</b><i class="hwp-dot" aria-label="일정 있음"></i></button>
+                  <button type="button" data-go="calendar"><span>목</span><b>17</b></button>
+                  <button type="button" data-go="calendar"><span>금</span><b>18</b></button>
+                  <button type="button" data-go="calendar"><span>토</span><b>19</b></button>
+                </div>
+                <h4 class="hwp-h">주차별 추천</h4>
+                <div class="hwp-reco">
+                  <button type="button" data-toast="음식 화면은 이 프로토타입에 담지 않았어요">
+                    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M5 15h22a11 11 0 0 1-22 0z" fill="#f49699"/><path d="M11 11c0-2 2-2 2-4M16 11c0-2 2-2 2-4" fill="none" stroke="#88a9f8" stroke-width="2" stroke-linecap="round"/></svg>음식</button>
+                  <button type="button" data-toast="루틴 화면은 이 프로토타입에 담지 않았어요">
+                    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="7" y="5" width="18" height="23" rx="3" fill="#88a9f8"/><path d="M11 12l2 2 4-4M11 20l2 2 4-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>루틴</button>
+                  <button type="button" data-go="weekly">
+                    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="6" y="17" width="5" height="10" rx="1.5" fill="#9ccc65"/><rect x="13.5" y="11" width="5" height="16" rx="1.5" fill="#f49699"/><rect x="21" y="6" width="5" height="21" rx="1.5" fill="#88a9f8"/></svg>리포트</button>
+                </div>
+              </div>
+            </div>
+          </section>
 
-    <section class="section" id="decisions" aria-labelledby="h-decisions">
-      <h2 id="h-decisions"><span class="step">03</span> 구현한 기술</h2>
-      <div class="stack">
-        <div class="decision">
-          <h3>MVVM + StateFlow</h3>
-          <p>23개 화면을 MVVM + StateFlow 구조로 구현했어요.</p>
-        </div>
-        <div class="decision">
-          <h3>ON_RESUME 때 자동 갱신</h3>
-          <p>LifecycleEventObserver로 화면이 ON_RESUME 될 때 데이터를 자동으로 갱신해요.</p>
-        </div>
-        <div class="decision">
-          <h3>타입 안전한 내비게이션</h3>
-          <p>Navigation Compose의 타입 안전한 화면 전환을 썼어요.</p>
-        </div>
-        <div class="decision">
-          <h3>HorizontalPager 온보딩</h3>
-          <p>HorizontalPager로 다단계 온보딩을 만들었어요.</p>
-        </div>
-        <div class="decision">
-          <h3>graphicsLayer 3D 플립</h3>
-          <p>graphicsLayer의 rotationY와 cameraDistance로 3D 카드 플립을 만들었어요.</p>
-        </div>
-        <div class="decision">
-          <h3>Canvas + Path 차트</h3>
-          <p>Canvas + Path로 인터랙티브 진통 차트(누르면 툴팁)를 그리고, LazyRow로 가로 스크롤 차트를 최적화했어요.</p>
+          <!-- 프로필(부부 연동) -->
+          <section data-screen="profile" data-title="프로필 · 부부 연동" data-owner="me">
+            <header class="proto-appbar">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로가기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <h3 class="proto-appbar-title hwp-center">프로필</h3>
+              <span class="hwp-appbar-spacer" aria-hidden="true"></span>
+            </header>
+            <div class="proto-body">
+              <div class="hwp-couple" data-hwp="couple-single">
+                <div class="hwp-person"><span class="hwp-face hwp-face-mom" aria-hidden="true"></span><strong><span data-hwp="nick">봄이</span> 엄마</strong></div>
+              </div>
+              <div class="hwp-couple" data-hwp="couple-linked" hidden>
+                <div class="hwp-person"><span class="hwp-face hwp-face-mom" aria-hidden="true"></span><strong><span data-hwp="nick">봄이</span> 엄마</strong></div>
+                <svg class="hwp-heart" viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="커플 연결됨"><path d="M12 20s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.5C19 15.6 12 20 12 20z" fill="#f49699"/></svg>
+                <div class="hwp-person"><span class="hwp-face hwp-face-dad" aria-hidden="true"></span><strong><span data-hwp="nick">봄이</span> 아빠</strong></div>
+              </div>
+              <dl class="hwp-kv">
+                <div><dt>임신 일수</dt><dd>167일 (24주)</dd></div>
+                <div><dt>출산예정일</dt><dd>2027.04.07</dd></div>
+              </dl>
+              <hr class="hwp-divider hwp-divider-full">
+              <h4 class="hwp-h">계정 설정</h4>
+              <div class="hwp-setting">
+                <span data-hwp="invite-label">초대코드</span>
+                <button type="button" class="hwp-pill" data-hwp="invite-btn" data-sheet-open="invite">공유하기</button>
+              </div>
+              <button type="button" class="hwp-menu" data-dialog-open="logout">로그아웃<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button type="button" class="hwp-menu" data-toast="프로토타입이라 실제로 탈퇴되지 않아요">회원탈퇴<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <p class="proto-hint">초대코드 버튼은 엄마 계정에만 보여요. 아빠 계정은 온보딩에서 코드를 입력해 연결해요.</p>
+            </div>
+          </section>
+
+          <!-- 캘린더 -->
+          <section data-screen="calendar" data-title="캘린더">
+            <header class="proto-appbar">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로가기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <h3 class="proto-appbar-title hwp-center">캘린더</h3>
+              <span class="hwp-appbar-spacer" aria-hidden="true"></span>
+            </header>
+            <div class="proto-body hwp-rel">
+              <div class="hwp-month-head">
+                <button type="button" class="proto-icon-btn" data-toast="샘플은 12월만 있어요" aria-label="이전 달"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <strong>2026년 12월</strong>
+                <button type="button" class="proto-icon-btn" data-toast="샘플은 12월만 있어요" aria-label="다음 달"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+              <div class="hwp-month" data-hwp="month" role="group" aria-label="2026년 12월 달력"></div>
+              <h4 class="hwp-h" data-hwp="day-title">12월 14일 일정</h4>
+              <ul class="hwp-events" data-hwp="events"></ul>
+              <button type="button" class="hwp-fab" data-sheet-open="event" aria-label="일정 추가"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+            </div>
+          </section>
+
+          <!-- 주차 리포트 -->
+          <section data-screen="weekly" data-title="주차 리포트">
+            <header class="proto-appbar">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로가기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <h3 class="proto-appbar-title hwp-center">이번주 리포트</h3>
+              <span class="hwp-appbar-spacer" aria-hidden="true"></span>
+            </header>
+            <div class="proto-body hwp-gray">
+              <div class="hwp-month-head">
+                <button type="button" class="proto-icon-btn" data-hwp="week-prev" aria-label="이전 주차"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <strong><span data-hwp="report-week">24</span>주차 리포트</strong>
+                <button type="button" class="proto-icon-btn" data-hwp="week-next" aria-label="다음 주차"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+              <p class="proto-muted hwp-centertext">임신 <span data-hwp="report-week">24</span>주차에 알아두면 좋은 리포트들을 정리했어요</p>
+              <div class="hwp-card"><h4 class="hwp-card-title"><i class="hwp-swatch" style="background:#f49699"></i>태아 발달</h4><p>주차별 태아 발달 내용을 보여 주는 카드예요. (샘플 문구)</p></div>
+              <div class="hwp-card"><h4 class="hwp-card-title"><i class="hwp-swatch" style="background:#88a9f8"></i>몸의 변화</h4><p>이 주차에 느낄 수 있는 몸의 변화를 정리하는 카드예요. (샘플 문구)</p></div>
+              <div class="hwp-card"><h4 class="hwp-card-title"><i class="hwp-swatch" style="background:#9ccc65"></i>필요한 준비</h4><p>이 주차에 챙기면 좋은 준비 목록이 들어가는 카드예요. (샘플 문구)</p></div>
+            </div>
+          </section>
+
+          <!-- 출산일기 탭 -->
+          <section data-screen="diary" data-title="출산일기 (주간)">
+            <header class="proto-appbar">
+              <h3 class="proto-appbar-title hwp-center">24주차 (167일째)</h3>
+            </header>
+            <div class="proto-body hwp-gray">
+              <div class="hwp-card">
+                <h4 class="hwp-card-title">일주일 일기 체크</h4>
+                <div class="hwp-days" data-hwp="days"></div>
+                <ul class="hwp-legend" aria-label="색 설명">
+                  <li><i style="background:#f49699"></i>엄마만</li>
+                  <li><i style="background:#88a9f8"></i>아빠만</li>
+                  <li><i style="background:#9ccc65"></i>둘 다</li>
+                  <li><i style="background:#e0e0e0"></i>없음</li>
+                </ul>
+              </div>
+              <div class="hwp-card">
+                <div class="hwp-row-between">
+                  <h4 class="hwp-card-title">산모 데이터 요약</h4>
+                  <button type="button" class="hwp-link" data-toast="산모 건강 화면은 이 프로토타입에 담지 않았어요">더보기 ›</button>
+                </div>
+                <div class="hwp-metric"><span>체중</span><span class="hwp-bar"><i style="width:62%;background:#aed581"></i></span><b>58.2kg</b></div>
+                <div class="hwp-metric"><span>혈압</span><span class="hwp-bar"><i style="width:55%;background:#f49699"></i></span><b>112/72</b></div>
+                <div class="hwp-metric"><span>혈당</span><span class="hwp-bar"><i style="width:48%;background:#88a9f8"></i></span><b>92</b></div>
+                <p class="proto-hint">값은 지어낸 샘플이에요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 일차별 일기 -->
+          <section data-screen="diary-day" data-title="일차별 일기" data-tab-of="diary">
+            <header class="proto-appbar">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로가기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <h3 class="proto-appbar-title hwp-center">출산일기</h3>
+              <span class="hwp-appbar-spacer" aria-hidden="true"></span>
+            </header>
+            <div class="proto-body hwp-gray">
+              <div class="hwp-month-head">
+                <button type="button" class="proto-icon-btn" data-hwp="day-prev" aria-label="이전 날"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <strong><span data-hwp="day-num">167</span>일차 <span class="proto-muted">(<span data-hwp="day-in-week">6</span>/7일)</span></strong>
+                <button type="button" class="proto-icon-btn" data-hwp="day-next" aria-label="다음 날"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+              <div class="hwp-diarycard hwp-birth">
+                <div class="hwp-row-between"><h4 class="hwp-card-title">출산일기</h4></div>
+                <div data-hwp="birth-filled">
+                  <button type="button" class="hwp-entry" data-go="diary-board">
+                    <span class="hwp-thumb" aria-hidden="true"></span>
+                    <span><strong>오늘은 발차기가 힘찼어요</strong><br><span class="proto-muted">사진 2장 · 눌러서 보기</span></span>
+                  </button>
+                </div>
+                <div data-hwp="birth-empty" hidden>
+                  <p class="proto-muted hwp-centertext">아직 작성이 되어 있지 않아요</p>
+                  <button type="button" class="proto-btn proto-btn-block" data-go="diary-register" data-hwp-type="birth">출산일기 작성하기</button>
+                </div>
+              </div>
+              <div class="hwp-diarycard hwp-obs">
+                <div class="hwp-row-between"><h4 class="hwp-card-title">관찰일기</h4></div>
+                <div data-hwp="obs-filled" hidden>
+                  <div class="hwp-entry hwp-entry-static">
+                    <span class="hwp-thumb hwp-thumb-blue" aria-hidden="true"></span>
+                    <span><strong data-hwp="obs-title">새 관찰일기</strong><br><span class="proto-muted">방금 등록한 샘플</span></span>
+                  </div>
+                </div>
+                <div data-hwp="obs-empty">
+                  <p class="proto-muted hwp-centertext">아직 작성이 되어 있지 않아요</p>
+                  <button type="button" class="proto-btn proto-btn-block" data-go="diary-register" data-hwp-type="observation">관찰일기 작성하기</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 출산일기 상세(3D 플립) -->
+          <section data-screen="diary-board" data-title="출산일기 상세" data-owner="me" data-tab-of="diary">
+            <header class="proto-appbar">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로가기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <h3 class="proto-appbar-title hwp-center">출산일기</h3>
+              <div class="proto-appbar-actions">
+                <button type="button" class="proto-icon-btn" data-go="diary-register" data-hwp-type="birth" aria-label="수정"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+              </div>
+            </header>
+            <div class="proto-body hwp-gray">
+              <h4 class="hwp-h">오늘의 사진들</h4>
+              <div class="hwp-cards">
+                <button type="button" class="hwp-flip" data-hwp="flip" aria-pressed="false" aria-label="초음파 사진 카드, 눌러서 뒤집기">
+                  <span class="hwp-flip-inner">
+                    <span class="hwp-flip-face hwp-flip-front">
+                      <span class="hwp-tag">초음파</span>
+                      <span class="hwp-us" aria-hidden="true"></span>
+                    </span>
+                    <span class="hwp-flip-face hwp-flip-back">
+                      <span class="hwp-tag hwp-tag-blue">캐리커쳐</span>
+                      <span class="hwp-cari" aria-hidden="true"><i></i></span>
+                    </span>
+                  </span>
+                </button>
+                <div class="hwp-photo"><span class="hwp-tag hwp-tag-gray">일반</span></div>
+              </div>
+              <p class="proto-hint">초음파 카드를 누르면 3D로 뒤집혀 캐리커쳐 면이 보여요. 사진 자리는 색 블록이에요.</p>
+              <h4 class="hwp-h">일기 내용</h4>
+              <div class="hwp-card"><strong>오늘은 발차기가 힘찼어요</strong><p>저녁에 음악을 틀어 두니 꼼지락거리는 게 느껴졌다. 내일은 산책을 조금 더 길게 해 볼 생각. (샘플 일기)</p></div>
+            </div>
+          </section>
+
+          <!-- 일기 작성 -->
+          <section data-screen="diary-register" data-title="일기 작성" data-tab-of="diary">
+            <header class="proto-appbar">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로가기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <h3 class="proto-appbar-title hwp-center" data-hwp="register-title">관찰일기 작성</h3>
+              <span class="hwp-appbar-spacer" aria-hidden="true"></span>
+            </header>
+            <form class="proto-body" data-go="diary-day" data-toast="일기를 등록했어요 (샘플)" data-hwp="register-form">
+              <p class="proto-muted">2026년 12월 14일 (<span data-hwp="register-day">167</span>일차)</p>
+              <div class="proto-field">
+                <label class="proto-label" for="hwp-diary-title">제목</label>
+                <input class="proto-input" id="hwp-diary-title" name="title" required placeholder="제목을 입력해주세요.">
+              </div>
+              <div class="proto-field">
+                <span class="proto-label">사진 등록</span>
+                <div class="hwp-row-start">
+                  <button type="button" class="hwp-addphoto" data-toast="프로토타입에서는 사진을 고르지 않아요" aria-label="사진 추가"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                  <label class="proto-check"><input type="checkbox" name="ultrasound"> 초음파 사진</label>
+                </div>
+              </div>
+              <div class="proto-field">
+                <label class="proto-label" for="hwp-diary-body">내용</label>
+                <textarea class="proto-textarea" id="hwp-diary-body" name="body" placeholder="일기를 작성해주세요."></textarea>
+              </div>
+              <button type="submit" class="proto-btn proto-btn-primary proto-btn-block">등록</button>
+            </form>
+          </section>
+
+          <!-- 임신 통계 -->
+          <section data-screen="stats" data-title="임신 통계 (태동·진통 차트)" data-owner="me">
+            <header class="proto-appbar">
+              <button type="button" class="proto-icon-btn" data-back aria-label="뒤로가기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <h3 class="proto-appbar-title hwp-center">임신 통계</h3>
+              <span class="hwp-appbar-spacer" aria-hidden="true"></span>
+            </header>
+            <div class="proto-body hwp-gray hwp-stats">
+              <div class="hwp-seg" role="tablist" aria-label="기록 종류">
+                <button type="button" role="tab" id="hwp-tab-move" aria-controls="hwp-page-move" aria-selected="true" data-hwp-page="0">태동 기록</button>
+                <button type="button" role="tab" id="hwp-tab-labor" aria-controls="hwp-page-labor" aria-selected="false" data-hwp-page="1" tabindex="-1">진통 기록</button>
+              </div>
+              <div class="hwp-pager" data-hwp="pager">
+                <div class="hwp-page" id="hwp-page-move" role="tabpanel" aria-labelledby="hwp-tab-move">
+                  <div class="hwp-card">
+                    <h4 class="hwp-card-title">일별 태동 횟수</h4>
+                    <p class="proto-muted">최근 일주일간의 태동 횟수를 표시합니다</p>
+                    <div class="hwp-bars" data-hwp="move-bars"></div>
+                  </div>
+                  <div class="hwp-two">
+                    <div class="hwp-card"><b>12회</b><span class="proto-muted">주간 평균</span></div>
+                    <div class="hwp-card"><b class="hwp-green">+2회</b><span class="proto-muted">지난주 대비</span></div>
+                  </div>
+                </div>
+                <div class="hwp-page" id="hwp-page-labor" role="tabpanel" aria-labelledby="hwp-tab-labor">
+                  <div class="hwp-card">
+                    <h4 class="hwp-card-title">진통 간격 측정</h4>
+                    <p class="proto-muted">최근 12시간의 진통 간격을 표시합니다</p>
+                    <div class="hwp-two hwp-two-inline">
+                      <div><span class="proto-muted">최근 평균 간격</span><b data-hwp="avg">-</b></div>
+                      <div><span class="proto-muted">최근 12시간 횟수</span><b data-hwp="count">-</b></div>
+                    </div>
+                    <div class="hwp-chart-wrap">
+                      <div class="hwp-chart-scroll" data-hwp="chart-scroll" tabindex="0" role="group" aria-label="진통 기록 차트. 가로로 스크롤해요">
+                        <svg class="hwp-chart" data-hwp="chart" aria-hidden="false"></svg>
+                      </div>
+                      <div class="hwp-tip" data-hwp="tip" role="status" hidden></div>
+                    </div>
+                    <p class="proto-hint">← 좌우로 스크롤하여 전체 그래프를 확인하세요. 점을 누르면 진통 정보가 보여요.</p>
+                  </div>
+                </div>
+              </div>
+              <p class="proto-hint">값은 지어낸 샘플이에요. 의학적 판단 근거가 아니에요.</p>
+            </div>
+          </section>
+
+          <!-- 로그인 -->
+          <section data-screen="login" data-title="로그인">
+            <div class="proto-body hwp-login">
+              <h3 class="proto-sr-only">로그인</h3>
+              <span class="hwp-baby hwp-baby-lg" aria-hidden="true"><span></span></span>
+              <button type="button" class="hwp-google" data-go-replace="onb-intro" data-toast="샘플 계정으로 로그인했어요 (실제 로그인 없음)">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#88a9f8" stroke-width="3"/><path d="M12 12h8" stroke="#f49699" stroke-width="3"/></svg>
+                Google로 로그인
+              </button>
+            </div>
+          </section>
+
+          <!-- 온보딩: 소개 -->
+          <section data-screen="onb-intro" data-title="온보딩 · 소개" data-owner="me">
+            <div class="proto-body hwp-onb">
+              <div class="hwp-slides" data-hwp="slides" aria-roledescription="슬라이드" aria-label="서비스 소개">
+                <div class="hwp-slide" aria-label="1 / 4">
+                  <div class="hwp-art" aria-hidden="true"><i style="background:#ffd4d4"></i><i style="background:#a3d7ff"></i><i style="background:#c1f59a"></i></div>
+                  <h3 class="hwp-onb-title" data-screen-title tabindex="-1">반가워요!</h3>
+                  <p class="hwp-onb-sub">회원님</p>
+                  <p class="hwp-onb-desc">소중한 임신 여정을 함께할 준비가 되었어요</p>
+                </div>
+                <div class="hwp-slide" aria-label="2 / 4">
+                  <div class="hwp-art" aria-hidden="true"><i style="background:#c1f59a"></i><i style="background:#ffd4d4"></i></div>
+                  <h3 class="hwp-onb-title">주차별 생활 가이드와 체크리스트로</h3>
+                  <p class="hwp-onb-sub">매일 안심할 수 있어요</p>
+                </div>
+                <div class="hwp-slide" aria-label="3 / 4">
+                  <div class="hwp-art" aria-hidden="true"><i style="background:#f49699"></i><i style="background:#88a9f8"></i></div>
+                  <h3 class="hwp-onb-title">배우자와 일정을 공유하고</h3>
+                  <p class="hwp-onb-sub">함께 기록할 수 있어요</p>
+                </div>
+                <div class="hwp-slide hwp-slide-night" aria-label="4 / 4">
+                  <div class="hwp-art" aria-hidden="true"><i style="background:#3b4a7a"></i><i style="background:#f6c35b"></i></div>
+                  <h3 class="hwp-onb-title">당신과 아기를 위한 여정,</h3>
+                  <p class="hwp-onb-sub">지금 시작해요</p>
+                </div>
+              </div>
+            </div>
+            <div class="proto-footer hwp-onb-foot">
+              <div class="hwp-steps" data-hwp="intro-steps" aria-hidden="true"></div>
+              <button type="button" class="proto-btn proto-btn-primary proto-btn-block" data-hwp="intro-next">다음</button>
+            </div>
+          </section>
+
+          <!-- 온보딩: 기본 정보 -->
+          <section data-screen="onb-basic" data-title="온보딩 · 기본 정보" data-owner="me">
+            <div class="proto-body">
+              <h3 class="hwp-form-title" data-screen-title tabindex="-1">기본 정보를 입력해주세요</h3>
+              <fieldset class="hwp-fieldset">
+                <legend class="proto-label">성별</legend>
+                <div class="hwp-select2">
+                  <button type="button" aria-pressed="false" data-hwp-gender="엄마">엄마</button>
+                  <button type="button" aria-pressed="false" data-hwp-gender="아빠">아빠</button>
+                </div>
+              </fieldset>
+              <div class="proto-field">
+                <label class="proto-label" for="hwp-nick">태명</label>
+                <input class="proto-input" id="hwp-nick" placeholder="태명을 입력해주세요" autocomplete="off" value="">
+              </div>
+              <div class="proto-field">
+                <label class="proto-label" for="hwp-age">나이</label>
+                <input class="proto-input" id="hwp-age" inputmode="numeric" placeholder="나이를 입력해주세요" autocomplete="off">
+              </div>
+              <div class="hwp-nickprev" data-hwp="nickprev" hidden><span class="proto-muted">등록될 닉네임</span><strong data-hwp="nickprev-text"></strong></div>
+            </div>
+            <div class="proto-footer hwp-onb-foot">
+              <div class="hwp-steps" data-hwp-steps="4" aria-hidden="true"></div>
+              <button type="button" class="proto-btn proto-btn-primary proto-btn-block" data-hwp="basic-next" disabled>다음</button>
+            </div>
+          </section>
+
+          <!-- 온보딩: 엄마 -->
+          <section data-screen="onb-mom" data-title="온보딩 · 임신 정보(주차 계산)" data-owner="me">
+            <div class="proto-body">
+              <h3 class="hwp-form-title" data-screen-title tabindex="-1">임신 관련 정보를 입력해주세요</h3>
+              <fieldset class="hwp-fieldset">
+                <legend class="proto-label">출산 경험 여부</legend>
+                <div class="hwp-select2">
+                  <button type="button" aria-pressed="false" data-hwp-birth="yes">있어요</button>
+                  <button type="button" aria-pressed="false" data-hwp-birth="no">없어요</button>
+                </div>
+              </fieldset>
+              <div class="proto-field">
+                <label class="proto-label" for="hwp-lmp">마지막 생리일</label>
+                <input class="proto-input" type="date" id="hwp-lmp">
+              </div>
+              <div class="proto-field">
+                <label class="proto-label" for="hwp-cycle">생리 주기(일)</label>
+                <input class="proto-input" id="hwp-cycle" inputmode="numeric" placeholder="일수를 입력해주세요" value="28">
+              </div>
+              <div class="hwp-calc" aria-live="polite">
+                <div><span class="proto-muted">계산된 임신 주차</span><b data-hwp="calc-week">-</b></div>
+                <div class="hwp-calc-edd"><span class="proto-muted">계산된 출산 예정일</span><b data-hwp="calc-edd">-</b></div>
+              </div>
+              <p class="proto-hint">마지막 생리일 + 280일 = 출산 예정일, 지난 날수 ÷ 7 + 1 = 주차 (앱의 계산식과 같아요)</p>
+            </div>
+            <div class="proto-footer hwp-onb-foot">
+              <div class="hwp-steps" data-hwp-steps="5" aria-hidden="true"></div>
+              <button type="button" class="proto-btn proto-btn-primary proto-btn-block" data-hwp="mom-next" disabled>시작하기</button>
+            </div>
+          </section>
+
+          <!-- 온보딩: 아빠 -->
+          <section data-screen="onb-dad" data-title="온보딩 · 초대 코드 입력" data-owner="me">
+            <div class="proto-body">
+              <h3 class="hwp-form-title" data-screen-title tabindex="-1">초대 코드를 입력해주세요</h3>
+              <div class="proto-field">
+                <label class="proto-label" for="hwp-code">초대 코드</label>
+                <input class="proto-input hwp-codeinput" id="hwp-code" placeholder="초대 코드를 입력해주세요" autocomplete="off" maxlength="8" aria-describedby="hwp-code-err hwp-code-hint">
+              </div>
+              <button type="button" class="proto-btn proto-btn-primary proto-btn-block" data-hwp="code-check">초대 코드 검증</button>
+              <p class="hwp-err" id="hwp-code-err" aria-live="polite"></p>
+              <p class="proto-hint" id="hwp-code-hint">샘플 코드: <strong>K7QM2XPA</strong> (프로필 화면의 초대코드와 같아요)</p>
+            </div>
+            <div class="proto-footer hwp-onb-foot">
+              <div class="hwp-steps" data-hwp-steps="5" aria-hidden="true"></div>
+              <button type="button" class="proto-btn proto-btn-primary proto-btn-block" data-hwp="dad-next" disabled>시작하기</button>
+            </div>
+          </section>
+
+          <nav data-proto-tabbar aria-label="하단 탭">
+            <button type="button" data-tab="home"><span class="proto-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>홈</button>
+            <button type="button" data-tab="diary"><span class="proto-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 4h11a1 1 0 0 1 1 1v15H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zM5 17a2 2 0 0 1 2-2h11M9 8h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span>출산일기</button>
+            <button type="button" class="hwp-tab-extra" data-toast="추천 탭은 이 프로토타입에 담지 않았어요"><span class="proto-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 4l2.3 4.9 5.2.6-3.9 3.6 1.1 5.2L12 15.7l-4.7 2.6 1.1-5.2-3.9-3.6 5.2-.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>추천</button>
+          </nav>
+
+          <div data-sheet="invite" aria-label="초대코드">
+            <h3 class="proto-sheet-title hwp-centertext">초대코드</h3>
+            <div class="hwp-codebox">
+              <strong class="hwp-code">K7QM2XPA</strong>
+              <button type="button" class="proto-icon-btn" data-toast="공유 창 대신 안내만 띄워요 (샘플 코드)" aria-label="공유"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="6" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8" stroke="currentColor" stroke-width="1.8"/></svg></button>
+            </div>
+            <p class="proto-muted hwp-centertext">이 코드를 파트너에게 공유해 주세요</p>
+            <button type="button" class="proto-btn proto-btn-primary proto-btn-block" data-close>확인</button>
+          </div>
+
+          <div data-dialog="unlink" aria-label="연동 해제">
+            <h3 class="proto-dialog-title">부부 연동을 해제할까요?</h3>
+            <p class="proto-muted">프로토타입이라 화면 상태만 바뀌어요.</p>
+            <div class="proto-dialog-actions">
+              <button type="button" class="proto-btn proto-btn-ghost" data-close>취소</button>
+              <button type="button" class="proto-btn proto-btn-danger" data-close data-hwp="unlink-ok" data-toast="연동을 해제했어요">해제하기</button>
+            </div>
+          </div>
+
+          <div data-dialog="logout" aria-label="로그아웃">
+            <h3 class="proto-dialog-title">로그아웃할까요?</h3>
+            <p class="proto-muted">로그인 화면부터 온보딩까지 이어서 볼 수 있어요.</p>
+            <div class="proto-dialog-actions">
+              <button type="button" class="proto-btn proto-btn-ghost" data-close>취소</button>
+              <button type="button" class="proto-btn proto-btn-primary" data-close data-tab="login">로그아웃</button>
+            </div>
+          </div>
+
+          <div data-sheet="event" aria-label="일정 작성">
+            <h3 class="proto-sheet-title" data-hwp="event-title">12월 14일 일정 작성</h3>
+            <div class="proto-field">
+              <label class="proto-label" for="hwp-ev-title">일정 제목</label>
+              <input class="proto-input" id="hwp-ev-title" placeholder="일정 제목">
+            </div>
+            <div class="hwp-two">
+              <div class="proto-field"><label class="proto-label" for="hwp-ev-start">시작 시간</label><input class="proto-input" type="time" id="hwp-ev-start" value="10:00"></div>
+              <div class="proto-field"><label class="proto-label" for="hwp-ev-end">종료 시간</label><input class="proto-input" type="time" id="hwp-ev-end" value="11:00"></div>
+            </div>
+            <div class="proto-field">
+              <label class="proto-label" for="hwp-ev-memo">메모</label>
+              <input class="proto-input" id="hwp-ev-memo" placeholder="메모">
+            </div>
+            <label class="proto-check"><input type="checkbox" id="hwp-ev-remind"> 리마인드 알림</label>
+            <div class="proto-dialog-actions">
+              <button type="button" class="proto-btn proto-btn-ghost" data-close>취소</button>
+              <button type="button" class="proto-btn proto-btn-primary" data-hwp="event-save">저장</button>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
-
-    <section class="section" id="result" aria-labelledby="h-result">
-      <h2 id="h-result"><span class="step">04</span> 결과</h2>
-      <ul>
-        <li>주요 화면 23개를 같은 MVVM 구조로 구현했어요.</li>
-        <li>아내가 만든 초대코드를 남편이 입력해 부부 계정을 연결하고, 출산예정일만 넣으면 임신 주차가 자동으로 계산돼요.</li>
-        <li>Lottie와 Compose 애니메이션으로 카드 플립, 스와이프 탭, 인터랙티브 차트 같은 화면 반응을 만들었어요.</li>
-      </ul>
+      <p class="proto-note">배지: <strong>내가 구현한 화면</strong>은 아래 "내가 한 일"에 적은 기능(부부 연동, 다단계 온보딩, Lottie 홈, 3D 카드 플립, 진통 차트)이 들어간 화면이에요. 배지가 없는 화면은 팀 안에서 누가 만들었는지 이 페이지의 기록만으로 나누기 어려워 표시하지 않았어요. 로그인은 가짜 흐름이고, 사진 자리는 색 블록, 아이콘은 단순한 SVG로 다시 그렸어요. 버튼 색은 앱의 분홍(#F49699)을 글자 대비에 맞게 조금 진하게 썼어요. 임신 통계 화면은 화면 목록에서 바로 열 수 있어요.</p>
+      <p class="proto-note">의학적 조언이 아니라 UI 동작을 보여 주는 데모예요. 화면 속 수치와 문구는 모두 지어낸 샘플이에요.</p>
     </section>
 
     <section class="section" id="demo" aria-labelledby="h-demo">
-      <h2 id="h-demo"><span class="step">05</span> 체험하기</h2>
+      <h2 id="h-demo">기능 체험</h2>
+      <p>프로토타입에 들어간 부부 연동, 주차 계산, 카드 플립, 진통 차트를 하나씩 떼어 자세히 볼 수 있는 데모예요.</p>
       <div class="demo-frame">
         <p class="note small hw-disclaimer">원본 앱의 코드가 아니라, 제가 맡은 부분의 개념을 브라우저에서 다시 만든 데모예요. 서버 호출 없이 샘플 데이터로만 동작해요.</p>
 
@@ -247,8 +686,63 @@
       </div>
     </section>
 
+    <section class="section" id="problem" aria-labelledby="h-problem">
+      <h2 id="h-problem"><span class="step">01</span> 서비스 소개</h2>
+      <p>초대코드로 부부 계정을 잇는 <strong>부부 연동</strong>, 출산예정일로 계산하는 임신 주차, 진통 기록 차트 같은 기능이 들어간 안드로이드 앱이에요.</p>
+      <p>팀 6명이 안드로이드, 백엔드, 빅데이터, DevOps로 나눠 만들었고, 저는 안드로이드 2명 중 한 명으로 앱 화면과 애니메이션, 부부 연동을 맡았어요.</p>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="h-work">
+      <h2 id="h-work"><span class="step">02</span> 내가 한 일</h2>
+      <ul>
+        <li><strong>부부 연동</strong>: 초대코드 생성·수락 API 연동, 성별에 따른 조건부 UI(여성만 초대코드 버튼), ModalBottomSheet로 초대코드 표시, 출산예정일로 임신 주차 자동 계산(Nägele's rule)</li>
+        <li><strong>주요 화면 23개</strong>: MVVM + StateFlow 구조, 화면에 돌아올 때(ON_RESUME) 데이터 자동 갱신, Navigation Compose 타입 안전한 화면 전환, HorizontalPager 기반 다단계 온보딩</li>
+        <li><strong>Lottie 애니메이션</strong>: rememberLottieComposition으로 JSON 애니메이션 관리, onGloballyPositioned로 기준점 좌표를 추적해 동적으로 배치, rememberInfiniteTransition으로 떠다니는 요소 무한 반복, LottieClipSpec.Frame으로 특정 프레임 구간만 재생</li>
+        <li><strong>UX 애니메이션</strong>: graphicsLayer(rotationY + cameraDistance) 3D 카드 플립, HorizontalPager + animateScrollToPage 스와이프 탭 전환, Canvas + Path 인터랙티브 진통 차트(누르면 툴팁), LazyRow 가로 스크롤 차트</li>
+      </ul>
+    </section>
+
+    <section class="section" id="decisions" aria-labelledby="h-decisions">
+      <h2 id="h-decisions"><span class="step">03</span> 구현한 기술</h2>
+      <div class="stack">
+        <div class="decision">
+          <h3>MVVM + StateFlow</h3>
+          <p>23개 화면을 MVVM + StateFlow 구조로 구현했어요.</p>
+        </div>
+        <div class="decision">
+          <h3>ON_RESUME 때 자동 갱신</h3>
+          <p>LifecycleEventObserver로 화면이 ON_RESUME 될 때 데이터를 자동으로 갱신해요.</p>
+        </div>
+        <div class="decision">
+          <h3>타입 안전한 내비게이션</h3>
+          <p>Navigation Compose의 타입 안전한 화면 전환을 썼어요.</p>
+        </div>
+        <div class="decision">
+          <h3>HorizontalPager 온보딩</h3>
+          <p>HorizontalPager로 다단계 온보딩을 만들었어요.</p>
+        </div>
+        <div class="decision">
+          <h3>graphicsLayer 3D 플립</h3>
+          <p>graphicsLayer의 rotationY와 cameraDistance로 3D 카드 플립을 만들었어요.</p>
+        </div>
+        <div class="decision">
+          <h3>Canvas + Path 차트</h3>
+          <p>Canvas + Path로 인터랙티브 진통 차트(누르면 툴팁)를 그리고, LazyRow로 가로 스크롤 차트를 최적화했어요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="result" aria-labelledby="h-result">
+      <h2 id="h-result"><span class="step">04</span> 결과</h2>
+      <ul>
+        <li>주요 화면 23개를 같은 MVVM 구조로 구현했어요.</li>
+        <li>아내가 만든 초대코드를 남편이 입력해 부부 계정을 연결하고, 출산예정일만 넣으면 임신 주차가 자동으로 계산돼요.</li>
+        <li>Lottie와 Compose 애니메이션으로 카드 플립, 스와이프 탭, 인터랙티브 차트 같은 화면 반응을 만들었어요.</li>
+      </ul>
+    </section>
+
     <section class="section" id="links" aria-labelledby="h-links">
-      <h2 id="h-links"><span class="step">06</span> 링크</h2>
+      <h2 id="h-links"><span class="step">05</span> 링크</h2>
       <ul>
         <li><a href="https://github.com/g9g9g/helloworld" rel="noopener">GitHub 저장소 (g9g9g/helloworld)</a> — 프로젝트 소개는 저장소 README에서 볼 수 있어요</li>
       </ul>
@@ -263,5 +757,6 @@
   </div>
 </footer>
 <script src="demo.js" defer></script>
+<script src="proto-extra.js" defer></script>
 </body>
 </html>
