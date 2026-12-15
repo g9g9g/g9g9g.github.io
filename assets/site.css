@@ -273,13 +273,7 @@ body:has(.gallery) { --container: 1248px; }
   border-radius: 12px; overflow: hidden;
 }
 .gallery .cover { aspect-ratio: 16/9; background: #eceef1; }
-.gallery img, .gallery .type { display: block; width: 100%; height: 100%; object-fit: contain; }
-.gallery .type {
-  display: grid; place-content: center; font: 700 clamp(24px, 4vw, 54px) monospace;
-  color: #e5f0ff; background: #22304a;
-}
-.gallery .type span { font-size: .5em; color: #a9d8ff; }
-.gallery .shinsegae { background: #eae0cd; color: #58432d; }
+.gallery img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .gallery .info { padding: 18px; flex: 1; }
 .gallery h2 { margin: 0; font-size: 21px; line-height: 1.35; letter-spacing: -.04em; }
 .gallery a { color: inherit; text-underline-offset: 4px; }
@@ -323,3 +317,37 @@ body:has(.gallery) { --container: 1248px; }
 }
 @media (min-width: 720px) { .proto-stage { padding: var(--space-6); } }
 .proto-section .proto-note { margin: var(--space-3) 0 0; font-size: var(--fs-sm); color: var(--text-muted); }
+
+.project-hero,
+.project-body > .section:not(#prototype, #demo) {
+  max-width: 44rem;
+  margin-inline: auto;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.project-hero h2 { font-size: 1.125rem; }
+.project-hero .summary { font-size: 1.0625rem; color: var(--text); }
+.project-body > .section { padding-block: clamp(32px, 5vw, 56px); }
+.project-body > .section > h2,
+.project-body > .section > .section-head h2 {
+  font-size: clamp(1.3rem, 2vw, 1.625rem);
+  line-height: 1.4;
+  letter-spacing: -.035em;
+  margin-bottom: 1rem;
+  text-wrap: balance;
+}
+.project-body .decision { padding-top: 1.25rem; }
+.project-body .decision h3 { margin-bottom: .5rem; line-height: 1.5; }
+.project-body :is(#work, #result, #process) li + li { margin-top: .75rem; }
+.project-body > :is(#prototype, #demo) {
+  border-block: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 0 0 100vmax var(--surface);
+  clip-path: inset(0 -100vmax);
+}
+.project-body > :is(#prototype, #demo) + .section { border-top: 0; }
+@media (min-width: 720px) {
+  .project-hero .facts { display: grid; grid-template-columns: 7rem 1fr; gap: .75rem 1rem; }
+  .project-hero .facts dd { margin: 0; }
+}

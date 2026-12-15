@@ -40,7 +40,7 @@
         <a class="btn btn-primary" href="#prototype">프로토타입 열기</a>
       </div>
       <h2 id="info">프로젝트 정보</h2>
-      <p class="summary">캠퍼스 지도 위에서 실시간으로 소식을 나누는 학교 커뮤니티예요. 팀 프로젝트에서 안드로이드를 맡아 내 위치 표시, POI 시스템, 친구 위치 공유를 구현했어요.</p>
+      <p class="summary">캠퍼스 지도에서 실시간 소식과 친구의 위치를 확인하는 안드로이드 앱이에요. 팀원이 만든 지도 위에 제가 <strong>내 위치, 주요 장소(POI), 친구 위치</strong>를 표시하고 위치 공유 기능을 구현했어요.</p>
       <dl class="facts">
         <dt>형태</dt><dd>팀 프로젝트 (신한 해커톤 with SSAFY, 5명)</dd>
         <dt>기간</dt><dd>2025.08.13 ~ 2025.08.30</dd>
@@ -513,14 +513,14 @@
       </section>
     </section>
     <section class="section" id="problem" aria-labelledby="h-problem">
-      <h2 id="h-problem"><span class="step">01</span> 문제</h2>
-      <p>텍스트 게시판 중심의 학교 커뮤니티는 "지금, 여기"에서 일어나는 일을 전하기에 즉시성과 현장감이 부족해요.</p>
-      <p>팀은 이를 <strong>지도 위 실시간 공유</strong>와 <strong>게시판 구조화</strong>로 풀기로 했어요. 캠퍼스 지도가 커뮤니티의 첫 화면이 되는 앱이에요. (팀 소개는 원본 저장소 README 개요 기준)</p>
+      <h2 id="h-problem"><span class="step">01</span> 캠퍼스 소식에 장소를 연결하기</h2>
+      <p>게시판 글만 읽고는 캠퍼스 어디에서 지금 무슨 일이 일어나는지 한눈에 알기 어려워요.</p>
+      <p>팀은 캠퍼스 지도를 첫 화면에 두고, 장소별로 실시간 소식을 공유할 수 있도록 게시판을 구성했어요.</p>
     </section>
 
     <section class="section" id="work" aria-labelledby="h-work">
       <h2 id="h-work"><span class="step">02</span> 내가 한 일</h2>
-      <p>안드로이드 앱에서 아래 세 부분을 맡았어요. 나머지 기능은 팀원들이 맡았어요.</p>
+      <p>저는 안드로이드에서 세 종류의 마커를 맡았어요. 장소는 하나씩 선택할 수 있어야 하고, 사람의 위치는 지도를 움직여도 제자리에 남아야 했어요.</p>
       <ul>
         <li><strong>내 위치 표시</strong>: Lottie Compose 벡터 애니메이션 마커. 지도 카메라 이동·줌 때 NaverMap Projection API로 화면 좌표를 실시간 동기화하고, 애니메이션을 불러오지 못하면 Canvas로 그린 대체 마커를 보여 줘요.</li>
         <li><strong>POI 시스템</strong>: 서버에서 받은 썸네일 URL을 원형 마커 비트맵으로 가공하고, Coroutines로 비동기 로딩하며 이미지 URL 기준으로 메모리 캐싱해요. 카테고리별 필터, 마커를 누르면 상세 정보 다이얼로그, 줌 레벨 기준 충돌 감지와 8방향 오프셋 배치를 만들었어요.</li>
@@ -529,15 +529,15 @@
     </section>
 
     <section class="section" id="decisions" aria-labelledby="h-decisions">
-      <h2 id="h-decisions"><span class="step">03</span> 구현한 기술</h2>
+      <h2 id="h-decisions"><span class="step">03</span> 지도에서 마커가 겹치거나 사라지지 않도록</h2>
       <div class="stack">
         <div class="decision">
           <h3>줌 레벨 기준 충돌 감지 + 8방향 오프셋</h3>
-          <p>줌 레벨 기반으로 POI 마커의 충돌을 감지하고, 겹치는 마커는 8방향 오프셋 위치를 계산해 배치했어요.</p>
+          <p>지도를 축소하면 가까운 장소의 마커가 겹쳐요. 현재 줌 레벨에서 겹치는 마커를 찾아 주변 8방향으로 나눠 배치했어요.</p>
         </div>
         <div class="decision">
           <h3>이미지 URL 기준 메모리 캐싱</h3>
-          <p>서버에서 받은 썸네일 URL을 원형 마커(Bitmap)로 가공하고, Kotlin Coroutines로 비동기 로딩하며, 이미지 URL 기준으로 메모리에 캐싱했어요.</p>
+          <p>Kotlin Coroutines로 썸네일을 비동기로 불러와 원형 Bitmap으로 만들었어요. 같은 이미지를 다시 쓸 때는 URL로 메모리 캐시에서 찾아요.</p>
         </div>
         <div class="decision">
           <h3>DisposableEffect로 카메라 리스너 생명주기 관리</h3>
@@ -545,7 +545,7 @@
         </div>
         <div class="decision">
           <h3>애니메이션 실패 시 Canvas 대체 마커</h3>
-          <p>Lottie 애니메이션 로드에 실패하면 Canvas 기반 Fallback UI로 내 위치를 표시해요.</p>
+          <p>Lottie 애니메이션을 불러오지 못해도 내 위치를 확인할 수 있도록 Canvas로 대체 마커를 그렸어요.</p>
         </div>
       </div>
     </section>

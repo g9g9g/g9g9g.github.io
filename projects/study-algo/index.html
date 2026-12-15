@@ -38,7 +38,7 @@
         <a class="btn" href="https://github.com/g9g9g/study_algo" rel="noopener">GitHub 저장소</a>
       </div>
       <h2 id="info">프로젝트 정보</h2>
-      <p class="summary">알고리즘 코드(Python · C · Java)와 SQL이 실제로 어떻게 실행되는지 한 단계씩 보여주는 브라우저 도구예요. 변수, 호출 스택(재귀), 배열 · 리스트 · 객체를 그림으로 그려요.</p>
+      <p class="summary">Python·C·Java 코드와 SQL을 실행하고, 각 단계에서 무엇이 바뀌었는지 보여주는 도구예요. 직접 기획하고 구현했어요. <strong>웹에서는 Python·C·SQL</strong>을 바로 실행할 수 있고 Java는 로컬 서버가 필요해요.</p>
       <dl class="facts">
         <dt>형태</dt><dd>단독 제작</dd>
         <dt>실행 환경</dt><dd>브라우저 (Java만 로컬 서버 필요)</dd>
@@ -52,14 +52,14 @@
 
   <div class="project-body container">
     <section class="section" id="problem" aria-labelledby="h-problem">
-      <h2 id="h-problem"><span class="step">01</span> 문제</h2>
-      <p>코드를 실행하면 보통 마지막 출력만 보여요. 재귀 호출이 어떻게 쌓였다가 풀리는지, 포인터가 어디를 가리키는지, SQL이 어떤 순서로 행을 거르고 묶는지는 출력만으로는 보이지 않아요.</p>
-      <p>그래서 내가 쓴 코드를 <strong>실제로 실행하면서</strong> 매 단계의 상태를 그림으로 보여주는 도구를 만들었어요. 백준 · 프로그래머스 코드를 그대로 붙여 넣어 쓸 수 있게 했어요.</p>
+      <h2 id="h-problem"><span class="step">01</span> 최종 출력에 남지 않는 실행 과정</h2>
+      <p>정렬 결과만 보면 두 값이 언제 자리를 바꿨는지 알기 어려워요. 재귀 호출이 쌓이고 풀리는 과정, 포인터가 가리키는 대상, SQL이 행을 거르고 묶는 순서도 마찬가지예요.</p>
+      <p>백준이나 프로그래머스에서 작성한 코드를 그대로 붙여 넣고 실행하면, <strong>한 줄씩 앞뒤로 이동</strong>하며 변수와 호출 스택, 배열·리스트·객체의 변화를 비교할 수 있게 했어요.</p>
     </section>
 
     <section class="section" id="work" aria-labelledby="h-work">
       <h2 id="h-work"><span class="step">02</span> 내가 한 일</h2>
-      <p>기획부터 구현까지 혼자 만들었어요.</p>
+      <p>실행 상태를 수집하는 인터프리터부터 기록을 탐색하는 편집기와 재생 화면까지 혼자 만들었어요.</p>
       <ul>
         <li><strong>단계별 실행 추적과 재생</strong>: 한 줄씩 실행하며 변수, 호출 스택, 배열 · 리스트 · 객체를 그림으로 보여주고, 이전/다음 · 재생 · 슬라이더 · 단축키(← → Space)로 이동</li>
         <li><strong>세 가지 보기</strong>: 메모리 그림, 픽셀아트 <strong>도트 무대</strong>(배열 인덱스를 캐릭터가 따라 걷고 오른쪽에 호출 스택 탑), <strong>자료구조 보기</strong>(트리 · 연결 리스트 · 그래프 · 호출 트리 · 값 변화)</li>
@@ -71,11 +71,11 @@
     </section>
 
     <section class="section" id="decisions" aria-labelledby="h-decisions">
-      <h2 id="h-decisions"><span class="step">03</span> 기술 결정과 이유</h2>
+      <h2 id="h-decisions"><span class="step">03</span> 언어별 실행 환경과 기록 범위</h2>
       <div class="stack">
         <div class="decision">
           <h3>언어마다 실행 방식을 다르게</h3>
-          <p>Python은 브라우저 안의 실제 Python(Pyodide)에서, C는 직접 만든 교육용 인터프리터에서, SQL은 sql.js(SQLite)에서 실행해요. Java는 실제 JDK로 컴파일하고 디버거(JDI)로 한 줄씩 멈추며 상태를 읽어야 해서 로컬 서버(<code>server.py</code>)가 필요해요. 그래서 이 웹 데모에서는 Java를 빼고 안내만 보여줘요.</p>
+          <p>브라우저에서는 Python을 Pyodide로, C를 직접 만든 교육용 인터프리터로, SQL을 sql.js(SQLite)로 실행해요. Java는 JDK로 컴파일하고 디버거(JDI)로 한 줄씩 멈춰 상태를 읽어요. 이 과정에 로컬 서버(<code>server.py</code>)가 필요해 웹 데모에서는 실행 방법만 안내해요.</p>
         </div>
         <div class="decision">
           <h3>C는 인터프리터를 직접 구현</h3>

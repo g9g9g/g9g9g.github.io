@@ -40,7 +40,7 @@
         <a class="btn btn-primary" href="#prototype">프로토타입 열기</a>
       </div>
       <h2 id="info">프로젝트 정보</h2>
-      <p class="summary">부부 연동, 출산예정일 기반 임신 주차 계산, 진통 기록 차트를 갖춘 안드로이드 앱이에요. 6명 팀에서 안드로이드를 맡아 Lottie 애니메이션, 부부 연동 기능, 주요 화면 23개를 구현했어요.</p>
+      <p class="summary">부부가 계정을 연결해 임신 주차와 진통 기록을 확인하는 안드로이드 앱이에요. 6명 팀에서 저는 <strong>부부 연동과 주요 화면 23개</strong>를 구현하고 Lottie 애니메이션을 적용했어요.</p>
       <dl class="facts">
         <dt>형태</dt><dd>팀 프로젝트 (TEAM 마미손, 6명 / Android 2 · Backend 2 · BigData 1 · DevOps 1)</dd>
         <dt>기간</dt><dd>2025.08 ~ 2025.09 (6주)</dd>
@@ -693,9 +693,9 @@
     </section>
 
     <section class="section" id="problem" aria-labelledby="h-problem">
-      <h2 id="h-problem"><span class="step">01</span> 서비스 소개</h2>
-      <p>초대코드로 부부 계정을 잇는 <strong>부부 연동</strong>, 출산예정일로 계산하는 임신 주차, 진통 기록 차트 같은 기능이 들어간 안드로이드 앱이에요.</p>
-      <p>팀 6명이 안드로이드, 백엔드, 빅데이터, DevOps로 나눠 만들었고, 저는 안드로이드 2명 중 한 명으로 앱 화면과 애니메이션, 부부 연동을 맡았어요.</p>
+      <h2 id="h-problem"><span class="step">01</span> 계정 연결부터 진통 기록 확인까지</h2>
+      <p>아내가 발급한 초대코드를 남편이 입력하면 두 계정이 연결돼요. 출산예정일을 입력하면 임신 주차를 계산하고, 기록한 진통은 차트로 보여줘요.</p>
+      <p>팀은 안드로이드, 백엔드, 빅데이터, DevOps로 역할을 나눴어요. 저는 안드로이드 담당 2명 중 한 명으로 계정 연결부터 기록을 확인하는 화면까지 맡았어요.</p>
     </section>
 
     <section class="section" id="work" aria-labelledby="h-work">
@@ -709,15 +709,15 @@
     </section>
 
     <section class="section" id="decisions" aria-labelledby="h-decisions">
-      <h2 id="h-decisions"><span class="step">03</span> 구현한 기술</h2>
+      <h2 id="h-decisions"><span class="step">03</span> 화면 상태를 갱신하고 기록을 보여주는 방법</h2>
       <div class="stack">
         <div class="decision">
           <h3>MVVM + StateFlow</h3>
-          <p>23개 화면을 MVVM + StateFlow 구조로 구현했어요.</p>
+          <p>23개 화면에서 같은 방식으로 데이터를 다루도록 MVVM 구조를 적용하고 StateFlow로 화면 상태를 전달했어요.</p>
         </div>
         <div class="decision">
           <h3>ON_RESUME 때 자동 갱신</h3>
-          <p>LifecycleEventObserver로 화면이 ON_RESUME 될 때 데이터를 자동으로 갱신해요.</p>
+          <p>다른 화면에서 돌아왔을 때 최신 기록을 보여주도록 LifecycleEventObserver로 ON_RESUME을 감지해 데이터를 다시 불러와요.</p>
         </div>
         <div class="decision">
           <h3>타입 안전한 내비게이션</h3>
@@ -733,7 +733,7 @@
         </div>
         <div class="decision">
           <h3>Canvas + Path 차트</h3>
-          <p>Canvas + Path로 인터랙티브 진통 차트(누르면 툴팁)를 그리고, LazyRow로 가로 스크롤 차트를 최적화했어요.</p>
+          <p>Canvas와 Path로 진통 기록을 그렸어요. 차트를 누르면 해당 지점의 값이 툴팁에 나타나고, 긴 기록은 LazyRow로 가로로 넘겨 볼 수 있어요.</p>
         </div>
       </div>
     </section>
