@@ -250,43 +250,64 @@ code, kbd { font-family: var(--font-mono); font-size: .9em; background: var(--su
 /* ---------- 허브: 프로젝트 목록 ---------- */
 .hero.hero-compact { padding: var(--space-7) 0 var(--space-5); }
 .hero.hero-compact .lead { margin-bottom: 0; }
-.project-group + .project-group { margin-top: var(--space-6); }
-.project-group > h3 { font-size: var(--fs-base); color: var(--text-muted); margin-bottom: var(--space-3); }
-.project-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
-.project-list > li { margin: 0; display: flex; }
-@media (min-width: 640px) { .project-list { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) {
-  .project-list.is-featured { grid-template-columns: repeat(3, 1fr); }
-  .project-list.is-more { grid-template-columns: repeat(4, 1fr); }
-}
-.project-card { width: 100%; padding: 0; overflow: hidden; gap: 0; }
-.project-card .project-card-body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-4) var(--space-5); flex: 1; }
-.project-card h4 { font-size: var(--fs-lg); margin: 0; }
-.project-card .project-role { font-size: var(--fs-sm); color: var(--text); margin: 0; }
-.project-card .project-role b { color: var(--text-muted); font-weight: 600; margin-right: var(--space-1); }
-.project-card .tags { margin-top: auto; padding-top: var(--space-2); }
-.project-card .card-badges { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
 .badge-type { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
 .badge-try { background: color-mix(in srgb, var(--ok) 14%, var(--surface)); color: var(--ok); }
 .badge-plan { background: var(--warn-soft); color: var(--warn); }
-.project-art {
-  --ink: var(--art, var(--accent));
-  display: block; height: 128px; border-bottom: 1px solid var(--border);
-  background:
-    radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--ink) 16%, transparent), transparent 55%),
-    color-mix(in srgb, var(--ink) 9%, var(--surface));
-  color: var(--ink);
+
+html { scroll-padding-top: 72px; }
+body:has(.gallery) { --container: 1248px; }
+.container.gallery { padding-top: 24px; }
+.gallery h1, .project-hero h1 { font-size: clamp(30px, 4vw, 48px); letter-spacing: -.06em; }
+.gallery h1 { margin: 0; border-top: 3px solid; padding: 12px 0 18px; line-height: 1.6; }
+.gallery small { font: 500 16px monospace; letter-spacing: normal; vertical-align: middle; }
+.gallery-grid {
+  display: grid; gap: 24px 18px; grid-auto-rows: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.project-art svg { display: block; width: 100%; height: 100%; }
-.project-art .s { fill: var(--surface); }
-.project-art .i { fill: currentColor; }
-.project-art .m { fill: currentColor; opacity: .22; }
-.project-art .o { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.project-art .f { fill: none; stroke: var(--border); stroke-width: 1.5; }
-.project-art .t { fill: var(--text-muted); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .project-art { --ink: color-mix(in srgb, var(--art, var(--accent)) 55%, #fff); } }
-:root[data-theme="dark"] .project-art { --ink: color-mix(in srgb, var(--art, var(--accent)) 55%, #fff); }
-.project-list.is-more .project-art { height: 104px; }
+.gallery-grid:has(details[open]) { grid-auto-rows: auto; }
+@media (min-width: 1100px) { .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 550px) { .gallery-grid { grid-template-columns: minmax(0, 1fr); } }
+.gallery article, .gallery .info { display: flex; flex-direction: column; min-width: 0; }
+.gallery article {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+}
+.gallery .cover { aspect-ratio: 16/9; background: #eceef1; }
+.gallery img, .gallery .type { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gallery .type {
+  display: grid; place-content: center; font: 700 clamp(24px, 4vw, 54px) monospace;
+  color: #e5f0ff; background: #22304a;
+}
+.gallery .type span { font-size: .5em; color: #a9d8ff; }
+.gallery .shinsegae { background: #eae0cd; color: #58432d; }
+.gallery .info { padding: 18px; flex: 1; }
+.gallery h2 { margin: 0; font-size: 21px; line-height: 1.35; letter-spacing: -.04em; }
+.gallery a { color: inherit; text-underline-offset: 4px; }
+.gallery h2 a { text-decoration: none; }
+.gallery h2 a:hover { text-decoration: underline; }
+.gallery .info > p { margin: 7px 0 0; }
+.gallery details { margin-bottom: 10px; font-size: var(--fs-sm); }
+.gallery summary { cursor: pointer; padding: 8px 0; color: var(--text-muted); }
+.card-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.project-role b { margin-right: 6px; }
+.gallery footer {
+  margin-top: auto; border-top: 1px solid var(--border); padding-top: 10px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px;
+}
+.gallery footer a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+.gallery .action, .project-hero .btn-primary {
+  background: var(--text); color: var(--bg); border: 0;
+  border-radius: 6px; padding: 8px 12px; font-weight: 650; text-decoration: none;
+}
+.gallery .action:hover, .project-hero .btn-primary:hover { background: var(--accent-hover); color: var(--accent-contrast); }
+.project-hero { max-width: 68ch; padding-top: 24px; }
+.project-hero .subtitle { color: var(--text-muted); }
+.project-hero h2 { margin: 28px 0 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+.project-hero .summary, .project-hero .facts { font-size: 1rem; }
+.project-hero .facts { display: block; margin: 0 0 24px; }
+.project-hero dt { font-weight: 650; color: var(--text); }
+.project-hero dd { margin: 4px 0 14px; }
+.project-body .section > p, .section-head > p { max-width: 68ch; }
 
 /* ---------- 프로젝트 페이지: 프로토타입 섹션 (개요 바로 아래, 설명보다 먼저) ----------
  *  <section class="section proto-section" id="prototype" aria-labelledby="h-proto">
